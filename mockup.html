@@ -30,9 +30,8 @@ main{min-width:0}
 .topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:5}
 .crumb{color:var(--muted);font-size:13px}.crumb b{color:var(--ink);font-weight:600}
 .topactions{display:flex;align-items:center;gap:12px}
-.lang-switch{display:flex;align-items:center;gap:4px}
-.lang-switch .pill{padding:7px 10px;font-size:12px}
-.lang-switch .pill[aria-pressed=true]{background:var(--blue2);border-color:#b9cfdf;color:var(--navy)}
+.lang-switch{display:flex;align-items:center}
+.lang-switch select{border:1px solid var(--line);border-radius:8px;padding:7px 28px 7px 10px;background:white;color:#405366;font:inherit;font-size:12px;cursor:pointer}
 .pill{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:white;color:#405366}
 .avatar{width:36px;height:36px;border-radius:50%;background:var(--gold2);color:#795e20;display:grid;place-items:center;font-weight:700}
 .content{max-width:1500px;margin:auto;padding:30px 34px 60px}
@@ -131,7 +130,7 @@ input[type=range]{width:100%;accent-color:var(--gold);direction:ltr}
  .brand{display:none}.org,.navlabel,.asidefoot{display:none}
  nav{display:flex;overflow:auto;gap:4px;scrollbar-width:thin}
  nav button{width:auto;white-space:nowrap;padding:9px 11px;font-size:12px;flex:none}
- .ico{display:none}.topbar{position:static;height:56px;padding:0 14px}.topactions{gap:6px}.lang-switch .pill{padding:6px 8px}
+ .ico{display:none}.topbar{position:static;height:56px;padding:0 14px}.topactions{gap:6px}.lang-switch select{padding:6px 22px 6px 8px}
  .content{padding:18px 12px 36px}.pagehead{display:block}.actions{margin-top:12px}
  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
  .card{padding:14px}.value{font-size:22px}.cols3{grid-template-columns:1fr}
@@ -165,7 +164,7 @@ input[type=range]{width:100%;accent-color:var(--gold);direction:ltr}
  <div class="asidefoot">AlphaTech Family Office<br><span class="small">סביבת הדגמה · הנתונים נשמרים בדפדפן</span></div>
 </aside>
 <main>
- <header class="topbar"><div class="crumb"><span id="crumbRoot">מרחב משפחתי</span> <span aria-hidden="true">/</span> <b id="crumb">תמונת מצב</b></div><div class="topactions"><div class="lang-switch" role="group" aria-label="שפה"><button class="pill" id="langHe" type="button" aria-pressed="true">עברית</button><button class="pill" id="langEn" type="button" aria-pressed="false" lang="en">English</button></div><span class="mini" id="dateLabel">24 בדצמבר 2026</span><div class="avatar" aria-label="משתמש">דכ</div></div></header>
+ <header class="topbar"><div class="crumb"><span id="crumbRoot">מרחב משפחתי</span> <span aria-hidden="true">/</span> <b id="crumb">תמונת מצב</b></div><div class="topactions"><div class="lang-switch"><select id="languageSelect" aria-label="שפה"><option value="he">🇮🇱 עברית</option><option value="en" lang="en">🇬🇧 English</option></select></div><span class="mini" id="dateLabel">24 בדצמבר 2026</span><div class="avatar" aria-label="משתמש">דכ</div></div></header>
  <div class="content">
   <section class="pages active" id="dashboard">
    <div class="pagehead"><div><h1>שלום, דניאל</h1><div class="sub">תמונת מצב מרוכזת של נכסי המשפחה · עדכון אחרון: 24 בדצמבר 2026</div></div><div class="actions"><button class="btn" id="dashboardExport">ייצוא דוח</button><button class="btn primary" data-go="data">＋ הוספת נתון</button></div></div>
@@ -470,8 +469,7 @@ function applyLanguage(){
  const english=language==='en';
  document.documentElement.lang=english?'en':'he';
  document.documentElement.dir=english?'ltr':'rtl';
- byId('langHe').setAttribute('aria-pressed',String(!english));
- byId('langEn').setAttribute('aria-pressed',String(english));
+ byId('languageSelect').value=language;
  document.title=english?'AlphaTech | Family Office':'AlphaTech | Family Office';
  localizeNode(document.body);
 }
@@ -810,8 +808,7 @@ function showPage(id){
 }
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
-byId('langHe').addEventListener('click',()=>setLanguage('he'));
-byId('langEn').addEventListener('click',()=>setLanguage('en'));
+byId('languageSelect').addEventListener('change',event=>setLanguage(event.target.value));
 function setLanguage(value){language=value;localStorage.setItem('alphatech-language',value);renderAll()}
 ['fOwner','fBank','fCountry','fCurrency'].forEach((id,i)=>byId(id).addEventListener('change',e=>{filters[['owner','bank','country','currency'][i]]=e.target.value;renderRisk()}));
 byId('policy').addEventListener('change',renderRisk);byId('matrixDimension').addEventListener('change',()=>renderMatrix(selectedHoldings()));byId('heldOnly').addEventListener('change',()=>renderMatrix(selectedHoldings()));
