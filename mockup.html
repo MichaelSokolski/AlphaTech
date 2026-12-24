@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<title>AlphaTech | Family Office</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2310243a'/%3E%3Ctext x='20' y='27' text-anchor='middle' font-family='Arial' font-size='23' fill='%23c6a24b'%3EA%3C/text%3E%3C/svg%3E">
+<style>
+:root{--navy:#10243a;--navy2:#173654;--blue:#28618b;--blue2:#eaf2f8;--gold:#c6a24b;--gold2:#f4ecd9;--ink:#1b2a38;--muted:#718092;--line:#e3e9ef;--bg:#f4f6f8;--white:#fff;--green:#23836b;--red:#c15c56;--shadow:0 8px 28px rgba(16,36,58,.06);--radius:14px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 Heebo,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #d7b75e;outline-offset:2px}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;background:var(--navy);color:#fff;padding:22px 16px;display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;padding:8px 10px}
+.brandmark{width:38px;height:38px;border:2px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-weight:700;font-size:18px}
+.brand b{display:block;font-size:15px;letter-spacing:.02em}.brand small{display:block;color:#9fb1c1;font-size:11px}
+.org{border:1px solid #ffffff24;border-radius:10px;padding:11px 12px;color:#d8e2eb;font-size:12px}
+.org b{display:block;color:#fff;font-size:14px;margin-bottom:2px}
+.navlabel{color:#8fa5ba;font-size:11px;letter-spacing:.08em;padding:0 12px;margin-bottom:-14px}
+nav{display:grid;gap:5px}
+nav button{background:transparent;border:0;color:#c8d4df;text-align:start;padding:11px 12px;border-radius:9px;display:flex;align-items:center;gap:12px;width:100%;transition:background .15s}
+nav button:hover{background:#ffffff10;color:white}
+nav button.active{background:#244866;color:white;box-shadow:inset -3px 0 var(--gold)}
+.ico{width:20px;text-align:center;font-size:17px;opacity:.95}
+.asidefoot{margin-top:auto;border-top:1px solid #ffffff20;padding-top:16px;color:#9fb1c1;font-size:12px}
+main{min-width:0}
+.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:5}
+.crumb{color:var(--muted);font-size:13px}.crumb b{color:var(--ink);font-weight:600}
+.topactions{display:flex;align-items:center;gap:12px}
+.pill{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:white;color:#405366}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--gold2);color:#795e20;display:grid;place-items:center;font-weight:700}
+.content{max-width:1500px;margin:auto;padding:30px 34px 60px}
+.pages{display:none}.pages.active{display:block}
+.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:22px}
+h1{font-size:25px;margin:0 0 4px;font-weight:600;color:var(--navy)}
+h2{font-size:16px;margin:0;color:var(--navy);font-weight:600}
+h3{font-size:14px;margin:0;color:var(--navy);font-weight:600}
+.sub{color:var(--muted);font-size:13px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;color:#34495b;border-radius:8px;padding:9px 14px;font-weight:500}
+.btn:hover{border-color:#aebdca}.btn.primary{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#172330}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;gap:16px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:var(--shadow);min-width:0}
+.kpi-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+.kpi-icon{width:34px;height:34px;border-radius:9px;background:var(--blue2);color:var(--blue);display:grid;place-items:center;font-size:16px}
+.value{font-size:27px;font-weight:600;color:var(--navy);margin:8px 0 1px;direction:ltr;text-align:start;font-variant-numeric:tabular-nums}
+.delta{font-size:12px;color:var(--green)}.delta.neutral{color:var(--muted)}
+.cols2{grid-template-columns:1.15fr .85fr;margin-bottom:16px}.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cardhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
+.mini{font-size:12px;color:var(--muted)}.muted{color:var(--muted)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-inline-end:5px}
+.barline{height:11px;border-radius:20px;background:#edf1f5;overflow:hidden;display:flex;direction:rtl;margin:16px 0 11px}
+.barline span{height:100%;min-width:2px}
+.allocrow{display:grid;grid-template-columns:minmax(76px,110px) 1fr 60px;align-items:center;gap:10px;margin:11px 0;font-size:12px}
+.track{height:8px;background:#edf1f5;border-radius:10px;overflow:hidden;position:relative}
+.track i{display:block;height:100%;border-radius:10px}
+.track .target{position:absolute;inset-block:-2px;width:2px;height:12px;background:var(--navy);z-index:1}
+.allocrow b{font-weight:600;text-align:end;direction:ltr;font-variant-numeric:tabular-nums}
+.riskbox{background:linear-gradient(135deg,#10243a,#214a6b);color:#fff;border-radius:var(--radius);padding:20px;height:100%}
+.riskbox .muted{color:#bdcbd7;font-size:12px}.risknum{font-size:38px;font-weight:600;margin:6px 0}.riskbar{height:7px;background:#ffffff25;border-radius:9px;margin:14px 0;overflow:hidden}.riskbar i{display:block;height:100%;background:var(--gold);border-radius:9px}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.alert:last-child{border:0}
+.alert .mark{width:25px;height:25px;border-radius:7px;background:#fff3e3;color:#a36b22;display:grid;place-items:center;flex:none}
+.tag{display:inline-block;border-radius:20px;padding:3px 8px;font-size:11px;background:#eaf5f1;color:#28745f}
+.tag.goldtag{background:#f8f0dd;color:#8b6a23}.tag.gray{background:#eef1f4;color:#667585}
+.notice{background:#f9f5e9;border:1px solid #efe3c4;color:#7c6328;border-radius:9px;padding:12px 14px;font-size:12px;margin-bottom:16px}
+.filterrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:end}
+.filterrow label,.field{display:grid;gap:4px;color:var(--muted);font-size:12px}
+.filterrow input,.filterrow select,.field input,.field select,.field textarea{border:1px solid var(--line);background:#fff;padding:9px 12px;border-radius:8px;color:#405366;min-height:40px}
+.scroll{overflow:auto;border:1px solid var(--line);border-radius:9px}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{text-align:start;color:var(--muted);font-weight:500;background:#f8fafb;position:sticky;top:0;z-index:1}
+th,td{padding:11px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.num{text-align:end;direction:ltr;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.heat td.valuecell{text-align:end;direction:ltr;font-variant-numeric:tabular-nums}
+.heat td:first-child,.heat th:first-child{position:sticky;inset-inline-start:0;background:#fff;z-index:2}
+.heat th:first-child{background:#f8fafb;z-index:3}
+.risk-scale{display:flex;gap:3px;height:10px;border-radius:9px;overflow:hidden;margin:15px 0 8px}
+.risk-scale i:nth-child(1){background:#40795f}.risk-scale i:nth-child(2){background:#8fae84}.risk-scale i:nth-child(3){background:#d5b659}.risk-scale i:nth-child(4){background:#cf8d52}.risk-scale i:nth-child(5){background:#bd655e}
+.scale-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.two-bars{display:grid;grid-template-columns:minmax(95px,135px) 1fr 56px;gap:8px;align-items:center;margin:12px 0;font-size:12px}
+.dual{display:grid;gap:4px}.dual span{height:6px;border-radius:8px;background:#e9eef2;overflow:hidden}.dual i{display:block;height:100%;border-radius:8px}
+.scenario-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:16px}
+.rangebox{padding:16px;border:1px solid var(--line);border-radius:10px;background:#fbfcfd}
+input[type=range]{width:100%;accent-color:var(--gold);direction:ltr}
+.range-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.lever{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.lever:first-of-type{border-top:0}.lever small{display:block;color:var(--muted)}
+.switch{appearance:none;width:40px;height:23px;border-radius:20px;background:#d9e0e6;position:relative;flex:none;cursor:pointer}
+.switch:before{content:"";position:absolute;width:17px;height:17px;top:3px;right:3px;border-radius:50%;background:#fff;transition:.15s}
+.switch:checked{background:var(--navy2)}.switch:checked:before{right:20px}
+.compare{width:100%;border-collapse:collapse;margin-top:8px}.compare th,.compare td{padding:10px 8px;border-bottom:1px solid var(--line);background:white}
+.compare th{background:#f8fafb}.compare td:not(:first-child),.compare th:not(:first-child){text-align:end}
+.projection{width:100%;height:220px;display:block}.projection text{font:11px Heebo,Arial;fill:var(--muted)}
+.projection .base{stroke:#e5ebf0;stroke-width:1}.projection .path-current{fill:none;stroke:#28618b;stroke-width:2.5}.projection .path-after{fill:none;stroke:#c6a24b;stroke-width:2.5}
+.projection .area{fill:#28618b;opacity:.10}.projection .area-after{fill:#c6a24b;opacity:.14}
+.empty{padding:22px;text-align:center;color:var(--muted)}
+.footnote{border-top:1px solid var(--line);margin-top:18px;padding-top:14px;color:var(--muted);font-size:11px}
+.ownership{display:flex;align-items:center;gap:12px}
+.person{display:flex;align-items:center;gap:10px}.initial{width:40px;height:40px;border-radius:12px;background:#eaf2f8;color:#2d6088;display:grid;place-items:center;font-weight:700}
+.tabletools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tabletools input{border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:40px}
+.statusline{font-size:12px;color:var(--muted);min-height:20px}
+.small{font-size:11px}
+@media(max-width:1100px){.app{grid-template-columns:210px minmax(0,1fr)}.content{padding:24px 20px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cols2{grid-template-columns:1fr}.scenario-layout{grid-template-columns:1fr}}
+@media(max-width:720px){
+ .app{display:block}aside{height:auto;padding:9px 12px;position:sticky;top:0;z-index:10;gap:8px}
+ .brand{display:none}.org,.navlabel,.asidefoot{display:none}
+ nav{display:flex;overflow:auto;gap:4px;scrollbar-width:thin}
+ nav button{width:auto;white-space:nowrap;padding:9px 11px;font-size:12px;flex:none}
+ .ico{display:none}.topbar{position:static;height:56px;padding:0 14px}
+ .content{padding:18px 12px 36px}.pagehead{display:block}.actions{margin-top:12px}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .card{padding:14px}.value{font-size:22px}.cols3{grid-template-columns:1fr}
+ .allocrow{grid-template-columns:78px 1fr 50px;gap:7px}
+ .two-bars{grid-template-columns:85px 1fr 45px;gap:6px}
+ th,td{padding:9px 7px}.ringwrap{align-items:flex-start;gap:14px}
+}
+@media(max-width:390px){.kpis{grid-template-columns:1fr 1fr}.value{font-size:19px}.card{padding:12px}.topactions .pill{padding:7px 8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+ <div class="brand"><span class="brandmark" aria-hidden="true">A</span><span><b>AlphaTech</b><small>FAMILY OFFICE</small></span></div>
+ <div class="org"><b>משפחת כהן</b><span>מרחב משפחתי · נתוני הדגמה</span></div>
+ <div class="navlabel">מרחב העבודה</div>
+ <nav aria-label="ניווט ראשי">
+  <button class="active" data-page="dashboard" aria-current="page"><span class="ico">⌂</span>תמונת מצב</button>
+  <button data-page="family"><span class="ico">♧</span>משפחות וישויות</button>
+  <button data-page="portfolio"><span class="ico">▤</span>תיק והשקעות</button>
+  <button data-page="analytics"><span class="ico">◫</span>ניתוח סיכונים</button>
+  <button data-page="scenarios"><span class="ico">⌁</span>סימולציות</button>
+  <button data-page="data"><span class="ico">⇧</span>נתונים ובקרה</button>
+  <button data-page="documents"><span class="ico">▧</span>מסמכים ודוחות</button>
+ </nav>
+ <div class="asidefoot">AlphaTech Family Office<br><span class="small">סביבת הדגמה · הנתונים נשמרים בדפדפן</span></div>
+</aside>
+<main>
+ <header class="topbar"><div class="crumb">מרחב משפחתי <span aria-hidden="true">/</span> <b id="crumb">תמונת מצב</b></div><div class="topactions"><button class="pill" id="dateLabel" type="button">24 בדצמבר 2026</button><div class="avatar" aria-label="משתמש">דכ</div></div></header>
+ <div class="content">
+  <section class="pages active" id="dashboard">
+   <div class="pagehead"><div><h1>תמונת מצב משפחתית</h1><div class="sub">סיכום תמציתי של ההון, הנזילות והפעילות האחרונה</div></div><div class="actions"><button class="btn" data-go="portfolio">לצפייה בתיק</button><button class="btn primary" data-go="analytics">פתיחת ניתוח הסיכונים</button></div></div>
+   <div class="notice">נתוני המחשה בלבד. עדכון אחרון: 24.12.2026 · למידע מפורט ולהנחות המודל עברו לאזור המתאים.</div>
+   <div class="grid kpis">
+    <div class="card"><div class="kpi-top"><span>הון נקי</span><span class="kpi-icon">₪</span></div><div class="value" id="dashNet">₪48.6M</div><div class="delta">↑ 2.4% מתחילת השנה</div></div>
+    <div class="card"><div class="kpi-top"><span>נכסים</span><span class="kpi-icon">◈</span></div><div class="value" id="dashAssets">₪54.3M</div><div class="mini">על פני 8 אפיקי השקעה</div></div>
+    <div class="card"><div class="kpi-top"><span>נזיל בתוך חודש</span><span class="kpi-icon">◷</span></div><div class="value" id="dashLiquid">₪17.8M</div><div class="mini">נכסים שניתן לממש במהירות</div></div>
+    <div class="card"><div class="kpi-top"><span>קריאות הון פתוחות</span><span class="kpi-icon">↗</span></div><div class="value" id="dashCalls">₪2.1M</div><div class="mini">התחייבויות שטרם נקראו</div></div>
+   </div>
+   <div class="grid cols2">
+    <div class="card"><div class="cardhead"><h2>חלוקת הנכסים</h2><button class="btn" data-go="analytics">ניתוח חשיפות</button></div><div id="dashboardAllocation"></div><div class="footnote">הצגה לפי אפיקי השקעה · סכומים משוערים</div></div>
+    <div class="riskbox"><div class="muted">ציון סיכון משוקלל</div><div class="risknum" id="dashRisk">62 <span style="font-size:15px;font-weight:400">/ 99</span></div><div class="riskbar"><i id="dashRiskBar" style="width:62%"></i></div><div class="muted">טווח מדיניות: 30–50 · יש לבחון את החריגה במסך הניתוח</div><button class="btn gold" style="margin-top:20px" data-go="scenarios">בחינת תרחישים</button></div>
+   </div>
+   <div class="grid cols2">
+    <div class="card"><div class="cardhead"><h2>דורש תשומת לב</h2><span class="tag goldtag">2 פריטים</span></div><div class="alert"><span class="mark">!</span><div><b>ריכוז חשיפה במניה בודדת</b><div class="mini">כ־14% משווי הנכסים · מעל רף המעקב של 10%</div></div></div><div class="alert"><span class="mark">◷</span><div><b>קריאות הון צפויות</b><div class="mini">2.1 מיליון ₪ מול נזילות זמינה של כ־17.8 מיליון ₪</div></div></div></div>
+    <div class="card"><div class="cardhead"><h2>פעילות קרובה</h2><button class="btn" data-go="documents">לכל המשימות</button></div><div class="alert"><span class="mark">▧</span><div><b>איסוף דוחות בנק שנתיים</b><div class="mini">באחריות צוות המשפחה · 20.01.2027</div></div></div><div class="alert"><span class="mark">✓</span><div><b>אישור דוח רבעוני</b><div class="mini">ממתין לאישור המשפחה</div></div></div></div>
+   </div>
+  </section>
+
+  <section class="pages" id="family">
+   <div class="pagehead"><div><h1>משפחות וישויות</h1><div class="sub">ניהול מבנה המשפחה, אנשי קשר, ישויות משפטיות והרשאות גישה</div></div><div class="actions"><button class="btn primary" type="button">＋ משפחה חדשה</button></div></div>
+   <div class="grid cols2">
+    <div class="card"><div class="cardhead"><h2>משפחת כהן</h2><span class="tag">פעילה</span></div><div class="ownership"><div class="initial">כ</div><div><b>משפחת כהן</b><div class="mini">לקוח מאז ינואר 2021 · מנהל קשר: דניאל לוי</div></div></div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><div class="grid cols3"><div><div class="mini">בני משפחה</div><b style="font-size:22px">4</b></div><div><div class="mini">ישויות משפטיות</div><b style="font-size:22px">3</b></div><div><div class="mini">חשבונות</div><b style="font-size:22px">7</b></div></div></div>
+    <div class="card"><div class="cardhead"><h2>אנשי קשר מרכזיים</h2><span class="mini">4 משתמשים</span></div><div class="person"><div class="initial">דכ</div><div><b>דוד כהן</b><small class="mini" style="display:block">ראש משפחה · גישה מלאה</small></div></div><hr style="border:0;border-top:1px solid var(--line);margin:12px 0"><div class="person"><div class="initial">מכ</div><div><b>מיכל כהן</b><small class="mini" style="display:block">בת זוג · גישה לתיק ולדוחות</small></div></div><hr style="border:0;border-top:1px solid var(--line);margin:12px 0"><div class="person"><div class="initial">עק</div><div><b>עידו כהן</b><small class="mini" style="display:block">בן משפחה · גישה מוגבלת</small></div></div></div>
+   </div>
+   <div class="card" style="margin-top:16px"><div class="cardhead"><h2>ישויות וחשבונות</h2><button class="btn" type="button">＋ הוספת ישות</button></div><div class="scroll"><table><thead><tr><th>שם הישות</th><th>סוג</th><th>בעלים / קשור ל־</th><th>חשבונות</th><th>סטטוס</th></tr></thead><tbody><tr><td><b>כהן אחזקות בע״מ</b></td><td>חברה</td><td>דוד כהן</td><td>2</td><td><span class="tag">פעילה</span></td></tr><tr><td><b>כהן השקעות</b></td><td>שותפות</td><td>משפחת כהן</td><td>3</td><td><span class="tag">פעילה</span></td></tr><tr><td><b>חשבון נאמנות משפחתי</b></td><td>נאמנות</td><td>נאמן חיצוני</td><td>2</td><td><span class="tag gray">בבדיקה</span></td></tr></tbody></table></div></div>
+  </section>
+
+  <section class="pages" id="portfolio">
+   <div class="pagehead"><div><h1>תיק והשקעות</h1><div class="sub">מרשם מאוחד של נכסים, חשבונות והשקעות מסורתיות ואלטרנטיביות</div></div><div class="actions"><button class="btn" data-go="data">ייבוא ועדכון נתונים</button><button class="btn primary" data-go="data">＋ השקעה חדשה</button></div></div>
+   <div class="filterrow"><label>חיפוש השקעה<input id="portfolioSearch" type="search" placeholder="שם נכס או מוסד"></label><label>אפיק<select id="portfolioClass"><option value="">כל האפיקים</option></select></label><label>מוסד<select id="portfolioBank"><option value="">כל המוסדות</option></select></label><button class="btn" id="clearPortfolio">ניקוי סינון</button></div>
+   <div class="grid kpis">
+    <div class="card"><div class="kpi-top">שווי נכסים</div><div class="value" id="portfolioAssets">₪54.3M</div><div class="mini">לפני ניכוי התחייבויות</div></div>
+    <div class="card"><div class="kpi-top">החזקות פעילות</div><div class="value" id="holdingCount">18</div><div class="mini">ב־8 אפיקים</div></div>
+    <div class="card"><div class="kpi-top">התחייבויות פתוחות</div><div class="value" id="portfolioCalls">₪2.1M</div><div class="mini">לקריאות הון עתידיות</div></div>
+    <div class="card"><div class="kpi-top">חוב</div><div class="value">₪5.7M</div><div class="mini">משכנתאות ואשראי</div></div>
+   </div>
+   <div class="card"><div class="cardhead"><h2>רשימת החזקות</h2><span class="mini" id="holdingCountLabel">נתוני המחשה</span></div><div class="scroll"><table><thead><tr><th>נכס / השקעה</th><th>אפיק</th><th>בעלים</th><th>מוסד / מנהל</th><th>מטבע</th><th>התחייבות</th><th>שווי</th></tr></thead><tbody id="holdingsBody"></tbody></table></div><div class="footnote">הערכים מוצגים בשקלים לצורכי הדגמה. להזנת נתונים, שערי חליפין והנחות מודל עברו ל״נתונים ובקרה״.</div></div>
+   <div class="grid cols2" style="margin-top:16px"><div class="card"><div class="cardhead"><h2>התחייבויות וקריאות הון</h2><span class="tag goldtag">2 קריאות צפויות</span></div><div class="alert"><span class="mark">₪</span><div><b>קרן אשראי פרטי</b><div class="mini">450,000 ₪ · מועד צפוי 15.01.2027</div></div></div><div class="alert"><span class="mark">₪</span><div><b>קרן הון סיכון</b><div class="mini">320,000 ₪ · מועד צפוי 01.02.2027</div></div></div></div><div class="card"><div class="cardhead"><h2>חלוקות אחרונות</h2><span class="mini">12 חודשים אחרונים</span></div><div class="alert"><span class="mark" style="background:#eaf5f1;color:#28745f">↓</span><div><b>קרן נדל״ן מניב</b><div class="mini">180,000 ₪ · 02.12.2026</div></div></div><div class="alert"><span class="mark" style="background:#eaf5f1;color:#28745f">↓</span><div><b>קרן אשראי פרטי</b><div class="mini">95,000 ₪ · 19.11.2026</div></div></div></div></div>
+  </section>
+
+  <section class="pages" id="analytics">
+   <div class="pagehead"><div><h1>ניתוח סיכונים</h1><div class="sub">חשיפות, מדיניות, נזילות ומבחני קיצון · הנתונים והמודל ניתנים לבקרה</div></div><div class="actions"><button class="btn" id="analyticsReset">איפוס סינון</button><button class="btn primary" data-go="scenarios">פתיחת סביבת סימולציה</button></div></div>
+   <div class="notice">הניתוח מבוסס על נתוני הדגמה והנחות פשוטות בלבד; אינו ייעוץ השקעות או חישוב סיכון מוסדי. אפשר לסנן לפי בעלים, מוסד, מדינה ומטבע. הסינון משפיע על כל המדדים והתרשימים במסך.</div>
+   <div class="filterrow" aria-label="סינון תיק לניתוח"><label>בעלים<select id="fOwner"><option value="">כל הבעלים</option></select></label><label>מוסד<select id="fBank"><option value="">כל המוסדות</option></select></label><label>מדינה<select id="fCountry"><option value="">כל המדינות</option></select></label><label>מטבע<select id="fCurrency"><option value="">כל המטבעות</option></select></label><label>מדיניות<select id="policy"><option value="conservative">שמרנית</option><option value="balanced" selected>מאוזנת</option><option value="growth">צמיחה</option></select></label></div>
+   <div class="grid kpis">
+    <div class="card"><div class="kpi-top">ציון סיכון משוער <span class="kpi-icon">◉</span></div><div class="value" id="riskScore">62 / 99</div><div class="mini" id="riskRangeNote">מעל טווח המדיניות 30–50</div></div>
+    <div class="card"><div class="kpi-top">תנודתיות שנתית משוערת <span class="kpi-icon">↕</span></div><div class="value" id="volatility">11.8%</div><div class="mini">מדד מודל מקורב, לפני מס והוצאות</div></div>
+    <div class="card"><div class="kpi-top">הפסד משוער בשנה חלשה <span class="kpi-icon">↓</span></div><div class="value" id="badYear">−18.4%</div><div class="mini">אומדן בהסתברות של כ־5%</div></div>
+    <div class="card"><div class="kpi-top">נזיל בתוך חודש <span class="kpi-icon">◷</span></div><div class="value" id="analyticsLiquid">₪17.8M</div><div class="mini">נכסים ללא חוב</div></div>
+   </div>
+   <div class="grid cols2">
+    <div class="card"><div class="cardhead"><h2>התאמה למדיניות השקעה</h2><span class="mini">משקל מתוך הנכסים</span></div><div class="risk-scale" aria-label="סולם סיכון חמש דרגות"><i style="flex:25"></i><i style="flex:15"></i><i style="flex:15"></i><i style="flex:17"></i><i style="flex:28"></i></div><div class="scale-meta"><span>שמרני</span><span>מאוזן</span><span>צמיחה</span><span>אגרסיבי</span></div><div id="policyAlloc" style="margin-top:16px"></div><div class="mini">הסמן מציין יעד מדיניות; הפסים מציגים הקצאה בפועל.</div></div>
+    <div class="card"><div class="cardhead"><h2>הון מול תרומה לסיכון</h2><span class="mini">השוואת חלק יחסי</span></div><div class="legend"><span><i class="dot" style="background:#28618b"></i>חלק בנכסים</span><span><i class="dot" style="background:#c6a24b"></i>תרומה יחסית לסיכון</span></div><div id="riskContribution"></div></div>
+   </div>
+   <div class="grid cols2">
+    <div class="card"><div class="cardhead"><h2>מבחני קיצון</h2><span class="mini">השפעה משוערת על ההון הנקי</span></div><div id="stressTests"></div></div>
+    <div class="card"><div class="cardhead"><h2>נזילות לפי זמן מימוש</h2><span class="mini">אחוז מסך הנכסים</span></div><div id="liquidityLadder"></div></div>
+   </div>
+   <div class="grid cols2">
+    <div class="card"><div class="cardhead"><h2>חשיפת מטבע נטו</h2><span class="mini">לאחר התחייבויות מטבעיות</span></div><div id="currencyExposure"></div></div>
+    <div class="card"><div class="cardhead"><h2>ריכוזיות לפי מוסד</h2><span class="mini">רף מעקב: 30% מהנכסים</span></div><div id="institutionExposure"></div></div>
+   </div>
+   <div class="card"><div class="cardhead"><h2>מפת נכסים</h2><span class="mini">סכומים במיליוני ₪ · אפס מציין אפיק ללא החזקה</span></div><div class="filterrow" style="margin-bottom:10px"><label>פילוח לפי<select id="matrixDimension"><option value="bank">מוסד</option><option value="country">מדינה</option><option value="currency">מטבע</option><option value="owner">בעלים</option></select></label><label style="display:flex;grid-template-columns:auto auto;align-items:center;gap:8px;padding-top:20px"><input id="heldOnly" type="checkbox" style="min-height:auto"> הצגת החזקות בלבד</label></div><div class="scroll"><table class="heat"><thead id="matrixHead"></thead><tbody id="matrixBody"></tbody></table></div></div>
+   <div class="footnote">הנחות, שערי חליפין ונתוני המקור ניתנים לעדכון במסך ״נתונים ובקרה״. סינון זמני אינו משנה את נתוני התיק.</div>
+  </section>
+
+  <section class="pages" id="scenarios">
+   <div class="pagehead"><div><h1>סימולציות ותכנון</h1><div class="sub">בדיקת השפעת שינויים אפשריים על הסיכון והנזילות, בלי שינוי בהחזקות בפועל</div></div><div class="actions"><button class="btn" id="resetScenario">איפוס שינויים</button><button class="btn gold" id="copyMemo">העתקת תקציר לוועדה</button></div></div>
+   <div class="notice">תרחישי ״מה אם״ הם כלי לדיון בלבד. תוצאות תלויות בהנחות המודל; אין כאן הוראות מסחר, ביצוע פעולה או המלצה. החלטות מחייבות בדיקה מקצועית ואישור יועץ מורשה.</div>
+   <div class="scenario-layout">
+    <div class="card">
+     <div class="cardhead"><h2>שינוי משקל בין שמרני לאגרסיבי</h2><span class="tag gray">תרחיש לא שמור</span></div>
+     <div class="rangebox"><div style="display:flex;justify-content:space-between;gap:10px"><b>היקף העברת נכסים</b><b id="dialValue">ללא שינוי</b></div><input id="scenarioDial" type="range" min="-50" max="50" step="5" value="0" aria-label="העברה בין שמרני לאגרסיבי"><div class="range-labels"><span>שמרני יותר</span><span>ללא שינוי</span><span>אגרסיבי יותר</span></div><p class="mini" id="dialDescription" style="margin:10px 0 0">הזיזו את הסרגל כדי לבחון שינוי מודל.</p></div>
+     <div class="grid cols2" style="margin-top:14px">
+      <div><h3>הפחתת סיכון</h3><div id="defensiveLevers"></div></div><div><h3>הגדלת סיכון</h3><div id="growthLevers"></div></div>
+     </div>
+     <div class="card" style="box-shadow:none;margin-top:14px;padding:14px">
+      <div class="cardhead"><h3>העברה מותאמת בין אפיקים</h3><span class="mini">עד 100% מהאפיק המקורי</span></div>
+      <div class="filterrow" style="margin:0;align-items:end"><label>העברה מתוך<select id="customFrom"></select></label><label>העברה אל<select id="customTo"></select></label><label>אחוז<input id="customPercent" type="number" min="1" max="100" value="25" style="width:90px"></label><button class="btn" id="addCustom">הוספת העברה</button></div><div id="customMoves" class="mini" style="margin-top:10px"></div>
+     </div>
+    </div>
+    <div class="card"><div class="cardhead"><h2>לפני ואחרי</h2><span class="mini">תרחיש המחשה</span></div><div class="scroll"><table class="compare"><thead><tr><th>מדד</th><th>כיום</th><th>אחרי השינוי</th></tr></thead><tbody id="scenarioCompare"></tbody></table></div><div class="footnote">ההשוואה מתעדכנת עם כל שינוי. לא נשמרת היסטוריית תרחישים.</div></div>
+   </div>
+   <div class="card" style="margin-top:16px"><div class="cardhead"><div><h2>המחשת טווח הון לעשר שנים</h2><div class="mini">טווח המחשה סביב מסלול אמצעי · לפני מס, הוצאות והפקדות עתידיות</div></div><div class="legend"><span><i class="dot" style="background:#28618b"></i>כיום</span><span><i class="dot" style="background:#c6a24b"></i>תרחיש</span></div></div><svg id="projection" class="projection" role="img" aria-label="תרשים המחשת הון צפוי לעשר שנים"></svg><div class="mini">הטווח אינו תחזית או התחייבות לתשואה. תוצאות העבר והמודל אינן מבטיחות תוצאות עתידיות.</div></div>
+  </section>
+
+  <section class="pages" id="data">
+   <div class="pagehead"><div><h1>נתונים ובקרה</h1><div class="sub">הזנת החזקות, ייבוא מקובץ ובדיקת הנחות ושערי חליפין</div></div><div class="actions"><button class="btn" id="downloadCsv">הורדת CSV</button><button class="btn primary" id="addHolding">＋ הוספת החזקה</button></div></div>
+   <div class="notice">הנתונים במסמך זה הם להמחשה ונשמרים מקומית בדפדפן. לפני שימוש אמיתי יש להגדיר הרשאות, הצפנה, ביקורת ואימות נתונים.</div>
+   <div class="grid kpis">
+    <div class="card"><div class="kpi-top">החזקות במעקב</div><div class="value" id="dataCount">18</div><div class="mini">רשומות בתיק</div></div>
+    <div class="card"><div class="kpi-top">ממתינות לבדיקה</div><div class="value" id="uncheckedCount">3</div><div class="mini">סמן החזקה לאחר אימות</div></div>
+    <div class="card"><div class="kpi-top">שיעור בדיקה</div><div class="value" id="checkedPercent">83%</div><div class="mini">מתוך הרשומות הקיימות</div></div>
+    <div class="card"><div class="kpi-top">מטבעות בשימוש</div><div class="value" id="currencyCount">5</div><div class="mini">שערים ניתנים לעדכון להמחשה</div></div>
+   </div>
+   <div class="card"><div class="cardhead"><h2>רשימת החזקות לעריכה</h2><span class="mini">סכומים במיליוני מטבע מקומי · עריכה מעדכנת את תצוגות הניתוח</span></div><div class="tabletools"><input id="dataSearch" type="search" placeholder="חיפוש לפי נכס, מוסד או בעלים" aria-label="חיפוש נתונים"><button class="btn" id="undoData" disabled>ביטול שינוי</button><button class="btn" id="redoData" disabled>ביצוע מחדש</button><span id="dataStatus" class="statusline" aria-live="polite"></span></div><div class="scroll"><table><thead><tr><th>אפיק</th><th>נכס</th><th>בעלים</th><th>מוסד</th><th>מדינה</th><th>מטבע</th><th>שווי (מ׳ מטבע)</th><th>התחייבות (מ׳ מטבע)</th><th>נבדק</th><th></th></tr></thead><tbody id="dataBody"></tbody></table></div></div>
+   <div class="grid cols2" style="margin-top:16px">
+    <div class="card"><div class="cardhead"><h2>ייבוא נתונים</h2><span class="tag gray">CSV / TSV</span></div><p class="mini">עמודות לפי הסדר: אפיק, נכס, בעלים, מוסד, מדינה, מטבע, שווי במיליוני מטבע מקומי, התחייבות במיליוני מטבע מקומי. שורות שגויות ידווחו ולא יתווספו.</p><label class="field">הדבקת שורות<textarea id="csvPaste" rows="5" placeholder="מניות סחירות,קרן סל ארה״ב,משפחת כהן,בנק לאומי,IL,USD,1.25,0"></textarea></label><div class="tabletools" style="margin-top:10px"><button class="btn primary" id="importCsv">ייבוא שורות</button><label class="btn" for="csvFile">בחירת קובץ CSV</label><input id="csvFile" type="file" accept=".csv,.tsv,.txt" hidden><span id="importStatus" class="statusline" role="status"></span></div></div>
+    <div class="card"><div class="cardhead"><h2>שערי חליפין והנחות מודל</h2><span class="mini">ערכי הדגמה בלבד</span></div><p class="mini">שערי הדגמה לשקלים ליחידת מטבע. שינוי שער מעדכן את שווי הנכסים והחשיפות. אלה אינם שערים חיים. הנחות הסיכון הן אומדנים כלליים, לא נתוני שוק ולא תחזית.</p><div class="filterrow"><label>דולר ארה״ב (₪)<input id="fxUSD" type="number" min="0.01" step="0.0001" value="3.65"></label><label>אירו (₪)<input id="fxEUR" type="number" min="0.01" step="0.0001" value="3.95"></label><label>ליש״ט (₪)<input id="fxGBP" type="number" min="0.01" step="0.0001" value="4.6"></label><label>פרנק שווייצרי (₪)<input id="fxCHF" type="number" min="0.01" step="0.0001" value="4.1"></label><label>דולר קנדי (₪)<input id="fxCAD" type="number" min="0.01" step="0.0001" value="2.65"></label></div><label class="field">הנחת מדיניות סיכון<select id="defaultPolicy"><option value="conservative">שמרנית</option><option value="balanced" selected>מאוזנת</option><option value="growth">צמיחה</option></select></label><div class="footnote">עריכת נתון משפיעה על תצוגות ההדגמה; אין חיבור לבנקים או לשערים בזמן אמת.</div></div>
+   </div>
+  </section>
+
+  <section class="pages" id="documents">
+   <div class="pagehead"><div><h1>מסמכים ודוחות</h1><div class="sub">מאגר מסמכים משפחתי, דיווחים ותהליכי עבודה</div></div><div class="actions"><button class="btn">הפקת דוח</button><button class="btn primary">＋ העלאת מסמך</button></div></div>
+   <div class="grid kpis"><div class="card"><div class="kpi-top">מסמכים</div><div class="value">246</div><div class="mini">במאגר המשפחה</div></div><div class="card"><div class="kpi-top">דוחות מוכנים</div><div class="value">12</div><div class="mini">לרבעון הנוכחי</div></div><div class="card"><div class="kpi-top">משימות פתוחות</div><div class="value">7</div><div class="mini">2 באיחור</div></div><div class="card"><div class="kpi-top">ממתינים לאישור</div><div class="value">3</div><div class="mini">מסמכים / פעולות</div></div></div>
+   <div class="grid cols2"><div class="card"><div class="cardhead"><h2>מסמכים אחרונים</h2><button class="btn">לכל המסמכים</button></div><div class="scroll"><table><thead><tr><th>שם מסמך</th><th>סוג</th><th>תאריך</th><th>הרשאה</th></tr></thead><tbody><tr><td><b>דוח תיק השקעות Q3</b></td><td>דוח רבעוני</td><td>15.12.26</td><td><span class="tag">משפחה</span></td></tr><tr><td><b>Capital Call – Fund A</b></td><td>קריאת הון</td><td>10.12.26</td><td><span class="tag goldtag">צוות בלבד</span></td></tr><tr><td><b>הסכם השקעה – קרן B</b></td><td>הסכם</td><td>03.12.26</td><td><span class="tag goldtag">צוות בלבד</span></td></tr><tr><td><b>דוח שווי נדל״ן</b></td><td>הערכת שווי</td><td>28.11.26</td><td><span class="tag">משפחה</span></td></tr></tbody></table></div></div>
+    <div class="card"><div class="cardhead"><h2>משימות קרובות</h2><span class="mini">7 פתוחות</span></div><div class="alert"><span class="mark">◷</span><div><b>מעקב אחר קריאת הון</b><div class="mini">דניאל לוי · 15.01.2027</div></div><span class="tag goldtag" style="margin-inline-start:auto">דחוף</span></div><div class="alert"><span class="mark">▤</span><div><b>איסוף דוחות בנק שנתיים</b><div class="mini">נועה כהן · 20.01.2027</div></div></div><div class="alert"><span class="mark">✓</span><div><b>אישור דוח רבעוני</b><div class="mini">ממתין לאישור המשפחה</div></div></div></div>
+   </div>
+  </section>
+ </div>
+</main>
+</div>
+<script>
+const groups=[
+ {id:'cash',name:'מזומן ופיקדונות',risk:2,ret:3.5,liq:0,stress:[0,0,0,0,0],color:'#b9c7d2'},
+ {id:'bonds',name:'אג״ח',risk:22,ret:4.6,liq:1,stress:[-10,-12,-3,-5,-4],color:'#7fa6c2'},
+ {id:'equity',name:'מניות סחירות',risk:72,ret:7.5,liq:0,stress:[-35,-18,-28,-22,-12],color:'#24577e'},
+ {id:'private',name:'השקעות פרטיות',risk:83,ret:9,liq:4,stress:[-28,-12,-20,-14,-10],color:'#c6a24b'},
+ {id:'property',name:'נדל״ן',risk:48,ret:6,liq:3,stress:[-18,-11,-8,-13,-28],color:'#7592aa'},
+ {id:'real',name:'נכסים ריאליים',risk:43,ret:4,liq:2,stress:[-16,7,-6,-3,-3],color:'#9a8051'},
+ {id:'digital',name:'נכסים דיגיטליים',risk:95,ret:10,liq:0,stress:[-65,-45,-55,-15,-15],color:'#8477aa'},
+ {id:'pension',name:'פנסיה וביטוח',risk:37,ret:5.5,liq:4,stress:[-16,-9,-11,-9,-8],color:'#9a706d'},
+ {id:'debt',name:'התחייבויות',risk:0,ret:0,liq:0,stress:[0,0,0,0,0],color:'#718092'}
+];
+const fxRates={ILS:1,USD:3.65,EUR:3.95,GBP:4.6,CHF:4.1,CAD:2.65,JPY:.023};
+for(const code of Object.keys(fxRates)){const saved=Number(localStorage.getItem(`alphatech-fx-${code}`));if(saved>0)fxRates[code]=saved}
+const holdings=[
+ {id:1,g:'cash',asset:'עו״ש ויתרות מזומן',owner:'דוד כהן',bank:'בנק לאומי',country:'IL',currency:'ILS',value:4.2,commitment:0,checked:true},
+ {id:2,g:'cash',asset:'פיקדונות קצרי טווח',owner:'כהן אחזקות',bank:'בנק הפועלים',country:'IL',currency:'ILS',value:5.1,commitment:0,checked:true},
+ {id:3,g:'cash',asset:'קרן כספית דולרית',owner:'נאמנות משפחתית',bank:'J.P. Morgan',country:'US',currency:'USD',value:1.7,commitment:0,checked:true},
+ {id:4,g:'bonds',asset:'אג״ח ממשלת ישראל',owner:'דוד כהן',bank:'בנק לאומי',country:'IL',currency:'ILS',value:4.5,commitment:0,checked:true},
+ {id:5,g:'bonds',asset:'אג״ח צמוד מדד',owner:'דוד כהן',bank:'בנק מזרחי',country:'IL',currency:'ILS',value:2.7,commitment:0,checked:true},
+ {id:6,g:'bonds',asset:'קרן אג״ח קונצרני',owner:'נאמנות משפחתית',bank:'UBS',country:'LU',currency:'EUR',value:2.3,commitment:0,checked:true},
+ {id:7,g:'equity',asset:'מניות ישראל',owner:'דוד כהן',bank:'בנק הפועלים',country:'IL',currency:'ILS',value:4.6,commitment:0,checked:true},
+ {id:8,g:'equity',asset:'קרן סל S&P 500',owner:'כהן אחזקות',bank:'Interactive Brokers',country:'US',currency:'USD',value:5.2,commitment:0,checked:true},
+ {id:9,g:'equity',asset:'מניות אירופה ויפן',owner:'נאמנות משפחתית',bank:'UBS',country:'CH',currency:'EUR',value:2.5,commitment:0,checked:true},
+ {id:10,g:'equity',asset:'מניות מעסיק ו-RSU',owner:'דוד כהן',bank:'J.P. Morgan',country:'US',currency:'USD',value:7.8,commitment:0,checked:false},
+ {id:11,g:'private',asset:'קרן אשראי פרטי',owner:'כהן השקעות',bank:'מנהל קרן',country:'US',currency:'USD',value:3.1,commitment:0.45,checked:true},
+ {id:12,g:'private',asset:'קרן הון סיכון',owner:'כהן אחזקות',bank:'שותפות מוגבלת',country:'IL',currency:'USD',value:2.7,commitment:1.3,checked:false},
+ {id:13,g:'private',asset:'קרן רכישות',owner:'כהן אחזקות',bank:'מנהל קרן',country:'LU',currency:'EUR',value:2.2,commitment:0.35,checked:true},
+ {id:14,g:'property',asset:'דירות מגורים',owner:'דוד ומיכל כהן',bank:'החזקה ישירה',country:'IL',currency:'ILS',value:8.6,commitment:0,checked:true},
+ {id:15,g:'property',asset:'נדל״ן מסחרי',owner:'כהן אחזקות',bank:'החזקה ישירה',country:'DE',currency:'EUR',value:3.7,commitment:0,checked:true},
+ {id:16,g:'real',asset:'קרן תשתיות',owner:'נאמנות משפחתית',bank:'מנהל קרן',country:'CA',currency:'CAD',value:1.2,commitment:0,checked:true},
+ {id:17,g:'real',asset:'זהב ואמנות',owner:'דוד כהן',bank:'החזקה ישירה',country:'IL',currency:'USD',value:1.4,commitment:0,checked:true},
+ {id:18,g:'digital',asset:'ביטקוין ואת׳ר',owner:'עידו כהן',bank:'Coinbase',country:'US',currency:'USD',value:0.85,commitment:0,checked:true},
+ {id:19,g:'pension',asset:'פנסיה וקרנות השתלמות',owner:'דוד כהן',bank:'חברת ביטוח ישראלית',country:'IL',currency:'ILS',value:5.1,commitment:0,checked:true},
+ {id:20,g:'debt',asset:'משכנתאות ואשראי',owner:'דוד ומיכל כהן',bank:'בנק לאומי',country:'IL',currency:'ILS',value:5.7,commitment:0,checked:true}
+];
+holdings.forEach(h=>{h.value/=fxRates[h.currency]||1;h.commitment/=fxRates[h.currency]||1});
+const policies={
+ conservative:{range:[10,35],weights:{cash:22,bonds:38,equity:12,private:5,property:12,real:3,digital:0,pension:8}},
+ balanced:{range:[30,50],weights:{cash:12,bonds:25,equity:30,private:10,property:12,real:3,digital:1,pension:7}},
+ growth:{range:[50,75],weights:{cash:7,bonds:15,equity:38,private:18,property:12,real:3,digital:2,pension:5}}
+};
+const shocks=[
+ {name:'משבר פיננסי בסגנון 2008',index:0},
+ {name:'עלייה חדה בריבית',index:1},
+ {name:'ירידה חדה במניות טכנולוגיה',index:2},
+ {name:'זעזוע ממוקד בישראל',index:3},
+ {name:'שפל בשוק הנדל״ן',index:4}
+];
+const liquidityNames=['בתוך שבוע','בתוך חודש','בתוך 3 חודשים','בתוך שנה','יותר משנה'];
+const byId=id=>document.getElementById(id);
+const group=id=>groups.find(g=>g.id===id);
+const valueILS=h=>Number(h.value||0)*(fxRates[h.currency]||1);
+const commitmentILS=h=>Number(h.commitment||0)*(fxRates[h.currency]||1);
+const money=n=>'₪'+new Intl.NumberFormat('he-IL',{maximumFractionDigits:1}).format(n)+'M';
+const percent=n=>new Intl.NumberFormat('he-IL',{maximumFractionDigits:1,minimumFractionDigits:1}).format(n)+'%';
+let filters={owner:'',bank:'',country:'',currency:''};
+let scenario={dial:0,levers:[],custom:[]};
+let history=[],future=[],editTimer;
+const currentPolicy=()=>policies[byId('policy')?.value||'balanced'];
+function selectedHoldings(){
+ return holdings.filter(h=>(!filters.owner||h.owner===filters.owner)&&(!filters.bank||h.bank===filters.bank)&&(!filters.country||h.country===filters.country)&&(!filters.currency||h.currency===filters.currency));
+}
+function stats(list){
+ const assets=list.filter(h=>h.g!=='debt'),total=assets.reduce((s,h)=>s+valueILS(h),0);
+ const debtTotal=list.filter(h=>h.g==='debt').reduce((s,h)=>s+valueILS(h),0),net=total-debtTotal;
+ const weights={};for(const h of assets)weights[h.g]=(weights[h.g]||0)+valueILS(h);
+ const vol=assets.reduce((s,h)=>s+valueILS(h)*(group(h.g)?.risk||0)/100,0)/(total||1)*.19;
+ const rawScore=Math.round(1+98*Math.min(.99,vol/.25)),score=Math.max(1,Math.min(99,rawScore));
+ const expected=assets.reduce((s,h)=>s+valueILS(h)*(group(h.g)?.ret||0)/100,0)/(total||1);
+ const liquid=assets.filter(h=>(group(h.g)?.liq||0)<=1).reduce((s,h)=>s+valueILS(h),0);
+ const calls=assets.reduce((s,h)=>s+commitmentILS(h),0);
+ const stress=shocks.map(shock=>assets.reduce((s,h)=>s+valueILS(h)*((group(h.g)?.stress[shock.index]||0)/100),0)/(net||1)*100);
+ const riskContribution={};for(const g of groups.filter(g=>g.id!=='debt'))riskContribution[g.id]=(weights[g.id]||0)*(g.risk/100);
+ const rcTotal=Object.values(riskContribution).reduce((s,v)=>s+v,0)||1;
+ Object.keys(riskContribution).forEach(id=>riskContribution[id]=riskContribution[id]/rcTotal*100);
+ return{assets:total,debts:debtTotal,net,weights,vol,score,expected,liquid,calls,stress,riskContribution};
+}
+function fmtMoney(n){return money(n)}
+function safely(text){return String(text??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderOptions(){
+ const set=(id,values,label)=>{const el=byId(id);if(!el)return;const old=el.value;el.innerHTML=`<option value="">${label}</option>`+values.map(v=>`<option value="${safely(v)}">${safely(v)}</option>`).join('');if(values.includes(old))el.value=old};
+ set('fOwner',[...new Set(holdings.map(h=>h.owner))].sort(),'כל הבעלים');
+ set('fBank',[...new Set(holdings.map(h=>h.bank))].sort(),'כל המוסדות');
+ set('fCountry',[...new Set(holdings.map(h=>h.country))].sort(),'כל המדינות');
+ set('fCurrency',[...new Set(holdings.map(h=>h.currency))].sort(),'כל המטבעות');
+ set('portfolioClass',groups.filter(g=>g.id!=='debt').map(g=>g.name),'כל האפיקים');
+ set('portfolioBank',[...new Set(holdings.map(h=>h.bank))].sort(),'כל המוסדות');
+}
+function updateSummary(){
+ const s=stats(holdings);
+ byId('dashNet').textContent=fmtMoney(s.net);byId('dashAssets').textContent=fmtMoney(s.assets);
+ byId('dashLiquid').textContent=fmtMoney(s.liquid);byId('dashCalls').textContent=fmtMoney(s.calls);
+ byId('portfolioAssets').textContent=fmtMoney(s.assets);byId('portfolioCalls').textContent=fmtMoney(s.calls);
+ const summary=holdings.filter(h=>h.g!=='debt');
+ byId('dashboardAllocation').innerHTML=groups.filter(g=>g.id!=='debt'&&(s.weights[g.id]||0)>0).map(g=>`<div class="allocrow"><span>${g.name}</span><div class="track"><i style="width:${Math.min(100,s.weights[g.id]/s.assets*100)}%;background:${g.color}"></i></div><b>${percent(s.weights[g.id]/s.assets*100)}</b></div>`).join('');
+ const global=stats(summary);byId('dashRisk').innerHTML=`${global.score} <span style="font-size:15px;font-weight:400">/ 99</span>`;byId('dashRiskBar').style.width=global.score+'%';
+}
+function renderPortfolio(){
+ const q=byId('portfolioSearch').value.trim().toLowerCase(),className=byId('portfolioClass').value,bank=byId('portfolioBank').value;
+ const rows=holdings.filter(h=>(!q||`${h.asset} ${h.bank} ${h.owner}`.toLowerCase().includes(q))&&(!className||group(h.g).name===className)&&(!bank||h.bank===bank));
+ byId('holdingsBody').innerHTML=rows.map(h=>`<tr><td><b>${safely(h.asset)}</b></td><td>${safely(group(h.g).name)}</td><td>${safely(h.owner)}</td><td>${safely(h.bank)}</td><td>${h.currency}</td><td class="num">${h.commitment?fmtMoney(commitmentILS(h)):'—'}</td><td class="num">${fmtMoney(valueILS(h))}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">לא נמצאו החזקות לפי הסינון</td></tr>';
+ byId('holdingCountLabel').textContent=`${rows.length} רשומות · נתוני המחשה`;
+ byId('holdingCount').textContent=holdings.filter(h=>h.g!=='debt').length;
+}
+function barRow(label,value,maximum,color,extra=''){
+ return `<div class="allocrow"><span>${safely(label)}</span><div class="track"><i style="width:${Math.max(0,Math.min(100,maximum?value/maximum*100:0))}%;background:${color}"></i>${extra}</div><b>${percent(value)}</b></div>`;
+}
+function renderRisk(){
+ const list=selectedHoldings(),s=stats(list),policy=currentPolicy();
+ const scoreStatus=s.score<policy.range[0]?`מתחת לטווח המדיניות ${policy.range.join('–')}`:s.score>policy.range[1]?`מעל טווח המדיניות ${policy.range.join('–')}`:`בתוך טווח המדיניות ${policy.range.join('–')}`;
+ byId('riskScore').textContent=`${s.score} / 99`;byId('riskRangeNote').textContent=scoreStatus;
+ byId('volatility').textContent=percent(s.vol*100);byId('badYear').textContent='−'+percent(Math.max(0,s.vol*1.65*100));
+ byId('analyticsLiquid').textContent=fmtMoney(s.liquid);
+ const assetTotal=s.assets||1;
+ const policyGroups=groups.filter(g=>g.id!=='debt'&&((s.weights[g.id]||0)>0||policy.weights[g.id]));
+ const policyScale=Math.max(20,...policyGroups.flatMap(g=>[(s.weights[g.id]||0)/assetTotal*100,policy.weights[g.id]||0]));
+ byId('policyAlloc').innerHTML=policyGroups.map(g=>{
+  const actual=(s.weights[g.id]||0)/assetTotal*100,target=policy.weights[g.id]||0;
+  return `<div class="allocrow"><span>${g.name}</span><div class="track"><i style="width:${Math.min(100,actual/policyScale*100)}%;background:${g.color}"></i><i class="target" style="inset-inline-start:${Math.min(100,target/policyScale*100)}%"></i></div><b>${percent(actual)}</b></div>`;
+ }).join('');
+ const present=groups.filter(g=>g.id!=='debt'&&(s.weights[g.id]||0)>0),rcMax=Math.max(1,...present.flatMap(g=>[(s.weights[g.id]||0)/assetTotal*100,s.riskContribution[g.id]||0]));
+ byId('riskContribution').innerHTML=present.map(g=>`<div class="two-bars"><span>${g.name}</span><div class="dual"><span><i style="width:${Math.min(100,(s.weights[g.id]||0)/assetTotal*100/rcMax*100)}%;background:#28618b"></i></span><span><i style="width:${Math.min(100,(s.riskContribution[g.id]||0)/rcMax*100)}%;background:#c6a24b"></i></span></div><b style="text-align:end;direction:ltr">${percent(s.riskContribution[g.id]||0)}</b></div>`).join('')||'<div class="empty">אין נתונים להצגה</div>';
+ byId('stressTests').innerHTML=shocks.map((shock,i)=>{const change=s.stress[i];return `<div class="allocrow"><span>${shock.name}</span><div class="track"><i style="width:${Math.min(100,Math.abs(change)/40*100)}%;background:${change<0?'var(--red)':'var(--green)'}"></i></div><b>${change<0?'−':''}${percent(Math.abs(change))}</b></div>`}).join('');
+ const liquidity=groups.filter(g=>g.id!=='debt').reduce((arr,g)=>{arr[g.liq]+=(s.weights[g.id]||0);return arr},[0,0,0,0,0]);
+ const maxL=Math.max(1,...liquidity);
+ byId('liquidityLadder').innerHTML=liquidityNames.map((name,i)=>`<div class="allocrow"><span>${name}</span><div class="track"><i style="width:${liquidity[i]/maxL*100}%;background:${i<=1?'#28618b':'#c6a24b'}"></i></div><b>${percent(s.assets?liquidity[i]/s.assets*100:0)}</b></div>`).join('');
+ const currencyValues={};for(const h of list)currencyValues[h.currency]=(currencyValues[h.currency]||0)+(h.g==='debt'?-valueILS(h):valueILS(h));
+ const sortedCurrency=Object.entries(currencyValues).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])),maxC=Math.max(1,...sortedCurrency.map(([,v])=>Math.abs(v)));
+ byId('currencyExposure').innerHTML=sortedCurrency.map(([ccy,v])=>`<div class="allocrow"><span>${ccy}</span><div class="track"><i style="width:${Math.min(100,Math.abs(v)/maxC*100)}%;background:${v<0?'var(--red)':'#28618b'}"></i></div><b>${percent(s.net?v/s.net*100:0)}</b></div>`).join('')||'<div class="empty">אין נתונים להצגה</div>';
+ const banks={};for(const h of list)if(h.g!=='debt')banks[h.bank]=(banks[h.bank]||0)+valueILS(h);
+ const entries=Object.entries(banks).sort((a,b)=>b[1]-a[1]),maxBank=Math.max(1,...entries.map(([,v])=>v));
+ byId('institutionExposure').innerHTML=entries.slice(0,8).map(([name,v])=>`<div class="allocrow"><span>${safely(name)}</span><div class="track"><i style="width:${v/maxBank*100}%;background:${v/s.assets>.3?'var(--gold)':'#28618b'}"></i><i class="target" style="inset-inline-start:${Math.min(100,.3/maxBank*100)}%"></i></div><b>${percent(v/s.assets*100)}</b></div>`).join('')||'<div class="empty">אין נתונים להצגה</div>';
+ renderMatrix(list);
+}
+function renderMatrix(list){
+ const dim=byId('matrixDimension').value,only=byId('heldOnly').checked;
+ const names={bank:'מוסד',country:'מדינה',currency:'מטבע',owner:'בעלים'};
+ const cols=[...new Set(list.map(h=>h[dim]))].sort((a,b)=>a.localeCompare(b,'he'));
+ const rows=groups.filter(g=>!only||list.some(h=>h.g===g.id));
+ const amountFor=(g,c)=>list.filter(h=>h.g===g.id&&(c===undefined||h[dim]===c)).reduce((sum,h)=>sum+(g.id==='debt'?-valueILS(h):valueILS(h)),0);
+ byId('matrixHead').innerHTML=`<tr><th>אפיק</th>${cols.map(c=>`<th>${safely(c)}</th>`).join('')}<th>סך הכול</th></tr>`;
+ byId('matrixHead').setAttribute('aria-label',`חלוקה לפי ${names[dim]}`);
+ const values=rows.flatMap(g=>cols.map(c=>Math.abs(amountFor(g,c)))),max=Math.max(.01,...values);
+ byId('matrixBody').innerHTML=rows.map(g=>{
+  const cells=cols.map(c=>{const v=amountFor(g,c);return `<td class="valuecell" style="${v?`background:rgba(51,115,161,${(.08+.5*Math.sqrt(Math.abs(v)/max)).toFixed(2)})`:''}">${v?`${v<0?'−':''}${new Intl.NumberFormat('he-IL',{maximumFractionDigits:2}).format(Math.abs(v))}`:'—'}</td>`}).join('');
+  const total=amountFor(g);
+  return `<tr><td><i class="dot" style="background:${g.color}"></i>${g.name}</td>${cells}<td class="valuecell"><b>${total?`${total<0?'−':''}${new Intl.NumberFormat('he-IL',{maximumFractionDigits:2}).format(Math.abs(total))}`:'—'}</b></td></tr>`;
+ }).join('')||`<tr><td colspan="${cols.length+2}" class="empty">אין נתונים להצגה</td></tr>`;
+}
+function baselineScenario(){
+ const totals={};for(const h of holdings)if(h.g!=='debt')totals[h.g]=(totals[h.g]||0)+valueILS(h);
+ return totals;
+}
+function applyScenario(){
+ const base=baselineScenario(),moved={...base};
+ const transfer=(from,to,share)=>{const amount=(moved[from]||0)*share;if(amount<=0)return;moved[from]-=amount;moved[to]=(moved[to]||0)+amount};
+ if(scenario.dial<0)transfer('equity','bonds',Math.abs(scenario.dial)/100);
+ if(scenario.dial>0)transfer('cash','equity',scenario.dial/100);
+ const actions={
+ single:()=>transfer('equity','bonds',.15),
+ liquidity:()=>transfer('private','cash',.2),
+ currency:()=>transfer('equity','bonds',.08),
+ stocks:()=>transfer('bonds','equity',.15),
+ private:()=>transfer('cash','private',.15),
+ crypto:()=>transfer('cash','digital',.1)
+ };
+ scenario.levers.forEach(id=>actions[id]?.());
+ scenario.custom.forEach(x=>transfer(x.from,x.to,x.percent/100));
+ return {base,moved};
+}
+function modeled(totals){
+ const assets=Object.values(totals).reduce((s,v)=>s+v,0)||1;
+ const vol=Object.entries(totals).reduce((s,[id,v])=>s+v*(group(id)?.risk||0)/100,0)/assets*.19;
+ const score=Math.max(1,Math.min(99,Math.round(1+98*Math.min(.99,vol/.25))));
+ const expected=Object.entries(totals).reduce((s,[id,v])=>s+v*(group(id)?.ret||0)/100,0)/assets;
+ const liquid=Object.entries(totals).reduce((s,[id,v])=>s+((group(id)?.liq||0)<=1?v:0),0);
+ const worst=Math.min(...shocks.map(x=>Object.entries(totals).reduce((s,[id,v])=>s+v*(group(id)?.stress[x.index]||0)/100,0)/assets*100));
+ return {assets,vol,score,expected,liquid,worst};
+}
+function drawProjection(before,after,hasScenario){
+ const svg=byId('projection'),w=Math.max(320,svg.clientWidth||640),h=220,pad={x:38,y:12,b:28},years=10;
+ const growth=(m,y,mult)=>m.assets*Math.pow(1+m.expected, y)*(1+mult*m.vol*Math.sqrt(y));
+ const ceiling=Math.max(growth(before,years,1.28),hasScenario?growth(after,years,1.28):0)*1.05||1;
+ const x=y=>pad.x+(w-pad.x-12)*y/years,y=v=>h-pad.b-(h-pad.b-pad.y)*v/ceiling;
+ const pts=(m,delta)=>Array.from({length:11},(_,i)=>`${x(i)},${y(growth(m,i,delta))}`).join(' ');
+ const area=(m,cls)=>`<polygon class="${cls}" points="${pts(m,1.28)} ${Array.from({length:11},(_,i)=>10-i).map(i=>`${x(i)},${y(growth(m,i,-1.28))}`).join(' ')}"/>`;
+ const grid=[0,.5,1].map(f=>{const yy=pad.y+(h-pad.b-pad.y)*f;return `<line class="base" x1="${pad.x}" x2="${w-8}" y1="${yy}" y2="${yy}"/>`}).join('');
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ svg.innerHTML=grid+area(before,'area')+`<polyline class="path-current" points="${pts(before,0)}"/>`+(hasScenario?area(after,'area-after')+`<polyline class="path-after" points="${pts(after,0)}"/>`:'')+`<text x="${pad.x}" y="${h-5}">היום</text><text x="${w/2}" y="${h-5}" text-anchor="middle">שנה 5</text><text x="${w-8}" y="${h-5}" text-anchor="end">שנה 10</text><text x="${pad.x+4}" y="${pad.y+11}">${money(ceiling)}</text>`;
+}
+function scenarioRender(){
+ const {base,moved}=applyScenario(),before=modeled(base),after=modeled(moved),changed=scenario.dial!==0||scenario.levers.length>0||scenario.custom.length>0;
+ const dial=byId('scenarioDial');dial.value=scenario.dial;
+ byId('dialValue').textContent=scenario.dial===0?'ללא שינוי':`${scenario.dial>0?'+':''}${scenario.dial}%`;
+ byId('dialDescription').textContent=scenario.dial<0?`${Math.abs(scenario.dial)}% מהחשיפה למניות מועברת לאג״ח ממשלתי.`:scenario.dial>0?`${scenario.dial}% מהמזומן מועבר למניות סחירות.`:'הזיזו את הסרגל כדי לבחון שינוי מודל.';
+ const levers=[
+  {id:'single',label:'הפחתת חשיפה למניות',desc:'מעבירים חלק מהמניות הסחירות לאג״ח'},
+  {id:'liquidity',label:'הגדלת נזילות',desc:'מעבירים חלק מההשקעות הפרטיות למזומן'},
+  {id:'currency',label:'הפחתת חשיפה למניות',desc:'העברה נוספת למכשירים סולידיים'},
+  {id:'stocks',label:'הגדלת רכיב המניות',desc:'מעבירים חלק מהאג״ח למניות'},
+  {id:'private',label:'הגדלת השקעות פרטיות',desc:'מעבירים חלק מהמזומן לפרייבט'},
+  {id:'crypto',label:'הגדלת נכסים דיגיטליים',desc:'מעבירים חלק מהמזומן לנכסים דיגיטליים'}
+ ];
+ const makeLever=l=>`<label class="lever"><span><b>${l.label}</b><small>${l.desc}</small></span><input class="switch" type="checkbox" data-lever="${l.id}" ${scenario.levers.includes(l.id)?'checked':''} aria-label="${l.label}"></label>`;
+ byId('defensiveLevers').innerHTML=levers.slice(0,3).map(makeLever).join('');
+ byId('growthLevers').innerHTML=levers.slice(3).map(makeLever).join('');
+ const options=groups.filter(g=>g.id!=='debt').map(g=>`<option value="${g.id}">${g.name}</option>`).join('');
+ const from=byId('customFrom').value||'equity',to=byId('customTo').value||'bonds';
+ byId('customFrom').innerHTML=options;byId('customTo').innerHTML=options;
+ byId('customFrom').value=from;byId('customTo').value=to;
+ byId('customMoves').innerHTML=scenario.custom.map((c,i)=>`<span class="tag gray" style="margin:3px">${group(c.from).name} ← ${group(c.to).name} · ${c.percent}% <button type="button" data-remove-custom="${i}" aria-label="הסרת העברה" style="border:0;background:none;color:inherit;padding:0 4px">×</button></span>`).join('')||'לא הוגדרו העברות מותאמות';
+ const scoreDifference=after.score-before.score;
+ byId('scenarioCompare').innerHTML=[
+  ['ציון סיכון',`${before.score} / 99`,`${after.score} / 99`],
+  ['תנודתיות שנתית',percent(before.vol*100),percent(after.vol*100)],
+  ['תשואה שנתית מודלית',percent(before.expected*100),percent(after.expected*100)],
+  ['הפסד בתרחיש החמור',`−${percent(Math.abs(before.worst))}`,`−${percent(Math.abs(after.worst))}`],
+  ['נזיל בתוך חודש',fmtMoney(before.liquid),fmtMoney(after.liquid)]
+ ].map(row=>`<tr><td>${row[0]}</td><td>${row[1]}</td><td><b>${row[2]}</b></td></tr>`).join('');
+ byId('scenarioScoreHint').textContent=scoreDifference===0?'ללא שינוי בציון הסיכון':`שינוי בציון הסיכון: ${scoreDifference>0?'+':''}${scoreDifference} נקודות`;
+ drawProjection(before,after,changed);
+}
+function escapeAttr(v){return safely(v)}
+function renderData(){
+ const q=byId('dataSearch').value.trim().toLowerCase();
+ const filtered=holdings.filter(h=>!q||`${group(h.g).name} ${h.asset} ${h.owner} ${h.bank}`.toLowerCase().includes(q));
+ byId('dataBody').innerHTML=filtered.map(h=>`<tr data-row="${h.id}">
+  <td><select data-key="g" aria-label="אפיק">${groups.filter(g=>g.id!=='debt').map(g=>`<option value="${g.id}" ${g.id===h.g?'selected':''}>${g.name}</option>`).join('')}</select></td>
+  <td><input data-key="asset" value="${escapeAttr(h.asset)}" aria-label="נכס" style="width:160px"></td>
+  <td><input data-key="owner" value="${escapeAttr(h.owner)}" aria-label="בעלים" style="width:125px"></td>
+  <td><input data-key="bank" value="${escapeAttr(h.bank)}" aria-label="מוסד" style="width:140px"></td>
+  <td><input data-key="country" value="${escapeAttr(h.country)}" aria-label="מדינה" maxlength="2" style="width:56px;text-transform:uppercase"></td>
+  <td><select data-key="currency" aria-label="מטבע">${['ILS','USD','EUR','GBP','CHF','CAD','JPY'].map(c=>`<option ${h.currency===c?'selected':''}>${c}</option>`).join('')}</select></td>
+  <td><input data-key="value" type="number" min="0" step="0.01" value="${h.value}" aria-label="שווי במיליוני מטבע מקומי" style="width:88px;text-align:end;direction:ltr"></td>
+  <td><input data-key="commitment" type="number" min="0" step="0.01" value="${h.commitment}" aria-label="התחייבות במיליוני מטבע מקומי" style="width:88px;text-align:end;direction:ltr"></td>
+  <td style="text-align:center"><input data-key="checked" type="checkbox" ${h.checked?'checked':''} aria-label="נבדק"></td>
+  <td><button class="btn" type="button" data-delete="${h.id}" aria-label="מחיקת החזקה">×</button></td></tr>`).join('')||'<tr><td colspan="10" class="empty">לא נמצאו החזקות</td></tr>';
+ const unchecked=holdings.filter(h=>!h.checked).length,total=holdings.length;
+ byId('dataCount').textContent=total;byId('uncheckedCount').textContent=unchecked;
+ byId('checkedPercent').textContent=percent(total?(total-unchecked)/total*100:0);
+ byId('currencyCount').textContent=new Set(holdings.map(h=>h.currency)).size;
+ byId('undoData').disabled=!history.length;byId('redoData').disabled=!future.length;
+}
+function persist(){try{localStorage.setItem('alphatech-family-office-demo',JSON.stringify(holdings))}catch{}}
+function saveHistory(){history.push(JSON.stringify(holdings));if(history.length>30)history.shift();future=[]}
+function restoreState(stack,target){
+ if(!stack.length)return;
+ target.push(JSON.stringify(holdings));
+ const prev=JSON.parse(stack.pop());holdings.splice(0,holdings.length,...prev);
+ renderAll();
+}
+function renderAll(){
+ renderOptions();updateSummary();renderPortfolio();renderRisk();scenarioRender();renderData();persist();
+}
+function csvEscape(v){const s=String(v??'');return /[",\n\t]/.test(s)?`"${s.replace(/"/g,'""')}"`:s}
+function makeCsv(){return '\ufeff'+[['אפיק','נכס','בעלים','מוסד','מדינה','מטבע','שווי במיליוני מטבע מקומי','התחייבות במיליוני מטבע מקומי'],...holdings.map(h=>[group(h.g).name,h.asset,h.owner,h.bank,h.country,h.currency,h.value,h.commitment])].map(row=>row.map(csvEscape).join(',')).join('\r\n')}
+function parseCsv(text){
+ const delimiter=text.includes('\t')?'\t':',',rows=[];let row=[],field='',quoted=false;
+ text=String(text).replace(/^\ufeff/,'');
+ for(let i=0;i<text.length;i++){const c=text[i];if(quoted){if(c==='"'&&text[i+1]==='"'){field+='"';i++}else if(c==='"')quoted=false;else field+=c}else if(c==='"'&&!field)quoted=true;else if(c===delimiter){row.push(field);field=''}else if(c==='\n'){row.push(field);rows.push(row);row=[];field=''}else if(c!=='\r')field+=c}
+ row.push(field);if(row.some(x=>x.trim()))rows.push(row);return rows;
+}
+function parseImport(text){
+ const good=[],bad=[];
+ parseCsv(text).forEach((row,index)=>{
+  const normalized=row.map(x=>x.trim());const known=groups.find(g=>g.name===normalized[0]||g.id===normalized[0]);
+  if(index===0&&/^(אפיק|asset class)$/i.test(normalized[0]))return;
+  if(!known){if(index>0||normalized.length>1)bad.push(`שורה ${index+1}: אפיק לא מזוהה`);return}
+  const val=Number(normalized[6]),commitment=Number(normalized[7]||0),country=(normalized[4]||'').toUpperCase();
+  if(!normalized[1]||!normalized[2]||!normalized[3]||!/^[A-Z]{2}$/.test(country)||!['ILS','USD','EUR','GBP','CHF','CAD','JPY'].includes(normalized[5])||!Number.isFinite(val)||val<0||!Number.isFinite(commitment)||commitment<0){bad.push(`שורה ${index+1}: חסר או לא תקין`);return}
+  good.push({id:Date.now()+index+Math.random(),g:known.id,asset:normalized[1],owner:normalized[2],bank:normalized[3],country,currency:normalized[5],value:val,commitment,checked:false});
+ });
+ if(good.length){saveHistory();holdings.push(...good);renderAll()}
+ byId('importStatus').textContent=bad.length?`${good.length} נוספו · ${bad.length} דולגו (${bad.slice(0,2).join('; ')})`:`${good.length} שורות נוספו`;
+ if(!bad.length)byId('csvPaste').value='';
+}
+function downloadCsv(){
+ const blob=new Blob([makeCsv()],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='alphatech-holdings.csv';a.click();URL.revokeObjectURL(url);
+}
+function scenarioMemo(){
+ const {base,moved}=applyScenario(),before=modeled(base),after=modeled(moved);
+ return `AlphaTech | תקציר תרחיש לדיון\n\nשינויים שנבחנו: ${scenario.dial===0?'ללא שינוי בסרגל':`סרגל ${scenario.dial}%`}${scenario.levers.length?`; ${scenario.levers.length} פעולות מוכנות`:''}${scenario.custom.length?`; ${scenario.custom.length} העברות מותאמות`:''}\n\nציון סיכון: ${before.score} → ${after.score}\nתנודתיות שנתית: ${percent(before.vol*100)} → ${percent(after.vol*100)}\nתשואה שנתית מודלית: ${percent(before.expected*100)} → ${percent(after.expected*100)}\nנזיל בתוך חודש: ${fmtMoney(before.liquid)} → ${fmtMoney(after.liquid)}\n\nהמחשה על בסיס הנחות מודל בלבד; לא המלצת השקעה.`;
+}
+function showPage(id){
+ document.querySelectorAll('.pages').forEach(section=>section.classList.toggle('active',section.id===id));
+ document.querySelectorAll('nav button').forEach(button=>{const active=button.dataset.page===id;button.classList.toggle('active',active);if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')});
+ byId('crumb').textContent=({dashboard:'תמונת מצב',family:'משפחות וישויות',portfolio:'תיק והשקעות',analytics:'ניתוח סיכונים',scenarios:'סימולציות',data:'נתונים ובקרה',documents:'מסמכים ודוחות'})[id]||'תמונת מצב';
+ if(id==='analytics')renderRisk();if(id==='scenarios')scenarioRender();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+['fOwner','fBank','fCountry','fCurrency'].forEach((id,i)=>byId(id).addEventListener('change',e=>{filters[['owner','bank','country','currency'][i]]=e.target.value;renderRisk()}));
+byId('policy').addEventListener('change',renderRisk);byId('matrixDimension').addEventListener('change',()=>renderMatrix(selectedHoldings()));byId('heldOnly').addEventListener('change',()=>renderMatrix(selectedHoldings()));
+byId('analyticsReset').addEventListener('click',()=>{filters={owner:'',bank:'',country:'',currency:''};['fOwner','fBank','fCountry','fCurrency'].forEach(id=>byId(id).value='');renderRisk()});
+['portfolioSearch','portfolioClass','portfolioBank'].forEach(id=>byId(id).addEventListener('input',renderPortfolio));
+byId('clearPortfolio').addEventListener('click',()=>{byId('portfolioSearch').value='';byId('portfolioClass').value='';byId('portfolioBank').value='';renderPortfolio()});
+byId('scenarioDial').addEventListener('input',e=>{scenario.dial=Number(e.target.value);scenarioRender()});
+document.getElementById('levers-placeholder')?.addEventListener('change',()=>{});
+document.addEventListener('change',e=>{if(e.target.matches('[data-lever]')){const id=e.target.dataset.lever;scenario.levers=e.target.checked?[...new Set([...scenario.levers,id])]:scenario.levers.filter(x=>x!==id);scenarioRender()}});
+byId('addCustom').addEventListener('click',()=>{const from=byId('customFrom').value,to=byId('customTo').value,p=Number(byId('customPercent').value);if(from===to){byId('customPercent').setCustomValidity('יש לבחור שני אפיקים שונים');byId('customPercent').reportValidity();return}byId('customPercent').setCustomValidity('');if(!Number.isFinite(p)||p<1||p>100){byId('customPercent').reportValidity();return}scenario.custom.push({from,to,percent:p});scenarioRender()});
+byId('customMoves').addEventListener('click',e=>{const i=e.target.dataset.removeCustom;if(i!==undefined){scenario.custom.splice(Number(i),1);scenarioRender()}});
+byId('resetScenario').addEventListener('click',()=>{scenario={dial:0,levers:[],custom:[]};scenarioRender()});
+byId('copyMemo').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(scenarioMemo());e.currentTarget.textContent='התקציר הועתק';setTimeout(()=>e.currentTarget.textContent='העתקת תקציר לוועדה',1800)}catch{e.currentTarget.textContent='ההעתקה נחסמה';setTimeout(()=>e.currentTarget.textContent='העתקת תקציר לוועדה',1800)}});
+byId('dataSearch').addEventListener('input',renderData);
+byId('dataBody').addEventListener('focusin',e=>{if(e.target.matches('input,select'))e.target.dataset.original=e.target.value});
+byId('dataBody').addEventListener('change',e=>{
+ const key=e.target.dataset.key,row=e.target.closest('[data-row]');if(!key||!row)return;
+ const h=holdings.find(item=>item.id===Number(row.dataset.row));if(!h)return;
+ let value=e.target.type==='checkbox'?e.target.checked:e.target.value;
+ if(['value','commitment'].includes(key)){value=Number(value);if(!Number.isFinite(value)||value<0){e.target.value=e.target.dataset.original;byId('dataStatus').textContent='יש להזין מספר חיובי או אפס';return}}
+ if(key==='country'){value=String(value).toUpperCase();if(!/^[A-Z]{2}$/.test(value)){e.target.value=e.target.dataset.original;byId('dataStatus').textContent='יש להזין קוד מדינה בן שתי אותיות';return}}
+ saveHistory();h[key]=value;byId('dataStatus').textContent='השינוי נשמר ומדדי הניתוח עודכנו';renderAll();
+ clearTimeout(editTimer);editTimer=setTimeout(()=>byId('dataStatus').textContent='',2500);
+});
+byId('dataBody').addEventListener('click',e=>{const id=e.target.dataset.delete;if(!id)return;saveHistory();const index=holdings.findIndex(h=>h.id===Number(id));if(index>=0)holdings.splice(index,1);renderAll()});
+byId('addHolding').addEventListener('click',()=>{saveHistory();holdings.unshift({id:Date.now(),g:'cash',asset:'החזקה חדשה',owner:'משפחת כהן',bank:'',country:'IL',currency:'ILS',value:0,commitment:0,checked:false});renderAll();showPage('data')});
+byId('undoData').addEventListener('click',()=>restoreState(history,future));byId('redoData').addEventListener('click',()=>restoreState(future,history));
+byId('downloadCsv').addEventListener('click',downloadCsv);
+byId('importCsv').addEventListener('click',()=>parseImport(byId('csvPaste').value));
+byId('csvFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(file){parseImport(await file.text());e.target.value=''}});
+for(const code of ['USD','EUR','GBP','CHF','CAD']){
+ const input=byId(`fx${code}`);input.value=fxRates[code];
+ input.addEventListener('change',e=>{
+  const rate=Number(e.target.value);
+  if(!Number.isFinite(rate)||rate<=0){e.target.value=fxRates[code];return}
+  fxRates[code]=rate;localStorage.setItem(`alphatech-fx-${code}`,String(rate));renderAll();
+ });
+}
+byId('defaultPolicy').addEventListener('change',e=>{byId('policy').value=e.target.value;renderRisk()});
+window.addEventListener('resize',()=>{if(byId('scenarios').classList.contains('active'))scenarioRender()});
+try{const saved=JSON.parse(localStorage.getItem('alphatech-family-office-demo')||'null');if(Array.isArray(saved)){holdings.splice(0,holdings.length,...saved.filter(h=>group(h.g)&&Number.isFinite(h.value)&&h.value>=0))}}catch{}
+byId('scenarioCompare').closest('.card').querySelector('.footnote').insertAdjacentHTML('beforebegin','<div class="mini" id="scenarioScoreHint" style="margin-top:8px"></div>');
+renderAll();
+</script>
+</body>
+</html>
