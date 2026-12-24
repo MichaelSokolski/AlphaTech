@@ -30,6 +30,9 @@ main{min-width:0}
 .topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:5}
 .crumb{color:var(--muted);font-size:13px}.crumb b{color:var(--ink);font-weight:600}
 .topactions{display:flex;align-items:center;gap:12px}
+.lang-switch{display:flex;align-items:center;gap:4px}
+.lang-switch .pill{padding:7px 10px;font-size:12px}
+.lang-switch .pill[aria-pressed=true]{background:var(--blue2);border-color:#b9cfdf;color:var(--navy)}
 .pill{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:white;color:#405366}
 .avatar{width:36px;height:36px;border-radius:50%;background:var(--gold2);color:#795e20;display:grid;place-items:center;font-weight:700}
 .content{max-width:1500px;margin:auto;padding:30px 34px 60px}
@@ -57,6 +60,15 @@ h3{font-size:14px;margin:0;color:var(--navy);font-weight:600}
 .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-inline-end:5px}
 .barline{height:11px;border-radius:20px;background:#edf1f5;overflow:hidden;display:flex;direction:rtl;margin:16px 0 11px}
 .barline span{height:100%;min-width:2px}
+.ringwrap{display:flex;align-items:center;gap:22px}
+.ring{width:140px;height:140px;border-radius:50%;position:relative;flex:none;display:grid;place-items:center}
+.ring:before{content:"";position:absolute;inset:17px;background:#fff;border-radius:50%}
+.ringcenter{position:relative;text-align:center;color:var(--navy);font-weight:700;direction:ltr;font-size:14px}
+.ringcenter small{display:block;direction:rtl;color:var(--muted);font-weight:400;font-size:10px}
+.ringlegend{display:grid;gap:9px;font-size:12px;color:#536477}
+.chart{height:180px;display:flex;align-items:end;gap:8px;padding:12px 4px 0;border-bottom:1px solid var(--line);margin:0 2px 23px}
+.chart span{flex:1;background:linear-gradient(180deg,#5f94b9,#244d70);border-radius:5px 5px 0 0;min-width:8px;position:relative}
+.chart span:after{content:attr(data-y);position:absolute;bottom:-23px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--muted);white-space:nowrap}
 .allocrow{display:grid;grid-template-columns:minmax(76px,110px) 1fr 60px;align-items:center;gap:10px;margin:11px 0;font-size:12px}
 .track{height:8px;background:#edf1f5;border-radius:10px;overflow:hidden;position:relative}
 .track i{display:block;height:100%;border-radius:10px}
@@ -81,6 +93,8 @@ tr:last-child td{border-bottom:0}
 .heat td.valuecell{text-align:end;direction:ltr;font-variant-numeric:tabular-nums}
 .heat td:first-child,.heat th:first-child{position:sticky;inset-inline-start:0;background:#fff;z-index:2}
 .heat th:first-child{background:#f8fafb;z-index:3}
+.matrix-link{border:0;background:none;color:inherit;padding:0;text-align:start;font:inherit;cursor:pointer}
+.matrix-link:hover{color:var(--blue);text-decoration:underline}
 .risk-scale{display:flex;gap:3px;height:10px;border-radius:9px;overflow:hidden;margin:15px 0 8px}
 .risk-scale i:nth-child(1){background:#40795f}.risk-scale i:nth-child(2){background:#8fae84}.risk-scale i:nth-child(3){background:#d5b659}.risk-scale i:nth-child(4){background:#cf8d52}.risk-scale i:nth-child(5){background:#bd655e}
 .scale-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
@@ -108,21 +122,26 @@ input[type=range]{width:100%;accent-color:var(--gold);direction:ltr}
 .tabletools input{border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:40px}
 .statusline{font-size:12px;color:var(--muted);min-height:20px}
 .small{font-size:11px}
+[dir=ltr] nav button.active{box-shadow:inset 3px 0 var(--gold)}
+[dir=ltr] .switch:before{left:3px;right:auto}
+[dir=ltr] .switch:checked:before{left:20px;right:auto}
 @media(max-width:1100px){.app{grid-template-columns:210px minmax(0,1fr)}.content{padding:24px 20px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cols2{grid-template-columns:1fr}.scenario-layout{grid-template-columns:1fr}}
 @media(max-width:720px){
  .app{display:block}aside{height:auto;padding:9px 12px;position:sticky;top:0;z-index:10;gap:8px}
  .brand{display:none}.org,.navlabel,.asidefoot{display:none}
  nav{display:flex;overflow:auto;gap:4px;scrollbar-width:thin}
  nav button{width:auto;white-space:nowrap;padding:9px 11px;font-size:12px;flex:none}
- .ico{display:none}.topbar{position:static;height:56px;padding:0 14px}
+ .ico{display:none}.topbar{position:static;height:56px;padding:0 14px}.topactions{gap:6px}.lang-switch .pill{padding:6px 8px}
  .content{padding:18px 12px 36px}.pagehead{display:block}.actions{margin-top:12px}
  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
  .card{padding:14px}.value{font-size:22px}.cols3{grid-template-columns:1fr}
  .allocrow{grid-template-columns:78px 1fr 50px;gap:7px}
  .two-bars{grid-template-columns:85px 1fr 45px;gap:6px}
  th,td{padding:9px 7px}.ringwrap{align-items:flex-start;gap:14px}
+ .ring{width:120px;height:120px}.ring:before{inset:15px}
+ .ringlegend{font-size:11px}.chart{gap:4px}.chart span:nth-child(even){opacity:.92}
 }
-@media(max-width:390px){.kpis{grid-template-columns:1fr 1fr}.value{font-size:19px}.card{padding:12px}.topactions .pill{padding:7px 8px}}
+@media(max-width:390px){.kpis{grid-template-columns:1fr 1fr}.value{font-size:19px}.card{padding:12px}.topactions .pill{padding:7px 8px}#dateLabel{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -139,30 +158,33 @@ input[type=range]{width:100%;accent-color:var(--gold);direction:ltr}
   <button data-page="analytics"><span class="ico">◫</span>ניתוח סיכונים</button>
   <button data-page="scenarios"><span class="ico">⌁</span>סימולציות</button>
   <button data-page="data"><span class="ico">⇧</span>נתונים ובקרה</button>
+  <button data-page="capabilities"><span class="ico">☷</span>קטלוג יכולות</button>
+  <button data-page="software"><span class="ico">◇</span>סקירת תוכנות</button>
   <button data-page="documents"><span class="ico">▧</span>מסמכים ודוחות</button>
  </nav>
  <div class="asidefoot">AlphaTech Family Office<br><span class="small">סביבת הדגמה · הנתונים נשמרים בדפדפן</span></div>
 </aside>
 <main>
- <header class="topbar"><div class="crumb">מרחב משפחתי <span aria-hidden="true">/</span> <b id="crumb">תמונת מצב</b></div><div class="topactions"><button class="pill" id="dateLabel" type="button">24 בדצמבר 2026</button><div class="avatar" aria-label="משתמש">דכ</div></div></header>
+ <header class="topbar"><div class="crumb"><span id="crumbRoot">מרחב משפחתי</span> <span aria-hidden="true">/</span> <b id="crumb">תמונת מצב</b></div><div class="topactions"><div class="lang-switch" role="group" aria-label="שפה"><button class="pill" id="langHe" type="button" aria-pressed="true">עברית</button><button class="pill" id="langEn" type="button" aria-pressed="false" lang="en">English</button></div><span class="mini" id="dateLabel">24 בדצמבר 2026</span><div class="avatar" aria-label="משתמש">דכ</div></div></header>
  <div class="content">
   <section class="pages active" id="dashboard">
-   <div class="pagehead"><div><h1>תמונת מצב משפחתית</h1><div class="sub">סיכום תמציתי של ההון, הנזילות והפעילות האחרונה</div></div><div class="actions"><button class="btn" data-go="portfolio">לצפייה בתיק</button><button class="btn primary" data-go="analytics">פתיחת ניתוח הסיכונים</button></div></div>
-   <div class="notice">נתוני המחשה בלבד. עדכון אחרון: 24.12.2026 · למידע מפורט ולהנחות המודל עברו לאזור המתאים.</div>
+   <div class="pagehead"><div><h1>שלום, דניאל</h1><div class="sub">תמונת מצב מרוכזת של נכסי המשפחה · עדכון אחרון: 24 בדצמבר 2026</div></div><div class="actions"><button class="btn" id="dashboardExport">ייצוא דוח</button><button class="btn primary" data-go="data">＋ הוספת נתון</button></div></div>
+   <div class="notice">נתוני המחשה בלבד. מדדים מסכמים את התיק; לפירוט החזקות, התראות סיכון ותרחישים עברו לאזור המתאים.</div>
    <div class="grid kpis">
-    <div class="card"><div class="kpi-top"><span>הון נקי</span><span class="kpi-icon">₪</span></div><div class="value" id="dashNet">₪48.6M</div><div class="delta">↑ 2.4% מתחילת השנה</div></div>
-    <div class="card"><div class="kpi-top"><span>נכסים</span><span class="kpi-icon">◈</span></div><div class="value" id="dashAssets">₪54.3M</div><div class="mini">על פני 8 אפיקי השקעה</div></div>
-    <div class="card"><div class="kpi-top"><span>נזיל בתוך חודש</span><span class="kpi-icon">◷</span></div><div class="value" id="dashLiquid">₪17.8M</div><div class="mini">נכסים שניתן לממש במהירות</div></div>
-    <div class="card"><div class="kpi-top"><span>קריאות הון פתוחות</span><span class="kpi-icon">↗</span></div><div class="value" id="dashCalls">₪2.1M</div><div class="mini">התחייבויות שטרם נקראו</div></div>
+    <div class="card"><div class="kpi-top">הון נקי <span class="kpi-icon">₪</span></div><div class="value" id="dashNet">₪48.6M</div><div class="delta">נתון מחושב מהנכסים וההתחייבויות</div></div>
+    <div class="card"><div class="kpi-top">סך נכסים <span class="kpi-icon">◈</span></div><div class="value" id="dashAssets">₪54.3M</div><div class="delta neutral" id="dashAssetCount">ב־8 אפיקי השקעה</div></div>
+    <div class="card"><div class="kpi-top">התחייבויות <span class="kpi-icon">⇄</span></div><div class="value" id="dashDebts">₪5.7M</div><div class="delta neutral" id="dashDebtRatio">— מסך הנכסים</div></div>
+    <div class="card"><div class="kpi-top">נזילות זמינה <span class="kpi-icon">◷</span></div><div class="value" id="dashLiquid">₪8.9M</div><div class="delta neutral" id="dashLiquidRatio">— מסך הנכסים</div></div>
    </div>
    <div class="grid cols2">
-    <div class="card"><div class="cardhead"><h2>חלוקת הנכסים</h2><button class="btn" data-go="analytics">ניתוח חשיפות</button></div><div id="dashboardAllocation"></div><div class="footnote">הצגה לפי אפיקי השקעה · סכומים משוערים</div></div>
-    <div class="riskbox"><div class="muted">ציון סיכון משוקלל</div><div class="risknum" id="dashRisk">62 <span style="font-size:15px;font-weight:400">/ 99</span></div><div class="riskbar"><i id="dashRiskBar" style="width:62%"></i></div><div class="muted">טווח מדיניות: 30–50 · יש לבחון את החריגה במסך הניתוח</div><button class="btn gold" style="margin-top:20px" data-go="scenarios">בחינת תרחישים</button></div>
+    <div class="card"><div class="cardhead"><div><h2>הקצאת נכסים</h2><div class="mini">התפלגות הנכסים לפי אפיק השקעה</div></div><button class="btn" data-go="analytics">פירוט מלא ←</button></div><div class="ringwrap"><div class="ring" id="dashboardRing"><div class="ringcenter" id="dashboardRingValue">₪0M<small>סך נכסים</small></div></div><div class="ringlegend" id="dashboardLegend"></div></div></div>
+    <div class="riskbox"><div class="muted">מדד סיכון תיק · לפי מדיניות המשפחה</div><div class="risknum" id="dashRisk">62 <span style="font-size:13px;font-weight:400;color:#bdcbd7">/ 99</span></div><div class="riskbar"><i id="dashRiskBar"></i></div><div class="muted" id="dashRiskBand">רמת סיכון משוערת לפי הנחות המודל</div><div style="display:flex;justify-content:space-between;gap:12px;margin-top:20px;border-top:1px solid #ffffff28;padding-top:13px"><div><div class="muted">תנודתיות שנתית</div><b id="dashVolatility">—</b></div><div><div class="muted">הפסד בשנה חלשה</div><b id="dashBadYear">—</b></div><div><div class="muted">נזיל תוך חודש</div><b id="dashLiquidityShare">—</b></div></div><button class="btn gold" style="margin-top:18px" data-go="analytics">לניתוח הסיכונים ←</button></div>
    </div>
    <div class="grid cols2">
-    <div class="card"><div class="cardhead"><h2>דורש תשומת לב</h2><span class="tag goldtag">2 פריטים</span></div><div class="alert"><span class="mark">!</span><div><b>ריכוז חשיפה במניה בודדת</b><div class="mini">כ־14% משווי הנכסים · מעל רף המעקב של 10%</div></div></div><div class="alert"><span class="mark">◷</span><div><b>קריאות הון צפויות</b><div class="mini">2.1 מיליון ₪ מול נזילות זמינה של כ־17.8 מיליון ₪</div></div></div></div>
-    <div class="card"><div class="cardhead"><h2>פעילות קרובה</h2><button class="btn" data-go="documents">לכל המשימות</button></div><div class="alert"><span class="mark">▧</span><div><b>איסוף דוחות בנק שנתיים</b><div class="mini">באחריות צוות המשפחה · 20.01.2027</div></div></div><div class="alert"><span class="mark">✓</span><div><b>אישור דוח רבעוני</b><div class="mini">ממתין לאישור המשפחה</div></div></div></div>
+    <div class="card"><div class="cardhead"><div><h2>התפתחות ההון הנקי</h2><div class="mini">12 החודשים האחרונים · המחשה מגמתית, לא היסטוריית ביצועים</div></div><span class="tag gray">תרשים המחשה</span></div><div class="chart" id="netWorthChart" role="img" aria-label="תרשים המחשה למגמת הון נקי לאורך 12 חודשים"></div></div>
+    <div class="card"><div class="cardhead"><div><h2>דורש תשומת לב</h2><div class="mini">נקודות לבדיקה על בסיס נתוני התיק</div></div><span class="tag goldtag" id="dashboardAlertCount">0 התראות</span></div><div id="dashboardAlerts"></div></div>
    </div>
+   <div class="card"><div class="cardhead"><div><h2>השקעות מרכזיות</h2><div class="mini">החזקות גדולות לפי שווי נוכחי</div></div><button class="btn" data-go="portfolio">לכל ההשקעות ←</button></div><div class="scroll"><table><thead><tr><th>השקעה / נכס</th><th>אפיק</th><th>מוסד / מנהל</th><th>שווי נוכחי</th><th>שינוי שנתי</th><th>סטטוס</th></tr></thead><tbody id="dashboardHoldings"></tbody></table></div><div class="footnote">השינוי השנתי והיסטוריית NAV אינם חלק מנתוני ההדגמה; לא מוצגים ערכים משוערים כאילו היו ביצועים בפועל.</div></div>
   </section>
 
   <section class="pages" id="family">
@@ -181,9 +203,9 @@ input[type=range]{width:100%;accent-color:var(--gold);direction:ltr}
     <div class="card"><div class="kpi-top">שווי נכסים</div><div class="value" id="portfolioAssets">₪54.3M</div><div class="mini">לפני ניכוי התחייבויות</div></div>
     <div class="card"><div class="kpi-top">החזקות פעילות</div><div class="value" id="holdingCount">18</div><div class="mini">ב־8 אפיקים</div></div>
     <div class="card"><div class="kpi-top">התחייבויות פתוחות</div><div class="value" id="portfolioCalls">₪2.1M</div><div class="mini">לקריאות הון עתידיות</div></div>
-    <div class="card"><div class="kpi-top">חוב</div><div class="value">₪5.7M</div><div class="mini">משכנתאות ואשראי</div></div>
+    <div class="card"><div class="kpi-top">חלוקות השנה</div><div class="value">₪1.1M</div><div class="mini">התקבלו בפועל · נתוני המחשה</div></div>
    </div>
-   <div class="card"><div class="cardhead"><h2>רשימת החזקות</h2><span class="mini" id="holdingCountLabel">נתוני המחשה</span></div><div class="scroll"><table><thead><tr><th>נכס / השקעה</th><th>אפיק</th><th>בעלים</th><th>מוסד / מנהל</th><th>מטבע</th><th>התחייבות</th><th>שווי</th></tr></thead><tbody id="holdingsBody"></tbody></table></div><div class="footnote">הערכים מוצגים בשקלים לצורכי הדגמה. להזנת נתונים, שערי חליפין והנחות מודל עברו ל״נתונים ובקרה״.</div></div>
+   <div class="card"><div class="cardhead"><h2>רשימת החזקות</h2><span class="mini" id="holdingCountLabel">נתוני המחשה</span></div><div class="scroll"><table><thead><tr><th>נכס / השקעה</th><th>אפיק</th><th>בעלים</th><th>מוסד / מנהל</th><th>מטבע</th><th>התחייבות</th><th>שווי</th><th>עדכון אחרון</th></tr></thead><tbody id="holdingsBody"></tbody></table></div><div class="footnote">הערכים מוצגים בשקלים לצורכי הדגמה. להזנת נתונים, שערי חליפין והנחות מודל עברו ל״נתונים ובקרה״.</div></div>
    <div class="grid cols2" style="margin-top:16px"><div class="card"><div class="cardhead"><h2>התחייבויות וקריאות הון</h2><span class="tag goldtag">2 קריאות צפויות</span></div><div class="alert"><span class="mark">₪</span><div><b>קרן אשראי פרטי</b><div class="mini">450,000 ₪ · מועד צפוי 15.01.2027</div></div></div><div class="alert"><span class="mark">₪</span><div><b>קרן הון סיכון</b><div class="mini">320,000 ₪ · מועד צפוי 01.02.2027</div></div></div></div><div class="card"><div class="cardhead"><h2>חלוקות אחרונות</h2><span class="mini">12 חודשים אחרונים</span></div><div class="alert"><span class="mark" style="background:#eaf5f1;color:#28745f">↓</span><div><b>קרן נדל״ן מניב</b><div class="mini">180,000 ₪ · 02.12.2026</div></div></div><div class="alert"><span class="mark" style="background:#eaf5f1;color:#28745f">↓</span><div><b>קרן אשראי פרטי</b><div class="mini">95,000 ₪ · 19.11.2026</div></div></div></div></div>
   </section>
 
@@ -197,6 +219,7 @@ input[type=range]{width:100%;accent-color:var(--gold);direction:ltr}
     <div class="card"><div class="kpi-top">הפסד משוער בשנה חלשה <span class="kpi-icon">↓</span></div><div class="value" id="badYear">−18.4%</div><div class="mini">אומדן בהסתברות של כ־5%</div></div>
     <div class="card"><div class="kpi-top">נזיל בתוך חודש <span class="kpi-icon">◷</span></div><div class="value" id="analyticsLiquid">₪17.8M</div><div class="mini">נכסים ללא חוב</div></div>
    </div>
+   <div class="card"><div class="cardhead"><h2>התראות סיכון</h2><span class="mini">בדיקה מול ספי המחשה</span></div><div id="riskAlerts"></div></div>
    <div class="grid cols2">
     <div class="card"><div class="cardhead"><h2>התאמה למדיניות השקעה</h2><span class="mini">משקל מתוך הנכסים</span></div><div class="risk-scale" aria-label="סולם סיכון חמש דרגות"><i style="flex:25"></i><i style="flex:15"></i><i style="flex:15"></i><i style="flex:17"></i><i style="flex:28"></i></div><div class="scale-meta"><span>שמרני</span><span>מאוזן</span><span>צמיחה</span><span>אגרסיבי</span></div><div id="policyAlloc" style="margin-top:16px"></div><div class="mini">הסמן מציין יעד מדיניות; הפסים מציגים הקצאה בפועל.</div></div>
     <div class="card"><div class="cardhead"><h2>הון מול תרומה לסיכון</h2><span class="mini">השוואת חלק יחסי</span></div><div class="legend"><span><i class="dot" style="background:#28618b"></i>חלק בנכסים</span><span><i class="dot" style="background:#c6a24b"></i>תרומה יחסית לסיכון</span></div><div id="riskContribution"></div></div>
@@ -245,8 +268,20 @@ input[type=range]{width:100%;accent-color:var(--gold);direction:ltr}
    <div class="card"><div class="cardhead"><h2>רשימת החזקות לעריכה</h2><span class="mini">סכומים במיליוני מטבע מקומי · עריכה מעדכנת את תצוגות הניתוח</span></div><div class="tabletools"><input id="dataSearch" type="search" placeholder="חיפוש לפי נכס, מוסד או בעלים" aria-label="חיפוש נתונים"><button class="btn" id="undoData" disabled>ביטול שינוי</button><button class="btn" id="redoData" disabled>ביצוע מחדש</button><span id="dataStatus" class="statusline" aria-live="polite"></span></div><div class="scroll"><table><thead><tr><th>אפיק</th><th>נכס</th><th>בעלים</th><th>מוסד</th><th>מדינה</th><th>מטבע</th><th>שווי (מ׳ מטבע)</th><th>התחייבות (מ׳ מטבע)</th><th>נבדק</th><th></th></tr></thead><tbody id="dataBody"></tbody></table></div></div>
    <div class="grid cols2" style="margin-top:16px">
     <div class="card"><div class="cardhead"><h2>ייבוא נתונים</h2><span class="tag gray">CSV / TSV</span></div><p class="mini">עמודות לפי הסדר: אפיק, נכס, בעלים, מוסד, מדינה, מטבע, שווי במיליוני מטבע מקומי, התחייבות במיליוני מטבע מקומי. שורות שגויות ידווחו ולא יתווספו.</p><label class="field">הדבקת שורות<textarea id="csvPaste" rows="5" placeholder="מניות סחירות,קרן סל ארה״ב,משפחת כהן,בנק לאומי,IL,USD,1.25,0"></textarea></label><div class="tabletools" style="margin-top:10px"><button class="btn primary" id="importCsv">ייבוא שורות</button><label class="btn" for="csvFile">בחירת קובץ CSV</label><input id="csvFile" type="file" accept=".csv,.tsv,.txt" hidden><span id="importStatus" class="statusline" role="status"></span></div></div>
-    <div class="card"><div class="cardhead"><h2>שערי חליפין והנחות מודל</h2><span class="mini">ערכי הדגמה בלבד</span></div><p class="mini">שערי הדגמה לשקלים ליחידת מטבע. שינוי שער מעדכן את שווי הנכסים והחשיפות. אלה אינם שערים חיים. הנחות הסיכון הן אומדנים כלליים, לא נתוני שוק ולא תחזית.</p><div class="filterrow"><label>דולר ארה״ב (₪)<input id="fxUSD" type="number" min="0.01" step="0.0001" value="3.65"></label><label>אירו (₪)<input id="fxEUR" type="number" min="0.01" step="0.0001" value="3.95"></label><label>ליש״ט (₪)<input id="fxGBP" type="number" min="0.01" step="0.0001" value="4.6"></label><label>פרנק שווייצרי (₪)<input id="fxCHF" type="number" min="0.01" step="0.0001" value="4.1"></label><label>דולר קנדי (₪)<input id="fxCAD" type="number" min="0.01" step="0.0001" value="2.65"></label></div><label class="field">הנחת מדיניות סיכון<select id="defaultPolicy"><option value="conservative">שמרנית</option><option value="balanced" selected>מאוזנת</option><option value="growth">צמיחה</option></select></label><div class="footnote">עריכת נתון משפיעה על תצוגות ההדגמה; אין חיבור לבנקים או לשערים בזמן אמת.</div></div>
+    <div class="card"><div class="cardhead"><h2>שערי חליפין והנחות מודל</h2><span class="mini">ערכי הדגמה בלבד</span></div><p class="mini">שערי הדגמה לשקלים ליחידת מטבע. שינוי שער מעדכן את שווי הנכסים והחשיפות. אלה אינם שערים חיים. הנחות הסיכון הן אומדנים כלליים, לא נתוני שוק ולא תחזית.</p><div class="filterrow"><label>דולר ארה״ב (₪)<input id="fxUSD" type="number" min="0.01" step="0.0001" value="3.65"></label><label>אירו (₪)<input id="fxEUR" type="number" min="0.01" step="0.0001" value="3.95"></label><label>ליש״ט (₪)<input id="fxGBP" type="number" min="0.01" step="0.0001" value="4.6"></label><label>פרנק שווייצרי (₪)<input id="fxCHF" type="number" min="0.01" step="0.0001" value="4.1"></label><label>דולר קנדי (₪)<input id="fxCAD" type="number" min="0.01" step="0.0001" value="2.65"></label></div><label class="field">הנחת מדיניות סיכון<select id="defaultPolicy"><option value="conservative">שמרנית</option><option value="balanced" selected>מאוזנת</option><option value="growth">צמיחה</option></select></label><details style="margin-top:14px"><summary>הנחות תשואה, סיכון ומבחני קיצון</summary><p class="mini">ערכי המחשה לעריכה בלבד; שינוי משפיע על ציוני הסיכון והתרחישים. אין להשתמש בהם כתחזית.</p><div class="scroll"><table><thead><tr><th>אפיק</th><th>תשואה שנתית %</th><th>מדד סיכון 0–100</th><th>נזילות (מדרגה)</th></tr></thead><tbody id="modelAssumptionRows"></tbody></table></div><div class="scroll" style="margin-top:12px"><table><thead id="crisisAssumptionHead"></thead><tbody id="crisisAssumptionRows"></tbody></table></div></details><div class="footnote">עריכת נתון משפיעה על תצוגות ההדגמה; אין חיבור לבנקים או לשערים בזמן אמת.</div></div>
    </div>
+  </section>
+
+  <section class="pages" id="capabilities">
+   <div class="pagehead"><div><h1>קטלוג יכולות</h1><div class="sub">מפת היכולות שבדמו והכיוונים שנשארו לתכנון · מחולקת לפי משימות עבודה</div></div></div>
+   <div class="notice">הקטלוג מפריד בין יכולות שמודגמות בממשק לבין רעיונות להמשך. פריטים המסומנים ״לתכנון״ אינם פעילים במערכת.</div>
+   <div id="capabilityGroups" class="grid cols2"></div>
+  </section>
+
+  <section class="pages" id="software">
+   <div class="pagehead"><div><h1>סקירת תוכנות</h1><div class="sub">השוואת מוצרים מהסקירה שסופקה ב־mockup · לא בדיקת נאותות או המלצה לרכישה</div></div></div>
+   <div class="notice">הפרטים והמחירים מבוססים על הסקירה המצורפת ומידע פומבי, רובם לפי פרסומי הספקים. ייתכן שאינם עדכניים או בני השוואה; יש לאמת מול הספק לפני החלטה.</div>
+   <div class="card"><div class="scroll"><table><thead><tr><th>מוצר</th><th>מיקוד לפי הסקירה</th><th>מה רלוונטי לפלטפורמה</th><th>מקור</th></tr></thead><tbody id="softwareRows"></tbody></table></div></div>
   </section>
 
   <section class="pages" id="documents">
@@ -295,7 +330,7 @@ const holdings=[
  {id:19,g:'pension',asset:'פנסיה וקרנות השתלמות',owner:'דוד כהן',bank:'חברת ביטוח ישראלית',country:'IL',currency:'ILS',value:5.1,commitment:0,checked:true},
  {id:20,g:'debt',asset:'משכנתאות ואשראי',owner:'דוד ומיכל כהן',bank:'בנק לאומי',country:'IL',currency:'ILS',value:5.7,commitment:0,checked:true}
 ];
-holdings.forEach(h=>{h.value/=fxRates[h.currency]||1;h.commitment/=fxRates[h.currency]||1});
+holdings.forEach(h=>{h.value/=fxRates[h.currency]||1;h.commitment/=fxRates[h.currency]||1;h.updated||='24.12.2026'});
 const policies={
  conservative:{range:[10,35],weights:{cash:22,bonds:38,equity:12,private:5,property:12,real:3,digital:0,pension:8}},
  balanced:{range:[30,50],weights:{cash:12,bonds:25,equity:30,private:10,property:12,real:3,digital:1,pension:7}},
@@ -306,15 +341,145 @@ const shocks=[
  {name:'עלייה חדה בריבית',index:1},
  {name:'ירידה חדה במניות טכנולוגיה',index:2},
  {name:'זעזוע ממוקד בישראל',index:3},
- {name:'שפל בשוק הנדל״ן',index:4}
+ {name:'שפל בשוק הנדל״ן',index:4},
+ {name:'התחזקות השקל ב־10%',currencyShock:-.1},
+ {name:'היחלשות השקל ב־10%',currencyShock:1/.9-1}
 ];
 const liquidityNames=['בתוך שבוע','בתוך חודש','בתוך 3 חודשים','בתוך שנה','יותר משנה'];
+const capabilityGroups=[
+ {title:'לראות את התמונה המלאה',items:[
+  ['ממשק בעברית ו־RTL','בממשק הנוכחי'],['בחירת מטבע בסיס','לתכנון'],['סינון לפי בעלים, מוסד, מדינה ומטבע','בממשק הנוכחי'],['מפת החזקות לפי מוסד, מדינה, מטבע או בעלים','בממשק הנוכחי'],['הצגת אפיקים בלבד או החזקות בפועל בלבד','בממשק הנוכחי'],['בחירת תאריך והשוואה לתקופה קודמת','לתכנון'],['הרשאות נפרדות לבני משפחה','לתכנון']
+ ]},
+ {title:'לנתח תמונת תיק',items:[
+  ['הון נקי, נכסים, חובות ונזילות מרכזיים','בממשק הנוכחי'],['הקצאה לפי אפיק ותרשים הרכב','בממשק הנוכחי'],['טבלת חום: אפיק לפי מוסד, מדינה, מטבע או בעלים','בממשק הנוכחי'],['חלק מההון מול חלק מהסיכון','בממשק הנוכחי'],['הקצאה בפועל מול יעד מדיניות','בממשק הנוכחי'],['סולם זמן למימוש','בממשק הנוכחי'],['חשיפה מטבעית וריכוזיות מוסדית','בממשק הנוכחי'],['הון נקי לאורך זמן ותרשים המחשה','בממשק הנוכחי'],['ביצועים מול מדד ייחוס (TWR / IRR)','לתכנון'],['ייחוס שינוי לשוק, מטבע והפקדות','לתכנון'],['מבנה בעלות ואחזקות-על','לתכנון'],['עמלות לפי בנק ומנהל','לתכנון'],['לוח פדיונות אג״ח והכנסות','לתכנון']
+ ]},
+ {title:'לבדוק סיכון ונזילות',items:[
+  ['ציון סיכון משוער וטווח מדיניות','בממשק הנוכחי'],['שבעה מבחני קיצון, כולל תרחישי מטבע','בממשק הנוכחי'],['הפסד משוער בשנה חלשה','בממשק הנוכחי'],['התראות לריכוזיות, חוב, נזילות ונתונים חסרים','בממשק הנוכחי'],['התחייבויות לקריאות הון מול נכסים נזילים','בממשק הנוכחי'],['מפת מתאמים בין אפיקים','לתכנון'],['Look-through לתוך קרנות','לתכנון'],['שאלון סיכון משפחתי','לתכנון']
+ ]},
+ {title:'לבחון שינויי השקעה',items:[
+  ['סרגל בין שינוי שמרני לאגרסיבי','בממשק הנוכחי'],['חמש פעולות המחשה להפחתת סיכון','בממשק הנוכחי'],['חמש פעולות המחשה להגדלת סיכון','בממשק הנוכחי'],['העברות מותאמות בין אפיקים','בממשק הנוכחי'],['השוואת לפני ואחרי וטווח המחשה לעשר שנים','בממשק הנוכחי'],['העתקת תקציר לוועדת השקעות','בממשק הנוכחי'],['שמירה והשוואה של תרחישים','לתכנון'],['הערכת מס לפי מדינה','לתכנון'],['אישור יועץ ויומן ביקורת','לתכנון']
+ ]},
+ {title:'להזין ולבקר נתונים',items:[
+  ['הוספה, עריכה, שכפול, מחיקה וחיפוש החזקות','בממשק הנוכחי'],['ביטול וביצוע מחדש','בממשק הנוכחי'],['ייבוא, הדבקה, העתקה והורדת CSV','בממשק הנוכחי'],['סימון החזקה כמאומתת','בממשק הנוכחי'],['עריכת שערי מטבע והנחות מודל','בממשק הנוכחי'],['חילוץ נתונים מ־PDF באמצעות AI','לתכנון'],['חיבורי בנקים ושערים יומיים','לתכנון'],['כספת מסמכים','לתכנון']
+ ]},
+ {title:'להסביר ולדווח',items:[
+  ['הסבר הנתונים בשפה פשוטה','לתכנון — דורש שירות AI מאובטח'],['שאלות חופשיות עם קישור למקור הנתון','לתכנון'],['דוח PDF חודשי בעברית ובאנגלית','לתכנון'],['תצוגת רילוקיישן ותושבות מס','לתכנון'],['התראות חדשות ותום תקופות חסימה','לתכנון']
+ ]}
+];
+const softwareReviews=[
+ ['Addepar','אנליטיקה לתיקים גדולים ומורכבים; Navigator כולל תרחישי שוק וקצב השקעות פרטיות. מחיר לפי הצעה.','תרחישי לפני/אחרי ונזילות מול קריאות הון','https://addepar.com/addepar-navigator'],
+ ['Masttro','ריכוז נכסים גלובלי, AI למסמכים ועוזר על נתוני תיק. המחירים המדווחים בסקירה אינם עקביים.','תצוגה מאוחדת והסבר נתונים','https://masttro.com/ai-info-page'],
+ ['Eton Solutions','מערכת תפעול AtlasFive עם EtonGPT, כולל קריאת הודעות קריאה להון. מחיר לפי הצעה.','מעקב התחייבויות שטרם נקראו','https://azbigmedia.com/business/financial-management/addepar-vs-masttro-vs-aleta/'],
+ ['Nitrogen (Riskalyze)','ציון סיכון 1–99 ללקוח ולתיק ומבחני לחץ היסטוריים.','ציון סיכון מול טווח יעד','https://nitrogenwealth.com/methodology/'],
+ ['Canopy','פלטפורמה מסינגפור לקריאת דפי חשבון, התראות ריכוזיות וסטייה, ושיחה על התיק.','התראות וסיווג מסמכים','https://yespress.io/canopy'],
+ ['Altoo','פלטפורמה שווייצרית לנכסים סחירים ולא־סחירים, התחייבויות ומסמכים.','נדל״ן, אמנות וחובות לצד ניירות ערך','https://www.thewealthmosaic.com/vendors/altoo/altoo-wealth-platform/'],
+ ['Landytech Sesame','דיווח, סיכון ונזילות לנכסים ציבוריים ופרטיים עם מבט דרך מבנה בעלות.','מסנני בעלים והשוואת הון לסיכון','https://andsimple.co/directory/landytech'],
+ ['Asora','פתרון למשרדים קטנים; הסקירה מדווחת על הטמעה של 4–6 שבועות ומחיר התחלתי סביב €800 לחודש.','תהליך התחלה פשוט לפני חיבורי בנק','https://www.asora.com/best-family-office-software'],
+ ['Asset Vantage','מערכת חשבונאית עם דיווח ביצועים; הסקירה מדווחת על מחיר שנתי מעל $40K.','הבחנה בין מוצר ledger לבנייה פנימית','https://www.assetvantage.com/?p=65225'],
+ ['Aleta','איסוף נתונים ודיווח אוטומטי למספר ישויות.','תצוגה לפי בעלים','https://www.capterra.co.il/software/1086423/Aleta'],
+ ['Kubera','מעקב הון אישי, המרת מטבע ושמירת ערכי מקור.','שמירת מטבע המקור לצד הצגה מאוחדת','https://kubera.com/blog/multi-currency-portfolio-tracker'],
+ ['FamilyBiz','אפליקציה ישראלית; הסקירה מציינת חיבורים לבנקים ולמנפיקי כרטיסים.','פנסיה וקרנות השתלמות כחלק מהתיק','https://apps.apple.com/il/app/familybiz/id1494717496'],
+ ['Finfix','שירות ישראלי מקוון לריכוז פיננסי אישי.','עברית כשפה ראשית','https://finder.startupnationcentral.org/company_page/finfix']
+];
 const byId=id=>document.getElementById(id);
 const group=id=>groups.find(g=>g.id===id);
+let language=localStorage.getItem('alphatech-language')==='en'?'en':'he';
+const EN_TEXT=new Map([
+ ['מרחב משפחתי','Family Office'],['תמונת מצב','Dashboard'],['תמונת מצב משפחתית','Family overview'],['שלום, דניאל','Welcome, Daniel'],['משפחות וישויות','Families & entities'],['תיק והשקעות','Portfolio & investments'],['ניתוח סיכונים','Risk analysis'],['סימולציות ותכנון','Scenarios & planning'],['סימולציות','Scenarios'],['נתונים ובקרה','Data & controls'],['קטלוג יכולות','Capabilities'],['סקירת תוכנות','Software review'],['מסמכים ודוחות','Documents & reports'],['מרחב העבודה','Workspace'],['מרחב משפחתי · נתוני הדגמה','Family workspace · demo data'],['סביבת הדגמה · הנתונים נשמרים בדפדפן','Demo environment · data is stored in this browser'],['ניווט ראשי','Primary navigation'],['משתמש','User'],
+ ['24 בדצמבר 2026','December 24, 2026'],['עדכון אחרון: 24 בדצמבר 2026','Last updated: December 24, 2026'],['תמונת מצב מרוכזת של נכסי המשפחה','A consolidated view of family assets'],['ייצוא דוח','Export report'],['＋ הוספת נתון','＋ Add data'],['＋ הוספת החזקה','＋ Add holding'],['נתוני המחשה בלבד. מדדים מסכמים את התיק; לפירוט החזקות, התראות סיכון ותרחישים עברו לאזור המתאים.','Illustrative data only. This is a summary; see the relevant sections for holdings, risk alerts, and scenarios.'],['הון נקי','Net worth'],['סך נכסים','Total assets'],['התחייבויות','Liabilities'],['נזילות זמינה','Available liquidity'],['נתון מחושב מהנכסים וההתחייבויות','Calculated from assets and liabilities'],['ב־8 אפיקי השקעה','Across 8 asset classes'],['מסך הנכסים','of assets'],['הקצאת נכסים','Asset allocation'],['התפלגות הנכסים לפי אפיק השקעה','Asset mix by class'],['פירוט מלא ←','Full analysis →'],['סך נכסים','Total assets'],['מדד סיכון תיק · לפי מדיניות המשפחה','Portfolio risk score · family policy'],['רמת סיכון משוערת לפי הנחות המודל','Estimated risk based on model assumptions'],['תנודתיות שנתית','Annualized volatility'],['הפסד בשנה חלשה','Estimated loss in a bad year'],['נזיל תוך חודש','Liquid within a month'],['לניתוח הסיכונים ←','Risk analysis →'],['התפתחות ההון הנקי','Net worth over time'],['12 החודשים האחרונים · המחשה מגמתית, לא היסטוריית ביצועים','Last 12 months · illustrative trend, not performance history'],['תרשים המחשה','Illustrative chart'],['תרשים המחשה למגמת הון נקי לאורך 12 חודשים','Illustrative 12-month net-worth trend'],['דורש תשומת לב','Needs attention'],['נקודות לבדיקה על בסיס נתוני התיק','Items to review based on portfolio data'],['התראה','alert'],['התראות','alerts'],['השקעות מרכזיות','Key holdings'],['החזקות גדולות לפי שווי נוכחי','Largest holdings by current value'],['לכל ההשקעות ←','All investments →'],['השקעה / נכס','Investment / asset'],['אפיק','Asset class'],['מוסד / מנהל','Institution / manager'],['שווי נוכחי','Current value'],['שינוי שנתי','Annual change'],['סטטוס','Status'],['השינוי השנתי והיסטוריית NAV אינם חלק מנתוני ההדגמה; לא מוצגים ערכים משוערים כאילו היו ביצועים בפועל.','Annual change and NAV history are not included in this demo; estimates are not presented as actual performance.'],
+ ['משפחות וישויות','Families & entities'],['ניהול מבנה המשפחה, אנשי קשר, ישויות משפטיות והרשאות גישה','Manage family structure, contacts, legal entities, and access'],['＋ משפחה חדשה','＋ Add family'],['משפחת כהן','Cohen family'],['פעילה','Active'],['לקוח מאז ינואר 2021 · מנהל קשר: דניאל לוי','Client since January 2021 · Relationship manager: Daniel Levi'],['בני משפחה','Family members'],['ישויות משפטיות','Legal entities'],['חשבונות','Accounts'],['אנשי קשר מרכזיים','Key contacts'],['4 משתמשים','4 users'],['דוד כהן','David Cohen'],['ראש משפחה · גישה מלאה','Family head · Full access'],['מיכל כהן','Michal Cohen'],['בת זוג · גישה לתיק ולדוחות','Spouse · Portfolio and reports access'],['עידו כהן','Ido Cohen'],['בן משפחה · גישה מוגבלת','Family member · Limited access'],['ישויות וחשבונות','Entities & accounts'],['＋ הוספת ישות','＋ Add entity'],['שם הישות','Entity name'],['סוג','Type'],['בעלים / קשור ל־','Owner / related to'],['פעילה','Active'],['חברה','Company'],['שותפות','Partnership'],['נאמנות','Trust'],['נאמן חיצוני','External trustee'],['בבדיקה','Under review'],['כהן אחזקות בע״מ','Cohen Holdings Ltd.'],['כהן השקעות','Cohen Investments'],['חשבון נאמנות משפחתי','Family trust account'],
+ ['מרשם מאוחד של נכסים, חשבונות והשקעות מסורתיות ואלטרנטיביות','Consolidated register of assets, accounts, and public and private investments'],['ייבוא ועדכון נתונים','Import and update data'],['＋ השקעה חדשה','＋ Add investment'],['חיפוש השקעה','Search investments'],['שם נכס או מוסד','Asset or institution'],['כל האפיקים','All asset classes'],['כל המוסדות','All institutions'],['ניקוי סינון','Clear filters'],['שווי נכסים','Asset value'],['לפני ניכוי התחייבויות','Before liabilities'],['החזקות פעילות','Active holdings'],['ב־8 אפיקים','Across 8 asset classes'],['התחייבויות פתוחות','Open commitments'],['לקריאות הון עתידיות','Future capital calls'],['חלוקות השנה','Distributions this year'],['התקבלו בפועל · נתוני המחשה','Received · illustrative data'],['רשימת החזקות','Holdings'],['נתוני המחשה','Illustrative data'],['בעלים','Owner'],['מטבע','Currency'],['התחייבות','Commitment'],['שווי','Value'],['עדכון אחרון','Last updated'],['הערכים מוצגים בשקלים לצורכי הדגמה. להזנת נתונים, שערי חליפין והנחות מודל עברו ל״נתונים ובקרה״.','Values are shown in ILS for illustration. Edit holdings, exchange rates, and assumptions in Data & controls.'],['התחייבויות וקריאות הון','Liabilities & capital calls'],['2 קריאות צפויות','2 expected calls'],['קרן אשראי פרטי','Private credit fund'],['מועד צפוי','Expected date'],['קרן הון סיכון','Venture capital fund'],['חלוקות אחרונות','Recent distributions'],['12 חודשים אחרונים','Last 12 months'],['קרן נדל״ן מניב','Real estate fund'],['קרן אשראי פרטי','Private credit fund'],
+ ['חשיפות, מדיניות, נזילות ומבחני קיצון · הנתונים והמודל ניתנים לבקרה','Exposure, policy, liquidity, and stress tests · model assumptions are adjustable'],['איפוס סינון','Reset filters'],['פתיחת סביבת סימולציה','Open scenario workspace'],['הניתוח מבוסס על נתוני הדגמה והנחות פשוטות בלבד; אינו ייעוץ השקעות או חישוב סיכון מוסדי. אפשר לסנן לפי בעלים, מוסד, מדינה ומטבע. הסינון משפיע על כל המדדים והתרשימים במסך.','Analysis uses illustrative data and simplified assumptions; it is not investment advice or an institutional risk calculation. Filter by owner, institution, country, or currency. Filters apply to all metrics and charts on this page.'],['סינון תיק לניתוח','Portfolio analysis filters'],['כל הבעלים','All owners'],['כל המדינות','All countries'],['כל המטבעות','All currencies'],['מדיניות','Policy'],['שמרנית','Conservative'],['מאוזנת','Balanced'],['צמיחה','Growth'],['ציון סיכון משוער','Estimated risk score'],['תנודתיות שנתית משוערת','Estimated annualized volatility'],['הפסד משוער בשנה חלשה','Estimated loss in a bad year'],['אומדן בהסתברות של כ־5%','Approximate 5% probability estimate'],['נכסים ללא חוב','Assets before debt'],['התראות סיכון','Risk alerts'],['בדיקה מול ספי המחשה','Compared with illustrative thresholds'],['התאמה למדיניות השקעה','Policy alignment'],['משקל מתוך הנכסים','Share of assets'],['סולם סיכון חמש דרגות','Five-band risk scale'],['שמרני','Conservative'],['מאוזן','Balanced'],['צמיחה','Growth'],['אגרסיבי','Aggressive'],['הסמן מציין יעד מדיניות; הפסים מציגים הקצאה בפועל.','Marker shows the policy target; bars show current allocation.'],['הון מול תרומה לסיכון','Capital vs. risk contribution'],['השוואת חלק יחסי','Relative share comparison'],['חלק בנכסים','Share of assets'],['תרומה יחסית לסיכון','Share of risk'],['מבחני קיצון','Stress tests'],['השפעה משוערת על ההון הנקי','Estimated net-worth impact'],['נזילות לפי זמן מימוש','Liquidity by time to cash'],['אחוז מסך הנכסים','Percent of total assets'],['חשיפת מטבע נטו','Net currency exposure'],['לאחר התחייבויות מטבעיות','After currency liabilities'],['ריכוזיות לפי מוסד','Institution concentration'],['רף מעקב: 30% מהנכסים','Watch threshold: 30% of assets'],['מפת נכסים','Asset map'],['סכומים במיליוני ₪ · אפס מציין אפיק ללא החזקה','Amounts in ILS millions · dash means no holding'],['פילוח לפי','Group by'],['הצגת החזקות בלבד','Show held classes only'],['מוסד','Institution'],['מדינה','Country'],['אפס מציין אפיק ללא החזקה','Dash means no holding'],['הנחות, שערי חליפין ונתוני המקור ניתנים לעדכון במסך ״נתונים ובקרה״. סינון זמני אינו משנה את נתוני התיק.','Assumptions, exchange rates, and source data can be edited in Data & controls. Filters do not change holdings.'],
+ ['בדיקת השפעת שינויים אפשריים על הסיכון והנזילות, בלי שינוי בהחזקות בפועל','Explore the effects of potential changes on risk and liquidity without changing actual holdings'],['איפוס שינויים','Reset changes'],['העתקת תקציר לוועדה','Copy committee summary'],['תרחישי ״מה אם״ הם כלי לדיון בלבד. תוצאות תלויות בהנחות המודל; אין כאן הוראות מסחר, ביצוע פעולה או המלצה. החלטות מחייבות בדיקה מקצועית ואישור יועץ מורשה.','What-if scenarios are for discussion only and depend on model assumptions. They are not trading instructions or recommendations; decisions require professional review and an authorized adviser.'],['תרחיש לא שמור','Unsaved scenario'],['שינוי משקל בין שמרני לאגרסיבי','Shift from conservative to aggressive'],['היקף העברת נכסים','Allocation shift'],['ללא שינוי','No change'],['שמרני יותר','More conservative'],['אגרסיבי יותר','More aggressive'],['הזיזו את הסרגל כדי לבחון שינוי מודל.','Move the slider to explore a modeled change.'],['הפחתת סיכון','Reduce risk'],['הגדלת סיכון','Increase risk'],['העברה מותאמת בין אפיקים','Custom asset-class transfer'],['עד 100% מהאפיק המקורי','Up to 100% of the source class'],['העברה מתוך','Move from'],['העברה אל','Move to'],['אחוז','Percent'],['הוספת העברה','Add transfer'],['לפני ואחרי','Before and after'],['ההשוואה מתעדכנת עם כל שינוי. לא נשמרת היסטוריית תרחישים.','Comparison updates with each change. Scenarios are not saved.'],['המחשת טווח הון לעשר שנים','Illustrative 10-year net-worth range'],['טווח המחשה סביב מסלול אמצעי · לפני מס, הוצאות והפקדות עתידיות','Illustrative range around a median path · before tax, expenses, and future deposits'],['כיום','Current'],['תרחיש','Scenario'],['הטווח אינו תחזית או התחייבות לתשואה. תוצאות העבר והמודל אינן מבטיחות תוצאות עתידיות.','This range is not a forecast or return guarantee. Past results and model outputs do not guarantee future outcomes.'],
+ ['הזנת החזקות, ייבוא מקובץ ובדיקת הנחות ושערי חליפין','Enter holdings, import files, and review assumptions and exchange rates'],['הורדת CSV','Download CSV'],['הנתונים במסמך זה הם להמחשה ונשמרים מקומית בדפדפן. לפני שימוש אמיתי יש להגדיר הרשאות, הצפנה, ביקורת ואימות נתונים.','Illustrative data is stored locally in this browser. A production system needs access controls, encryption, audit, and data validation.'],['החזקות במעקב','Holdings tracked'],['רשומות בתיק','Portfolio records'],['ממתינות לבדיקה','Awaiting review'],['סמן החזקה לאחר אימות','Mark holdings after verification'],['שיעור בדיקה','Reviewed'],['מתוך הרשומות הקיימות','Of current records'],['מטבעות בשימוש','Currencies used'],['שערים ניתנים לעדכון להמחשה','Illustrative rates can be edited'],['סכומים במיליוני מטבע מקומי · עריכה מעדכנת את תצוגות הניתוח','Amounts in millions of local currency · edits update analysis views'],['חיפוש לפי נכס, מוסד או בעלים','Search asset, institution, or owner'],['ביטול שינוי','Undo'],['ביצוע מחדש','Redo'],['אפיק','Asset class'],['נכס','Asset'],['נבדק','Reviewed'],['שווי (מ׳ מטבע)','Value (local currency M)'],['התחייבות (מ׳ מטבע)','Commitment (local currency M)'],['ייבוא נתונים','Import data'],['בחירת קובץ CSV','Choose CSV file'],['עמודות לפי הסדר: אפיק, נכס, בעלים, מוסד, מדינה, מטבע, שווי במיליוני מטבע מקומי, התחייבות במיליוני מטבע מקומי. שורות שגויות ידווחו ולא יתווספו.','Columns in order: asset class, asset, owner, institution, country, currency, value in millions of local currency, commitment in millions of local currency. Invalid rows will be reported and skipped.'],['הדבקת שורות','Paste rows'],['שערי חליפין והנחות מודל','Exchange rates & model assumptions'],['ערכי הדגמה בלבד','Illustrative values only'],['שערי הדגמה לשקלים ליחידת מטבע. שינוי שער מעדכן את שווי הנכסים והחשיפות. אלה אינם שערים חיים. הנחות הסיכון הן אומדנים כלליים, לא נתוני שוק ולא תחזית.','Illustrative exchange rates in ILS per currency unit. Changing a rate updates asset values and exposures. Rates are not live; risk assumptions are not forecasts.'],['דולר ארה״ב (₪)','US dollar (ILS)'],['אירו (₪)','Euro (ILS)'],['ליש״ט (₪)','Pound sterling (ILS)'],['פרנק שווייצרי (₪)','Swiss franc (ILS)'],['דולר קנדי (₪)','Canadian dollar (ILS)'],['הנחת מדיניות סיכון','Risk policy'],['הנחות תשואה, סיכון ומבחני קיצון','Return, risk, and stress-test assumptions'],['ערכי המחשה לעריכה בלבד; שינוי משפיע על ציוני הסיכון והתרחישים. אין להשתמש בהם כתחזית.','Illustrative editable values; changes affect risk scores and scenarios. Not forecasts.'],['תשואה שנתית %','Annual return %'],['מדד סיכון 0–100','Risk index 0–100'],['נזילות (מדרגה)','Liquidity (bucket)'],['עריכת נתון משפיעה על תצוגות ההדגמה; אין חיבור לבנקים או לשערים בזמן אמת.','Edits affect this demo only; there are no bank connections or live rates.'],
+ ['מפת היכולות שבדמו והכיוונים שנשארו לתכנון · מחולקת לפי משימות עבודה','Capabilities in this demo and roadmap items · organized by workflow'],['הקטלוג מפריד בין יכולות שמודגמות בממשק לבין רעיונות להמשך. פריטים המסומנים ״לתכנון״ אינם פעילים במערכת.','This catalog separates demonstrated features from roadmap ideas. Items marked “Planned” are not active.'],['בממשק הנוכחי','In this demo'],['לתכנון','Planned'],['לתכנון — דורש שירות AI מאובטח','Planned — requires a secure AI service'],['לראות את התמונה המלאה','See the whole picture'],['לנתח תמונת תיק','Analyze the portfolio'],['לבדוק סיכון ונזילות','Review risk and liquidity'],['לבחון שינויי השקעה','Explore investment changes'],['להזין ולבקר נתונים','Enter and validate data'],['להסביר ולדווח','Explain and report'],['ממשק בעברית ו־RTL','Hebrew and RTL interface'],['בחירת מטבע בסיס','Base currency selector'],['סינון לפי בעלים, מוסד, מדינה ומטבע','Filters by owner, institution, country, and currency'],['מפת החזקות לפי מוסד, מדינה, מטבע או בעלים','Holdings map by institution, country, currency, or owner'],['הצגת אפיקים בלבד או החזקות בפועל בלבד','Show groups only or held classes only'],['בחירת תאריך והשוואה לתקופה קודמת','Select a date and compare with a prior period'],['הרשאות נפרדות לבני משפחה','Permissions by family member'],['הון נקי, נכסים, חובות ונזילות מרכזיים','Net worth, assets, liabilities, and liquidity'],['הקצאה לפי אפיק ותרשים הרכב','Allocation by class and composition chart'],['טבלת חום: אפיק לפי מוסד, מדינה, מטבע או בעלים','Heat map: class by institution, country, currency, or owner'],['חלק מההון מול חלק מהסיכון','Share of capital vs. share of risk'],['הקצאה בפועל מול יעד מדיניות','Actual allocation vs. policy target'],['סולם זמן למימוש','Time-to-cash ladder'],['חשיפה מטבעית וריכוזיות מוסדית','Currency exposure and institutional concentration'],['הון נקי לאורך זמן ותרשים המחשה','Net worth over time and illustrative chart'],['ביצועים מול מדד ייחוס (TWR / IRR)','Performance vs. benchmark (TWR / IRR)'],['ייחוס שינוי לשוק, מטבע והפקדות','Attribute changes to markets, currency, and deposits'],['מבנה בעלות ואחזקות-על','Ownership and look-through'],['עמלות לפי בנק ומנהל','Fees by bank and manager'],['לוח פדיונות אג״ח והכנסות','Bond maturity and income calendar'],['ציון סיכון משוער וטווח מדיניות','Estimated risk score and policy range'],['שבעה מבחני קיצון, כולל תרחישי מטבע','Seven stress tests, including currency scenarios'],['הפסד משוער בשנה חלשה','Estimated loss in a bad year'],['התראות לריכוזיות, חוב, נזילות ונתונים חסרים','Alerts for concentration, debt, liquidity, and missing data'],['התחייבויות לקריאות הון מול נכסים נזילים','Capital calls vs. liquid assets'],['מפת מתאמים בין אפיקים','Asset-class correlation map'],['Look-through לתוך קרנות','Fund look-through'],['שאלון סיכון משפחתי','Family risk questionnaire'],['סרגל בין שינוי שמרני לאגרסיבי','Conservative-to-aggressive slider'],['חמש פעולות המחשה להפחתת סיכון','Five illustrative risk-reducing actions'],['חמש פעולות המחשה להגדלת סיכון','Five illustrative risk-increasing actions'],['העברות מותאמות בין אפיקים','Custom asset-class transfers'],['השוואת לפני ואחרי וטווח המחשה לעשר שנים','Before-and-after comparison and illustrative 10-year range'],['העתקת תקציר לוועדת השקעות','Copy summary for investment committee'],['שמירה והשוואה של תרחישים','Save and compare scenarios'],['הערכת מס לפי מדינה','Tax estimate by country'],['אישור יועץ ויומן ביקורת','Adviser approval and audit log'],['הוספה, עריכה, שכפול, מחיקה וחיפוש החזקות','Add, edit, duplicate, delete, and search holdings'],['ביטול וביצוע מחדש','Undo and redo'],['ייבוא, הדבקה, העתקה והורדת CSV','Import, paste, copy, and download CSV'],['סימון החזקה כמאומתת','Mark holdings as verified'],['עריכת שערי מטבע והנחות מודל','Edit exchange rates and model assumptions'],['חילוץ נתונים מ־PDF באמצעות AI','Extract data from PDFs with AI'],['חיבורי בנקים ושערים יומיים','Bank feeds and daily rates'],['כספת מסמכים','Document vault'],['הסבר הנתונים בשפה פשוטה','Plain-language explanation of figures'],['שאלות חופשיות עם קישור למקור הנתון','Free-form questions linked to source data'],['דוח PDF חודשי בעברית ובאנגלית','Monthly PDF report in Hebrew and English'],['תצוגת רילוקיישן ותושבות מס','Relocation and tax-residency view'],['התראות חדשות ותום תקופות חסימה','News and lock-up expiry alerts'],
+ ['השוואת מוצרים מהסקירה שסופקה ב־mockup · לא בדיקת נאותות או המלצה לרכישה','Product comparison from the supplied mockup · not due diligence or a purchase recommendation'],['הפרטים והמחירים מבוססים על הסקירה המצורפת ומידע פומבי, רובם לפי פרסומי הספקים. ייתכן שאינם עדכניים או בני השוואה; יש לאמת מול הספק לפני החלטה.','Details and prices are based on the supplied review and public information, mostly vendor claims. They may be outdated or incomparable; verify with vendors before deciding.'],['מוצר','Product'],['מיקוד לפי הסקירה','Focus in the review'],['מה רלוונטי לפלטפורמה','Relevance to this platform'],['מקור ↗','Source ↗'],['אנליטיקה לתיקים גדולים ומורכבים; Navigator כולל תרחישי שוק וקצב השקעות פרטיות. מחיר לפי הצעה.','Analytics for large, complex portfolios; Navigator covers market and private-investment pacing scenarios. Price on request.'],['ריכוז נכסים גלובלי, AI למסמכים ועוזר על נתוני תיק. המחירים המדווחים בסקירה אינם עקביים.','Global asset aggregation, document AI, and a portfolio assistant. Reported prices in the review conflict.'],['מערכת תפעול AtlasFive עם EtonGPT, כולל קריאת הודעות קריאה להון. מחיר לפי הצעה.','AtlasFive back office with EtonGPT, including capital-call notice reading. Price on request.'],['ציון סיכון 1–99 ללקוח ולתיק ומבחני לחץ היסטוריים.','Client and portfolio risk scores from 1–99 and historical stress tests.'],['פלטפורמה מסינגפור לקריאת דפי חשבון, התראות ריכוזיות וסטייה, ושיחה על התיק.','Singapore platform for statement ingestion, concentration and drift alerts, and portfolio chat.'],['פלטפורמה שווייצרית לנכסים סחירים ולא־סחירים, התחייבויות ומסמכים.','Swiss platform for bankable and non-bankable assets, liabilities, and documents.'],['דיווח, סיכון ונזילות לנכסים ציבוריים ופרטיים עם מבט דרך מבנה בעלות.','Reporting, risk, and liquidity for public and private assets with ownership look-through.'],['פתרון למשרדים קטנים; הסקירה מדווחת על הטמעה של 4–6 שבועות ומחיר התחלתי סביב €800 לחודש.','Solution for smaller offices; the review reports 4–6 week implementation and pricing from about €800/month.'],['מערכת חשבונאית עם דיווח ביצועים; הסקירה מדווחת על מחיר שנתי מעל $40K.','Accounting system with performance reporting; the review reports pricing above $40K/year.'],['איסוף נתונים ודיווח אוטומטי למספר ישויות.','Automated data aggregation and reporting across entities.'],['מעקב הון אישי, המרת מטבע ושמירת ערכי מקור.','Personal net-worth tracking, currency conversion, and original-currency values.'],['אפליקציה ישראלית; הסקירה מציינת חיבורים לבנקים ולמנפיקי כרטיסים.','Israeli app; the review lists connections to banks and card issuers.'],['שירות ישראלי מקוון לריכוז פיננסי אישי.','Israeli online service for consolidating personal finances.'],['תרחישי לפני/אחרי ונזילות מול קריאות הון','Before-and-after scenarios and liquidity vs. capital calls'],['תצוגה מאוחדת והסבר נתונים','Unified view and data explanations'],['מעקב התחייבויות שטרם נקראו','Uncalled commitment tracking'],['ציון סיכון מול טווח יעד','Risk score vs. target range'],['התראות וסיווג מסמכים','Alerts and document categorization'],['נדל״ן, אמנות וחובות לצד ניירות ערך','Property, art, and liabilities alongside securities'],['מסנני בעלים והשוואת הון לסיכון','Owner filters and capital-vs-risk comparison'],['תהליך התחלה פשוט לפני חיבורי בנק','Simple onboarding before bank feeds'],['הבחנה בין מוצר ledger לבנייה פנימית','Buy a ledger rather than build one'],['תצוגה לפי בעלים','View by owner'],['שמירת מטבע המקור לצד הצגה מאוחדת','Keep original currency alongside consolidated view'],['פנסיה וקרנות השתלמות כחלק מהתיק','Include pension and study funds in the portfolio'],['עברית כשפה ראשית','Hebrew-first interface'],
+ ['מאגר מסמכים משפחתי, דיווחים ותהליכי עבודה','Family document library, reporting, and workflows'],['הפקת דוח','Generate report'],['＋ העלאת מסמך','＋ Upload document'],['מסמכים','Documents'],['במאגר המשפחה','In the family library'],['דוחות מוכנים','Reports ready'],['לרבעון הנוכחי','For the current quarter'],['משימות פתוחות','Open tasks'],['2 באיחור','2 overdue'],['ממתינים לאישור','Awaiting approval'],['מסמכים / פעולות','Documents / actions'],['מסמכים אחרונים','Recent documents'],['לכל המסמכים','All documents'],['שם מסמך','Document name'],['סוג','Type'],['תאריך','Date'],['הרשאה','Access'],['דוח תיק השקעות Q3','Q3 investment report'],['דוח רבעוני','Quarterly report'],['משפחה','Family'],['קריאת הון','Capital call'],['צוות בלבד','Team only'],['הסכם השקעה – קרן B','Investment agreement – Fund B'],['הסכם','Agreement'],['דוח שווי נדל״ן','Property valuation report'],['הערכת שווי','Valuation'],['משימות קרובות','Upcoming tasks'],['7 פתוחות','7 open'],['מעקב אחר קריאת הון','Follow up on capital call'],['דניאל לוי · 15.01.2027','Daniel Levi · Jan 15, 2027'],['דחוף','Urgent'],['איסוף דוחות בנק שנתיים','Collect annual bank statements'],['נועה כהן · 20.01.2027','Noa Cohen · Jan 20, 2027'],['אישור דוח רבעוני','Approve quarterly report'],['ממתין לאישור המשפחה','Awaiting family approval'],
+ ['אין נתונים להצגה','No data to display'],['לא נמצאו החזקות לפי הסינון','No holdings match these filters'],['יש לבחור שני אפיקים שונים','Choose two different asset classes'],['יש להזין מספר חיובי או אפס','Enter a positive number or zero'],['יש להזין קוד מדינה בן שתי אותיות','Enter a two-letter country code'],['השינוי נשמר ומדדי הניתוח עודכנו','Change saved; analysis metrics updated'],['התקציר הועתק','Summary copied'],['ההעתקה נחסמה','Copy was blocked'],['ללא חריגות','No breaches'],['התחזקות השקל ב־10%','Shekel strengthens by 10%'],['היחלשות השקל ב־10%','Shekel weakens by 10%'],['משבר פיננסי בסגנון 2008','2008-style financial crisis'],['עלייה חדה בריבית','Sharp rise in interest rates'],['ירידה חדה במניות טכנולוגיה','Technology-sector crash'],['זעזוע ממוקד בישראל','Israel-centered shock'],['שפל בשוק הנדל״ן','Property slump'],['בתוך שבוע','Within a week'],['בתוך חודש','Within a month'],['בתוך 3 חודשים','Within 3 months'],['בתוך שנה','Within a year'],['יותר משנה','More than a year'],['מזומן ופיקדונות','Cash & deposits'],['אג״ח','Bonds'],['מניות סחירות','Listed equities'],['השקעות פרטיות','Private investments'],['נדל״ן','Real estate'],['נכסים ריאליים','Real assets'],['נכסים דיגיטליים','Digital assets'],['פנסיה וביטוח','Pension & insurance'],['התחייבויות','Liabilities'],['נכסים סחירים','Public assets'],['השקעות אלטרנטיביות','Alternative investments'],['נדל״ן ונכסים ריאליים','Real estate & real assets'],['מזומן ופנסיה','Cash & pension'],
+ ['ציון סיכון','Risk score'],['ציון סיכון משוער','Estimated risk score'],['תנודתיות שנתית','Annualized volatility'],['תשואה שנתית מודלית','Modeled annual return'],['הפסד בתרחיש החמור','Worst-case stress loss'],['חוב לנכסים','Debt to assets'],['נתונים נבדקו','Data reviewed'],['ממתין לאימות','Awaiting verification'],['היום','Today'],['שנה 5','Year 5'],['שנה 10','Year 10'],['ינו׳','Jan'],['פבר׳','Feb'],['מרץ','Mar'],['אפר׳','Apr'],['מאי','May'],['יונ׳','Jun'],['יול׳','Jul'],['אוג׳','Aug'],['ספט׳','Sep'],['אוק׳','Oct'],['נוב׳','Nov'],['דצמ׳','Dec'],['Language','Language'],['שפה','Language'],['CSV / TSV','CSV / TSV'],['בנק או מוסד','Bank or institution'],['הקצאת נכסים','Asset allocation'],['נתונים','data'],['סך הכול','Total'],['שינוי בציון הסיכון','Change in risk score'],
+ ['עו״ש ויתרות מזומן','Cash and current accounts'],['פיקדונות קצרי טווח','Short-term deposits'],['קרן כספית דולרית','USD money-market fund'],['אג״ח ממשלת ישראל','Israeli government bonds'],['אג״ח צמוד מדד','Inflation-linked bonds'],['קרן אג״ח קונצרני','Corporate bond fund'],['מניות ישראל','Israeli equities'],['קרן סל S&P 500','S&P 500 ETF'],['מניות אירופה ויפן','European and Japanese equities'],['מניות מעסיק ו-RSU','Employer shares and RSUs'],['קרן הון סיכון','Venture capital fund'],['קרן רכישות','Buyout fund'],['דירות מגורים','Residential property'],['נדל״ן מסחרי','Commercial real estate'],['קרן תשתיות','Infrastructure fund'],['זהב ואמנות','Gold and art'],['ביטקוין ואת׳ר','Bitcoin and Ether'],['פנסיה וקרנות השתלמות','Pension and study funds'],['משכנתאות ואשראי','Mortgages and loans'],['דוד כהן','David Cohen'],['מיכל כהן','Michal Cohen'],['עידו כהן','Ido Cohen'],['כהן אחזקות','Cohen Holdings'],['נאמנות משפחתית','Family trust'],['כהן השקעות','Cohen Investments'],['דוד ומיכל כהן','David and Michal Cohen'],['בנק לאומי','Bank Leumi'],['בנק הפועלים','Bank Hapoalim'],['בנק מזרחי','Mizrahi Bank'],['מנהל קרן','Fund administrator'],['שותפות מוגבלת','Limited partnership'],['החזקה ישירה','Direct ownership'],['חברת ביטוח ישראלית','Israeli insurer'],['בנק מזרחי','Mizrahi Bank'],
+ ['ריכוזיות בהחזקה בודדת','Single-holding concentration'],['החזקות שטרם נבדקו','Unreviewed holdings'],['כיסוי נזיל משוער','Estimated liquid coverage'],['מדד מודל מקורב, לפני מס והוצאות','Approximate model metric, before tax and expenses'],['הון הנקי חשוף למטבעות זרים','net worth is exposed to foreign currencies'],['מהנכסים אינם נזילים','of assets are illiquid'],['Asset / השקעה','Asset / investment'],['השקעה','Investment'],['Scenario המחשה','Scenario illustration'],['המחשה','illustration'],['מדד','Metric'],['אחרי השינוי','After change'],['Holdings לעריכה','Holdings to edit'],['לעריכה','to edit'],['ייבוא שורות','Import rows'],['מקור','Source'],['חלוקה לפי','Breakdown by'],['בין Conservative לאגרסיבי','Move between conservative and aggressive'],['העברה בין Conservative לאגרסיבי','Move between conservative and aggressive'],['העברה בין שמרני לאגרסיבי','Move between conservative and aggressive'],['הפחתת חשיפה למניות','Reduce equity exposure'],['מעבירים חלק מהמניות הסחירות לאג״ח','Shift some listed equities into bonds'],['הגדלת נזילות','Increase liquidity'],['מעבירים חלק מההשקעות הפרטיות למזומן','Shift some private investments into cash'],['הקטנת רכיב מנייתי','Reduce equity allocation'],['העברה נוספת ממניות סחירות לאג״ח','Shift additional listed equities into bonds'],['צמצום חשיפה לנכסים דיגיטליים','Reduce digital-asset exposure'],['העברת רוב החשיפה לאג״ח','Shift most exposure into bonds'],['הפחתת Private investments','Reduce private investments'],['העברת חלק מההשקעות הפרטיות לאג״ח','Shift some private investments into bonds'],['הגדלת רכיב המניות','Increase equity allocation'],['מעבירים חלק מהאג״ח למניות','Shift some bonds into equities'],['הגדלת Private investments','Increase private investments'],['מעבירים חלק מהאג״ח להשקעות פרטיות','Shift some bonds into private investments'],['הגדלת Digital assets','Increase digital assets'],['מעבירים חלק מהמזומן לנכסים דיגיטליים','Shift some cash into digital assets'],['הגדלת חשיפה למניות סחירות','Increase listed-equity exposure'],['מעבירים חלק נוסף מהמזומן למניות','Shift additional cash into equities'],['מינוף התיק','Portfolio leverage'],['הלוואה בגובה 10% מההון נטו לרכישת מניות','Borrow 10% of net worth to buy equities'],['לא הוגדרו העברות מותאמות','No custom transfers defined'],['החזקה','holding'],['מחיקת החזקה','Delete holding'],['במיליוני','in millions'],['מקומי','local'],['מטבע מקומי','local currency'],['חיפוש נתונים','Search data'],['תשואה שנתית','Annual return'],['מדד סיכון','Risk metric'],['מדרגת נזילות','Liquidity tier'],['עריכה','edit'],['שורות','rows'],['יבוא','Import'],['הוספת','Add'],['ממתינים לאימות נתונים','Awaiting data verification'],['היסטוריית ביצועים אינה זמינה בנתוני ההדגמה','Performance history is unavailable in this demo'],['מסך הנכסים','of assets'],['תוך חודש','within a month'],['בתוך חודש','within a month'],['הפחתת','Reduce'],['הגדלת','Increase'],['העברה נוספת','Additional shift'],['תרשים המחשת הון צפוי לעשר שנים','Illustration of projected net worth over ten years'],['דכ','DC'],['מכ','MC'],['עק','IC'],['כ','C']
+]);
+const EN_ENTRIES=[...EN_TEXT.entries()].sort((a,b)=>b[0].length-a[0].length);
+function englishText(value){
+ if(EN_TEXT.has(value))return EN_TEXT.get(value);
+ return EN_ENTRIES.reduce((text,[he,en])=>{
+  const escaped=he.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  return text.replace(new RegExp(`(?<![\\u0590-\\u05ff])${escaped}(?![\\u0590-\\u05ff])`,'gu'),en);
+ },value);
+}
+function translateText(value){
+ if(language==='he')return value;
+ const patterns=[
+  [/^ציון הסיכון (\d+) מחוץ לטווח המדיניות (.+)$/,'Risk score $1 is outside the policy range $2'],
+  [/^ציון הסיכון (\d+) מחוץ לטווח המדיניות (\d+)–(\d+)$/,'Risk score $1 is outside the policy range $2–$3'],
+  [/^ציון הסיכון (\d+) מחוץ לטווח המדיניות (\d+)-(\d+)$/,'Risk score $1 is outside the policy range $2–$3'],
+  [/^מתחת לטווח המדיניות (.+)$/,'Below policy range $1'],
+  [/^מעל טווח המדיניות (.+)$/,'Above policy range $1'],
+  [/^בתוך טווח המדיניות (.+)$/,'Within policy range $1'],
+  [/^ציון סיכון (\d+) · טווח המדיניות (.+)$/,'Risk score $1 · policy range $2'],
+  [/^ב־(\d+) אפיקי השקעה$/,'Across $1 asset classes'],
+  [/^(\d+) רשומות · נתוני המחשה$/,'$1 records · illustrative data'],
+  [/^(\d+) החזקות ממתינות לאימות$/,'$1 holdings awaiting verification'],
+  [/^(\d+) התראות?$/,'$1 alerts'],
+  [/^(\d+) שורות נוספו$/,'$1 rows added'],
+  [/^(\d+) נוספו · (\d+) דולגו \((.*)\)$/,'$1 added · $2 skipped ($3)'],
+  [/^כיסוי נזיל משוער (.+)$/,'Estimated liquid coverage $1'],
+  [/^(.+) · לבחינה מול מדיניות המשפחה$/,'$1 · review against family policy'],
+  [/^(.+) רשומות ממתינות לאימות נתונים$/,'$1 records awaiting data verification'],
+  [/^(\d+) החזקות שטרם נבדקו$/,'$1 holdings have not been reviewed'],
+  [/^ללא שינוי בציון הסיכון$/,'No change in risk score'],
+  [/^שינוי בציון הסיכון: (.*) נקודות$/,'Change in risk score: $1 points'],
+  [/^העברה של (\d+)% מהחשיפה למניות מועברת לאג״ח ממשלתי\.$/,'Shift $1% of equity exposure into government bonds.'],
+  [/^(\d+)% מהחשיפה למניות מועברת לאג״ח ממשלתי\.$/,'Shift $1% of equity exposure into government bonds.'],
+  [/^(\d+)% מהמזומן מועבר למניות סחירות\.$/,'Shift $1% of cash into listed equities.'],
+  [/^התחייבויות לקריאות הון$/,'Capital-call commitments'],
+  [/^(.+) מחזיק\/ה (.+) מהנכסים, מעל רף 30%$/,'$1 holds $2 of assets, above the 30% threshold'],
+  [/^(.+) מהווה (.+) מהנכסים, מעל רף 10%$/,'$1 represents $2 of assets, above the 10% threshold'],
+  [/^החוב הוא (.+) מהנכסים, מעל רף 25%$/,'Debt is $1 of assets, above the 25% threshold'],
+  [/^(.+) החזקות ממתינות לאימות$/,'$1 holdings are awaiting verification'],
+  [/^(.+)% מההון הנקי חשוף למטבעות זרים$/,'$1% of net worth is exposed to foreign currencies'],
+  [/^(.+)% מהנכסים אינם נזילים (.+)$/,'$1% of assets are illiquid for $2'],
+  [/^נזיל (.+)$/,'Liquid $1']
+ ];
+ for(const [pattern,replacement] of patterns){if(pattern.test(value))return englishText(value.replace(pattern,replacement))}
+ return englishText(value);
+}
+function localizeNode(node){
+ if(node.nodeType===Node.TEXT_NODE){
+  if(node.__heText===undefined)node.__heText=node.nodeValue;
+  const translated=translateText(node.__heText);
+  if(node.nodeValue!==translated)node.nodeValue=translated;
+  return;
+ }
+ if(node.nodeType!==Node.ELEMENT_NODE&&node!==document)return;
+ const element=node.nodeType===Node.ELEMENT_NODE?node:null;
+ if(element){
+  element.__heAttributes??={};
+  for(const name of ['aria-label','placeholder','title']){
+   if(element.hasAttribute(name)){
+    if(element.__heAttributes[name]===undefined)element.__heAttributes[name]=element.getAttribute(name);
+    const translated=translateText(element.__heAttributes[name]);
+    if(element.getAttribute(name)!==translated)element.setAttribute(name,translated);
+   }
+  }
+ }
+ for(const child of node.childNodes)localizeNode(child);
+}
+function applyLanguage(){
+ const english=language==='en';
+ document.documentElement.lang=english?'en':'he';
+ document.documentElement.dir=english?'ltr':'rtl';
+ byId('langHe').setAttribute('aria-pressed',String(!english));
+ byId('langEn').setAttribute('aria-pressed',String(english));
+ document.title=english?'AlphaTech | Family Office':'AlphaTech | Family Office';
+ localizeNode(document.body);
+}
 const valueILS=h=>Number(h.value||0)*(fxRates[h.currency]||1);
 const commitmentILS=h=>Number(h.commitment||0)*(fxRates[h.currency]||1);
-const money=n=>'₪'+new Intl.NumberFormat('he-IL',{maximumFractionDigits:1}).format(n)+'M';
-const percent=n=>new Intl.NumberFormat('he-IL',{maximumFractionDigits:1,minimumFractionDigits:1}).format(n)+'%';
+const numberLocale=()=>language==='en'?'en-US':'he-IL';
+const money=n=>(language==='en'?'₪':'₪')+new Intl.NumberFormat(numberLocale(),{maximumFractionDigits:1}).format(n)+'M';
+const percent=n=>new Intl.NumberFormat(numberLocale(),{maximumFractionDigits:1,minimumFractionDigits:1}).format(n)+'%';
 let filters={owner:'',bank:'',country:'',currency:''};
 let scenario={dial:0,levers:[],custom:[]};
 let history=[],future=[],editTimer;
@@ -331,7 +496,9 @@ function stats(list){
  const expected=assets.reduce((s,h)=>s+valueILS(h)*(group(h.g)?.ret||0)/100,0)/(total||1);
  const liquid=assets.filter(h=>(group(h.g)?.liq||0)<=1).reduce((s,h)=>s+valueILS(h),0);
  const calls=assets.reduce((s,h)=>s+commitmentILS(h),0);
- const stress=shocks.map(shock=>assets.reduce((s,h)=>s+valueILS(h)*((group(h.g)?.stress[shock.index]||0)/100),0)/(net||1)*100);
+ const stress=shocks.map(shock=>shock.currencyShock==null
+  ?assets.reduce((sum,h)=>sum+valueILS(h)*((group(h.g)?.stress[shock.index]||0)/100),0)/(net||1)*100
+  :list.filter(h=>h.currency!=='ILS').reduce((sum,h)=>sum+valueILS(h)*(h.g==='debt'?-1:1)*shock.currencyShock,0)/(net||1)*100);
  const riskContribution={};for(const g of groups.filter(g=>g.id!=='debt'))riskContribution[g.id]=(weights[g.id]||0)*(g.risk/100);
  const rcTotal=Object.values(riskContribution).reduce((s,v)=>s+v,0)||1;
  Object.keys(riskContribution).forEach(id=>riskContribution[id]=riskContribution[id]/rcTotal*100);
@@ -351,21 +518,89 @@ function renderOptions(){
 function updateSummary(){
  const s=stats(holdings);
  byId('dashNet').textContent=fmtMoney(s.net);byId('dashAssets').textContent=fmtMoney(s.assets);
- byId('dashLiquid').textContent=fmtMoney(s.liquid);byId('dashCalls').textContent=fmtMoney(s.calls);
+ byId('dashDebts').textContent=fmtMoney(s.debts);byId('dashLiquid').textContent=fmtMoney(s.liquid);
+ byId('dashAssetCount').textContent=`ב־${Object.values(s.weights).filter(v=>v>0).length} אפיקי השקעה`;
+ byId('dashDebtRatio').textContent=`${percent(s.assets?s.debts/s.assets*100:0)} מסך הנכסים`;
+ byId('dashLiquidRatio').textContent=`${percent(s.assets?s.liquid/s.assets*100:0)} מסך הנכסים`;
  byId('portfolioAssets').textContent=fmtMoney(s.assets);byId('portfolioCalls').textContent=fmtMoney(s.calls);
- const summary=holdings.filter(h=>h.g!=='debt');
- byId('dashboardAllocation').innerHTML=groups.filter(g=>g.id!=='debt'&&(s.weights[g.id]||0)>0).map(g=>`<div class="allocrow"><span>${g.name}</span><div class="track"><i style="width:${Math.min(100,s.weights[g.id]/s.assets*100)}%;background:${g.color}"></i></div><b>${percent(s.weights[g.id]/s.assets*100)}</b></div>`).join('');
- const global=stats(summary);byId('dashRisk').innerHTML=`${global.score} <span style="font-size:15px;font-weight:400">/ 99</span>`;byId('dashRiskBar').style.width=global.score+'%';
+ const buckets=[
+  {label:'נכסים סחירים',ids:['equity','bonds'],color:'#24577e'},
+  {label:'השקעות אלטרנטיביות',ids:['private','digital'],color:'#c6a24b'},
+  {label:'נדל״ן ונכסים ריאליים',ids:['property','real'],color:'#7fa6c2'},
+  {label:'מזומן ופנסיה',ids:['cash','pension'],color:'#d8e1e8'}
+ ].map(bucket=>({...bucket,value:bucket.ids.reduce((sum,id)=>sum+(s.weights[id]||0),0)}));
+ let stop=0;
+ const gradient=buckets.map(bucket=>{const start=stop;stop+=s.assets?bucket.value/s.assets*100:0;return `${bucket.color} ${start.toFixed(2)}% ${stop.toFixed(2)}%`}).join(',');
+ byId('dashboardRing').style.background=`conic-gradient(${gradient||'#d8e1e8 0% 100%'})`;
+ byId('dashboardRingValue').innerHTML=`${fmtMoney(s.assets)}<small>סך נכסים</small>`;
+ byId('dashboardLegend').innerHTML=buckets.map(bucket=>`<span><i class="dot" style="background:${bucket.color}"></i>${bucket.label}　${percent(s.assets?bucket.value/s.assets*100:0)}</span>`).join('');
+ const global=stats(holdings.filter(h=>h.g!=='debt')),policy=currentPolicy();
+ byId('dashRisk').innerHTML=`${global.score} <span style="font-size:13px;font-weight:400;color:#bdcbd7">/ 99</span>`;
+ byId('dashRiskBar').style.width=global.score+'%';
+ byId('dashRiskBand').textContent=`ציון סיכון ${global.score} · טווח המדיניות ${policy.range.join('–')}`;
+ byId('dashVolatility').textContent=percent(global.vol*100);
+ byId('dashBadYear').textContent=`−${percent(global.vol*1.65*100)}`;
+ byId('dashLiquidityShare').textContent=percent(global.assets?global.liquid/global.assets*100:0);
+ renderDashboardChart(s.net);
+ renderDashboardAlerts(s);
+ renderDashboardHoldings();
+}
+function renderDashboardChart(netWorth){
+ const multipliers=[.91,.93,.92,.95,.97,.96,.98,.99,1.01,1.02,1.04,1];
+ const months=['ינו׳','פבר׳','מרץ','אפר׳','מאי','יונ׳','יול׳','אוג׳','ספט׳','אוק׳','נוב׳','דצמ׳'];
+ byId('netWorthChart').innerHTML=multipliers.map((multiplier,i)=>`<span style="height:${Math.max(10,multiplier*82)}%" data-y="${months[i]}" title="${months[i]} · ${fmtMoney(netWorth*multiplier)}"></span>`).join('');
+}
+function renderDashboardAlerts(s){
+ const alerts=[],assetRows=holdings.filter(h=>h.g!=='debt');
+ const concentrated=assetRows.map(h=>({h,share:s.assets?valueILS(h)/s.assets:0})).filter(x=>x.share>.1).sort((a,b)=>b.share-a.share);
+ if(concentrated.length){
+  const {h,share}=concentrated[0];
+  alerts.push(`<div class="alert"><span class="mark">!</span><div><b>ריכוזיות בהחזקה בודדת</b><div class="mini">${safely(h.asset)} · ${percent(share*100)} מסך הנכסים · לבחינה מול מדיניות המשפחה</div></div></div>`);
+ }
+ const institutions={};for(const h of assetRows)institutions[h.bank]=(institutions[h.bank]||0)+valueILS(h);
+ const largest=Object.entries(institutions).sort((a,b)=>b[1]-a[1])[0];
+ if(largest&&s.assets&&largest[1]/s.assets>.25){
+  alerts.push(`<div class="alert"><span class="mark">!</span><div><b>ריכוז נכסים במוסד פיננסי</b><div class="mini">${safely(largest[0])} · ${percent(largest[1]/s.assets*100)} מהנכסים</div></div></div>`);
+ }
+ if(s.calls){
+  const coverage=s.liquid?s.calls/s.liquid:Infinity;
+  alerts.push(`<div class="alert"><span class="mark">◷</span><div><b>התחייבויות לקריאות הון</b><div class="mini">${fmtMoney(s.calls)} · ${s.liquid?`כיסוי נזיל משוער ${percent(s.liquid?100/coverage:0)}`:'לא זוהתה נזילות זמינה'}</div></div></div>`);
+ }
+ const unchecked=holdings.filter(h=>!h.checked).length;
+ if(unchecked)alerts.push(`<div class="alert"><span class="mark">▤</span><div><b>החזקות שטרם נבדקו</b><div class="mini">${unchecked} רשומות ממתינות לאימות נתונים</div></div></div>`);
+ byId('dashboardAlertCount').textContent=`${alerts.length} ${alerts.length===1?'התראה':'התראות'}`;
+ byId('dashboardAlerts').innerHTML=alerts.slice(0,3).join('')||'<div class="alert"><span class="mark" style="background:#eaf5f1;color:#28745f">✓</span><div><b>אין חריגות בולטות</b><div class="mini">לא זוהו פריטים מעל ספי ההמחשה.</div></div></div>';
+}
+function renderDashboardHoldings(){
+ const top=holdings.filter(h=>h.g!=='debt').sort((a,b)=>valueILS(b)-valueILS(a)).slice(0,4);
+ byId('dashboardHoldings').innerHTML=top.map(h=>`<tr><td><b>${safely(h.asset)}</b></td><td>${safely(group(h.g).name)}</td><td>${safely(h.bank)}</td><td class="num">${fmtMoney(valueILS(h))}</td><td class="num" title="היסטוריית ביצועים אינה זמינה בנתוני ההדגמה">—</td><td><span class="tag ${h.checked?'':'goldtag'}">${h.checked?'נתונים נבדקו':'ממתין לאימות'}</span></td></tr>`).join('');
 }
 function renderPortfolio(){
  const q=byId('portfolioSearch').value.trim().toLowerCase(),className=byId('portfolioClass').value,bank=byId('portfolioBank').value;
  const rows=holdings.filter(h=>(!q||`${h.asset} ${h.bank} ${h.owner}`.toLowerCase().includes(q))&&(!className||group(h.g).name===className)&&(!bank||h.bank===bank));
- byId('holdingsBody').innerHTML=rows.map(h=>`<tr><td><b>${safely(h.asset)}</b></td><td>${safely(group(h.g).name)}</td><td>${safely(h.owner)}</td><td>${safely(h.bank)}</td><td>${h.currency}</td><td class="num">${h.commitment?fmtMoney(commitmentILS(h)):'—'}</td><td class="num">${fmtMoney(valueILS(h))}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">לא נמצאו החזקות לפי הסינון</td></tr>';
+ byId('holdingsBody').innerHTML=rows.map(h=>`<tr><td><b>${safely(h.asset)}</b></td><td>${safely(group(h.g).name)}</td><td>${safely(h.owner)}</td><td>${safely(h.bank)}</td><td>${h.currency}</td><td class="num">${h.commitment?fmtMoney(commitmentILS(h)):'—'}</td><td class="num">${fmtMoney(valueILS(h))}</td><td>${safely(h.updated||'—')}</td></tr>`).join('')||'<tr><td colspan="8" class="empty">לא נמצאו החזקות לפי הסינון</td></tr>';
  byId('holdingCountLabel').textContent=`${rows.length} רשומות · נתוני המחשה`;
  byId('holdingCount').textContent=holdings.filter(h=>h.g!=='debt').length;
 }
 function barRow(label,value,maximum,color,extra=''){
  return `<div class="allocrow"><span>${safely(label)}</span><div class="track"><i style="width:${Math.max(0,Math.min(100,maximum?value/maximum*100:0))}%;background:${color}"></i>${extra}</div><b>${percent(value)}</b></div>`;
+}
+function renderRiskAlerts(list,s,policy){
+ const alerts=[],net=s.net||1,assets=s.assets||1;
+ if(s.score<policy.range[0]||s.score>policy.range[1])alerts.push(`ציון הסיכון ${s.score} מחוץ לטווח המדיניות ${policy.range.join('–')}`);
+ const institutionTotals={};for(const h of list)if(h.g!=='debt')institutionTotals[h.bank]=(institutionTotals[h.bank]||0)+valueILS(h);
+ const largestInstitution=Object.entries(institutionTotals).sort((a,b)=>b[1]-a[1])[0];
+ if(largestInstitution&&largestInstitution[1]/assets>.3)alerts.push(`${largestInstitution[0]} מחזיק/ה ${percent(largestInstitution[1]/assets*100)} מהנכסים, מעל רף 30%`);
+ const concentrated=list.filter(h=>h.g!=='debt'&&valueILS(h)/assets>.1).sort((a,b)=>valueILS(b)-valueILS(a))[0];
+ if(concentrated)alerts.push(`${concentrated.asset} מהווה ${percent(valueILS(concentrated)/assets*100)} מהנכסים, מעל רף 10%`);
+ if(s.calls&&s.calls>s.liquid*.5)alerts.push(`${fmtMoney(s.calls)} בהתחייבויות מול ${fmtMoney(s.liquid)} נזילים בתוך חודש`);
+ if(s.debts/assets>.25)alerts.push(`החוב הוא ${percent(s.debts/assets*100)} מהנכסים, מעל רף 25%`);
+ const foreign=list.filter(h=>h.currency!=='ILS').reduce((sum,h)=>sum+valueILS(h)*(h.g==='debt'?-1:1),0);
+ if(foreign/net>.5)alerts.push(`${percent(foreign/net*100)} מההון הנקי חשוף למטבעות זרים`);
+ const unchecked=list.filter(h=>!h.checked).length;if(unchecked)alerts.push(`${unchecked} החזקות ממתינות לאימות`);
+ const longTerm=groups.filter(g=>g.id!=='debt'&&g.liq>2).reduce((sum,g)=>sum+(s.weights[g.id]||0),0);
+ if(longTerm/assets>.25)alerts.push(`${percent(longTerm/assets*100)} מהנכסים אינם נזילים בתוך שנה`);
+ byId('riskAlerts').innerHTML=alerts.length?alerts.map(text=>`<div class="alert"><span class="mark">!</span><div>${safely(text)}</div></div>`).join(''):'<div class="alert"><span class="mark" style="background:#eaf5f1;color:#28745f">✓</span><div>לא זוהו חריגות מספי ההמחשה עבור הסינון הנוכחי.</div></div>';
 }
 function renderRisk(){
  const list=selectedHoldings(),s=stats(list),policy=currentPolicy();
@@ -373,6 +608,7 @@ function renderRisk(){
  byId('riskScore').textContent=`${s.score} / 99`;byId('riskRangeNote').textContent=scoreStatus;
  byId('volatility').textContent=percent(s.vol*100);byId('badYear').textContent='−'+percent(Math.max(0,s.vol*1.65*100));
  byId('analyticsLiquid').textContent=fmtMoney(s.liquid);
+ renderRiskAlerts(list,s,policy);
  const assetTotal=s.assets||1;
  const policyGroups=groups.filter(g=>g.id!=='debt'&&((s.weights[g.id]||0)>0||policy.weights[g.id]));
  const policyScale=Math.max(20,...policyGroups.flatMap(g=>[(s.weights[g.id]||0)/assetTotal*100,policy.weights[g.id]||0]));
@@ -382,7 +618,7 @@ function renderRisk(){
  }).join('');
  const present=groups.filter(g=>g.id!=='debt'&&(s.weights[g.id]||0)>0),rcMax=Math.max(1,...present.flatMap(g=>[(s.weights[g.id]||0)/assetTotal*100,s.riskContribution[g.id]||0]));
  byId('riskContribution').innerHTML=present.map(g=>`<div class="two-bars"><span>${g.name}</span><div class="dual"><span><i style="width:${Math.min(100,(s.weights[g.id]||0)/assetTotal*100/rcMax*100)}%;background:#28618b"></i></span><span><i style="width:${Math.min(100,(s.riskContribution[g.id]||0)/rcMax*100)}%;background:#c6a24b"></i></span></div><b style="text-align:end;direction:ltr">${percent(s.riskContribution[g.id]||0)}</b></div>`).join('')||'<div class="empty">אין נתונים להצגה</div>';
- byId('stressTests').innerHTML=shocks.map((shock,i)=>{const change=s.stress[i];return `<div class="allocrow"><span>${shock.name}</span><div class="track"><i style="width:${Math.min(100,Math.abs(change)/40*100)}%;background:${change<0?'var(--red)':'var(--green)'}"></i></div><b>${change<0?'−':''}${percent(Math.abs(change))}</b></div>`}).join('');
+ byId('stressTests').innerHTML=shocks.map((shock,i)=>{const change=s.stress[i],impact=s.net*change/100;return `<div class="allocrow"><span>${shock.name}</span><div class="track"><i style="width:${Math.min(100,Math.abs(change)/40*100)}%;background:${change<0?'var(--red)':'var(--green)'}"></i></div><b>${change<0?'−':''}${percent(Math.abs(change))}<small class="mini" style="display:block">${impact<0?'−':''}${fmtMoney(Math.abs(impact))}</small></b></div>`}).join('');
  const liquidity=groups.filter(g=>g.id!=='debt').reduce((arr,g)=>{arr[g.liq]+=(s.weights[g.id]||0);return arr},[0,0,0,0,0]);
  const maxL=Math.max(1,...liquidity);
  byId('liquidityLadder').innerHTML=liquidityNames.map((name,i)=>`<div class="allocrow"><span>${name}</span><div class="track"><i style="width:${liquidity[i]/maxL*100}%;background:${i<=1?'#28618b':'#c6a24b'}"></i></div><b>${percent(s.assets?liquidity[i]/s.assets*100:0)}</b></div>`).join('');
@@ -406,11 +642,11 @@ function renderMatrix(list){
  byId('matrixBody').innerHTML=rows.map(g=>{
   const cells=cols.map(c=>{const v=amountFor(g,c);return `<td class="valuecell" style="${v?`background:rgba(51,115,161,${(.08+.5*Math.sqrt(Math.abs(v)/max)).toFixed(2)})`:''}">${v?`${v<0?'−':''}${new Intl.NumberFormat('he-IL',{maximumFractionDigits:2}).format(Math.abs(v))}`:'—'}</td>`}).join('');
   const total=amountFor(g);
-  return `<tr><td><i class="dot" style="background:${g.color}"></i>${g.name}</td>${cells}<td class="valuecell"><b>${total?`${total<0?'−':''}${new Intl.NumberFormat('he-IL',{maximumFractionDigits:2}).format(Math.abs(total))}`:'—'}</b></td></tr>`;
+  return `<tr><td><i class="dot" style="background:${g.color}"></i><button class="matrix-link" data-edit-group="${g.id}">${g.name}</button></td>${cells}<td class="valuecell"><b>${total?`${total<0?'−':''}${new Intl.NumberFormat('he-IL',{maximumFractionDigits:2}).format(Math.abs(total))}`:'—'}</b></td></tr>`;
  }).join('')||`<tr><td colspan="${cols.length+2}" class="empty">אין נתונים להצגה</td></tr>`;
 }
 function baselineScenario(){
- const totals={};for(const h of holdings)if(h.g!=='debt')totals[h.g]=(totals[h.g]||0)+valueILS(h);
+ const totals={};for(const h of holdings)totals[h.g]=(totals[h.g]||0)+valueILS(h);
  return totals;
 }
 function applyScenario(){
@@ -422,26 +658,31 @@ function applyScenario(){
  single:()=>transfer('equity','bonds',.15),
  liquidity:()=>transfer('private','cash',.2),
  currency:()=>transfer('equity','bonds',.08),
+ cryptoDown:()=>transfer('digital','bonds',.8),
+ privateDown:()=>transfer('private','bonds',.15),
  stocks:()=>transfer('bonds','equity',.15),
- private:()=>transfer('cash','private',.15),
- crypto:()=>transfer('cash','digital',.1)
+ crypto:()=>transfer('cash','digital',.1),
+ equityUp:()=>transfer('cash','equity',.2),
+ alternativesUp:()=>transfer('bonds','private',.1),
+ borrow:()=>{const assets=Object.entries(moved).filter(([id])=>id!=='debt').reduce((sum,[,v])=>sum+v,0),debt=moved.debt||0,amount=Math.max(0,assets-debt)*.1;moved.debt=debt+amount;moved.equity=(moved.equity||0)+amount}
  };
  scenario.levers.forEach(id=>actions[id]?.());
  scenario.custom.forEach(x=>transfer(x.from,x.to,x.percent/100));
  return {base,moved};
 }
 function modeled(totals){
- const assets=Object.values(totals).reduce((s,v)=>s+v,0)||1;
- const vol=Object.entries(totals).reduce((s,[id,v])=>s+v*(group(id)?.risk||0)/100,0)/assets*.19;
+ const debt=totals.debt||0,assetEntries=Object.entries(totals).filter(([id])=>id!=='debt');
+ const assets=assetEntries.reduce((s,[,v])=>s+v,0)||1,net=assets-debt||1;
+ const vol=assetEntries.reduce((s,[id,v])=>s+v*(group(id)?.risk||0)/100,0)/assets*.19;
  const score=Math.max(1,Math.min(99,Math.round(1+98*Math.min(.99,vol/.25))));
- const expected=Object.entries(totals).reduce((s,[id,v])=>s+v*(group(id)?.ret||0)/100,0)/assets;
- const liquid=Object.entries(totals).reduce((s,[id,v])=>s+((group(id)?.liq||0)<=1?v:0),0);
- const worst=Math.min(...shocks.map(x=>Object.entries(totals).reduce((s,[id,v])=>s+v*(group(id)?.stress[x.index]||0)/100,0)/assets*100));
- return {assets,vol,score,expected,liquid,worst};
+ const expected=(assetEntries.reduce((s,[id,v])=>s+v*(group(id)?.ret||0)/100,0)-debt*.06)/net;
+ const liquid=assetEntries.reduce((s,[id,v])=>s+((group(id)?.liq||0)<=1?v:0),0);
+ const worst=Math.min(...shocks.filter(x=>x.currencyShock==null).map(x=>assetEntries.reduce((s,[id,v])=>s+v*(group(id)?.stress[x.index]||0)/100,0)/net*100));
+ return {assets,net,debt,vol,score,expected,liquid,worst,leverage:debt/assets};
 }
 function drawProjection(before,after,hasScenario){
  const svg=byId('projection'),w=Math.max(320,svg.clientWidth||640),h=220,pad={x:38,y:12,b:28},years=10;
- const growth=(m,y,mult)=>m.assets*Math.pow(1+m.expected, y)*(1+mult*m.vol*Math.sqrt(y));
+ const growth=(m,y,mult)=>m.net*Math.pow(1+m.expected, y)*(1+mult*m.vol*Math.sqrt(y));
  const ceiling=Math.max(growth(before,years,1.28),hasScenario?growth(after,years,1.28):0)*1.05||1;
  const x=y=>pad.x+(w-pad.x-12)*y/years,y=v=>h-pad.b-(h-pad.b-pad.y)*v/ceiling;
  const pts=(m,delta)=>Array.from({length:11},(_,i)=>`${x(i)},${y(growth(m,i,delta))}`).join(' ');
@@ -458,14 +699,18 @@ function scenarioRender(){
  const levers=[
   {id:'single',label:'הפחתת חשיפה למניות',desc:'מעבירים חלק מהמניות הסחירות לאג״ח'},
   {id:'liquidity',label:'הגדלת נזילות',desc:'מעבירים חלק מההשקעות הפרטיות למזומן'},
-  {id:'currency',label:'הפחתת חשיפה למניות',desc:'העברה נוספת למכשירים סולידיים'},
+  {id:'currency',label:'הקטנת רכיב מנייתי',desc:'העברה נוספת ממניות סחירות לאג״ח'},
+  {id:'cryptoDown',label:'צמצום חשיפה לנכסים דיגיטליים',desc:'העברת רוב החשיפה לאג״ח'},
+  {id:'privateDown',label:'הפחתת השקעות פרטיות',desc:'העברת חלק מההשקעות הפרטיות לאג״ח'},
   {id:'stocks',label:'הגדלת רכיב המניות',desc:'מעבירים חלק מהאג״ח למניות'},
-  {id:'private',label:'הגדלת השקעות פרטיות',desc:'מעבירים חלק מהמזומן לפרייבט'},
-  {id:'crypto',label:'הגדלת נכסים דיגיטליים',desc:'מעבירים חלק מהמזומן לנכסים דיגיטליים'}
+  {id:'alternativesUp',label:'הגדלת השקעות פרטיות',desc:'מעבירים חלק מהאג״ח להשקעות פרטיות'},
+  {id:'crypto',label:'הגדלת נכסים דיגיטליים',desc:'מעבירים חלק מהמזומן לנכסים דיגיטליים'},
+  {id:'equityUp',label:'הגדלת חשיפה למניות סחירות',desc:'מעבירים חלק נוסף מהמזומן למניות'},
+  {id:'borrow',label:'מינוף התיק',desc:'הלוואה בגובה 10% מההון נטו לרכישת מניות'}
  ];
  const makeLever=l=>`<label class="lever"><span><b>${l.label}</b><small>${l.desc}</small></span><input class="switch" type="checkbox" data-lever="${l.id}" ${scenario.levers.includes(l.id)?'checked':''} aria-label="${l.label}"></label>`;
- byId('defensiveLevers').innerHTML=levers.slice(0,3).map(makeLever).join('');
- byId('growthLevers').innerHTML=levers.slice(3).map(makeLever).join('');
+ byId('defensiveLevers').innerHTML=levers.slice(0,5).map(makeLever).join('');
+ byId('growthLevers').innerHTML=levers.slice(5).map(makeLever).join('');
  const options=groups.filter(g=>g.id!=='debt').map(g=>`<option value="${g.id}">${g.name}</option>`).join('');
  const from=byId('customFrom').value||'equity',to=byId('customTo').value||'bonds';
  byId('customFrom').innerHTML=options;byId('customTo').innerHTML=options;
@@ -477,7 +722,8 @@ function scenarioRender(){
   ['תנודתיות שנתית',percent(before.vol*100),percent(after.vol*100)],
   ['תשואה שנתית מודלית',percent(before.expected*100),percent(after.expected*100)],
   ['הפסד בתרחיש החמור',`−${percent(Math.abs(before.worst))}`,`−${percent(Math.abs(after.worst))}`],
-  ['נזיל בתוך חודש',fmtMoney(before.liquid),fmtMoney(after.liquid)]
+  ['נזיל בתוך חודש',fmtMoney(before.liquid),fmtMoney(after.liquid)],
+  ['חוב לנכסים',percent(before.leverage*100),percent(after.leverage*100)]
  ].map(row=>`<tr><td>${row[0]}</td><td>${row[1]}</td><td><b>${row[2]}</b></td></tr>`).join('');
  byId('scenarioScoreHint').textContent=scoreDifference===0?'ללא שינוי בציון הסיכון':`שינוי בציון הסיכון: ${scoreDifference>0?'+':''}${scoreDifference} נקודות`;
  drawProjection(before,after,changed);
@@ -487,7 +733,7 @@ function renderData(){
  const q=byId('dataSearch').value.trim().toLowerCase();
  const filtered=holdings.filter(h=>!q||`${group(h.g).name} ${h.asset} ${h.owner} ${h.bank}`.toLowerCase().includes(q));
  byId('dataBody').innerHTML=filtered.map(h=>`<tr data-row="${h.id}">
-  <td><select data-key="g" aria-label="אפיק">${groups.filter(g=>g.id!=='debt').map(g=>`<option value="${g.id}" ${g.id===h.g?'selected':''}>${g.name}</option>`).join('')}</select></td>
+  <td><select data-key="g" aria-label="אפיק">${groups.map(g=>`<option value="${g.id}" ${g.id===h.g?'selected':''}>${g.name}</option>`).join('')}</select></td>
   <td><input data-key="asset" value="${escapeAttr(h.asset)}" aria-label="נכס" style="width:160px"></td>
   <td><input data-key="owner" value="${escapeAttr(h.owner)}" aria-label="בעלים" style="width:125px"></td>
   <td><input data-key="bank" value="${escapeAttr(h.bank)}" aria-label="מוסד" style="width:140px"></td>
@@ -503,7 +749,17 @@ function renderData(){
  byId('currencyCount').textContent=new Set(holdings.map(h=>h.currency)).size;
  byId('undoData').disabled=!history.length;byId('redoData').disabled=!future.length;
 }
-function persist(){try{localStorage.setItem('alphatech-family-office-demo',JSON.stringify(holdings))}catch{}}
+function todayStamp(){return new Intl.DateTimeFormat(numberLocale(),{dateStyle:'medium'}).format(new Date())}
+function renderModelAssumptions(){
+ byId('modelAssumptionRows').innerHTML=groups.filter(g=>g.id!=='debt').map(g=>`<tr><td>${g.name}</td><td><input data-model-group="${g.id}" data-model-key="ret" type="number" min="-50" max="50" step="0.1" value="${g.ret}" aria-label="${g.name}: תשואה שנתית" style="width:82px"></td><td><input data-model-group="${g.id}" data-model-key="risk" type="number" min="0" max="100" step="1" value="${g.risk}" aria-label="${g.name}: מדד סיכון" style="width:82px"></td><td><select data-model-group="${g.id}" data-model-key="liq" aria-label="${g.name}: מדרגת נזילות">${liquidityNames.map((name,i)=>`<option value="${i}" ${g.liq===i?'selected':''}>${name}</option>`).join('')}</select></td></tr>`).join('');
+ byId('crisisAssumptionHead').innerHTML=`<tr><th>אפיק</th>${shocks.filter(s=>s.currencyShock==null).map(s=>`<th>${s.name}</th>`).join('')}</tr>`;
+ byId('crisisAssumptionRows').innerHTML=groups.filter(g=>g.id!=='debt').map(g=>`<tr><td>${g.name}</td>${g.stress.map((value,i)=>`<td><input data-model-group="${g.id}" data-model-key="stress" data-model-index="${i}" type="number" min="-100" max="100" step="1" value="${value}" aria-label="${g.name}: ${shocks[i].name}" style="width:72px"></td>`).join('')}</tr>`).join('');
+}
+function renderReferencePages(){
+ byId('capabilityGroups').innerHTML=capabilityGroups.map(group=>`<article class="card"><div class="cardhead"><h2>${group.title}</h2></div>${group.items.map(([name,status])=>`<div class="alert"><span class="tag ${status==='בממשק הנוכחי'?'':'gray'}">${status}</span><div>${name}</div></div>`).join('')}</article>`).join('');
+ byId('softwareRows').innerHTML=softwareReviews.map(([name,summary,fit,url])=>`<tr><td><b>${safely(name)}</b></td><td style="white-space:normal;min-width:260px">${safely(summary)}</td><td style="white-space:normal;min-width:220px">${safely(fit)}</td><td><a href="${url}" target="_blank" rel="noopener noreferrer">מקור ↗</a></td></tr>`).join('');
+}
+function persist(){try{localStorage.setItem('alphatech-family-office-demo',JSON.stringify(holdings));localStorage.setItem('alphatech-model-assumptions',JSON.stringify(groups))}catch{}}
 function saveHistory(){history.push(JSON.stringify(holdings));if(history.length>30)history.shift();future=[]}
 function restoreState(stack,target){
  if(!stack.length)return;
@@ -512,7 +768,7 @@ function restoreState(stack,target){
  renderAll();
 }
 function renderAll(){
- renderOptions();updateSummary();renderPortfolio();renderRisk();scenarioRender();renderData();persist();
+ renderOptions();updateSummary();renderPortfolio();renderRisk();scenarioRender();renderData();renderModelAssumptions();renderReferencePages();persist();applyLanguage();
 }
 function csvEscape(v){const s=String(v??'');return /[",\n\t]/.test(s)?`"${s.replace(/"/g,'""')}"`:s}
 function makeCsv(){return '\ufeff'+[['אפיק','נכס','בעלים','מוסד','מדינה','מטבע','שווי במיליוני מטבע מקומי','התחייבות במיליוני מטבע מקומי'],...holdings.map(h=>[group(h.g).name,h.asset,h.owner,h.bank,h.country,h.currency,h.value,h.commitment])].map(row=>row.map(csvEscape).join(',')).join('\r\n')}
@@ -547,14 +803,19 @@ function scenarioMemo(){
 function showPage(id){
  document.querySelectorAll('.pages').forEach(section=>section.classList.toggle('active',section.id===id));
  document.querySelectorAll('nav button').forEach(button=>{const active=button.dataset.page===id;button.classList.toggle('active',active);if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')});
- byId('crumb').textContent=({dashboard:'תמונת מצב',family:'משפחות וישויות',portfolio:'תיק והשקעות',analytics:'ניתוח סיכונים',scenarios:'סימולציות',data:'נתונים ובקרה',documents:'מסמכים ודוחות'})[id]||'תמונת מצב';
+ byId('crumb').textContent=({dashboard:'לוח בקרה',family:'משפחות וישויות',portfolio:'תיק והשקעות',analytics:'ניתוח סיכונים',scenarios:'סימולציות',data:'נתונים ובקרה',capabilities:'קטלוג יכולות',software:'סקירת תוכנות',documents:'מסמכים ודוחות'})[id]||'לוח בקרה';
  if(id==='analytics')renderRisk();if(id==='scenarios')scenarioRender();
+ applyLanguage();
  window.scrollTo({top:0,behavior:'smooth'});
 }
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+byId('langHe').addEventListener('click',()=>setLanguage('he'));
+byId('langEn').addEventListener('click',()=>setLanguage('en'));
+function setLanguage(value){language=value;localStorage.setItem('alphatech-language',value);renderAll()}
 ['fOwner','fBank','fCountry','fCurrency'].forEach((id,i)=>byId(id).addEventListener('change',e=>{filters[['owner','bank','country','currency'][i]]=e.target.value;renderRisk()}));
 byId('policy').addEventListener('change',renderRisk);byId('matrixDimension').addEventListener('change',()=>renderMatrix(selectedHoldings()));byId('heldOnly').addEventListener('change',()=>renderMatrix(selectedHoldings()));
+byId('matrixBody').addEventListener('click',e=>{const id=e.target.dataset.editGroup;if(!id)return;byId('dataSearch').value=group(id).name;renderData();showPage('data');byId('dataBody').querySelector('input[data-key="value"]')?.focus({preventScroll:true})});
 byId('analyticsReset').addEventListener('click',()=>{filters={owner:'',bank:'',country:'',currency:''};['fOwner','fBank','fCountry','fCurrency'].forEach(id=>byId(id).value='');renderRisk()});
 ['portfolioSearch','portfolioClass','portfolioBank'].forEach(id=>byId(id).addEventListener('input',renderPortfolio));
 byId('clearPortfolio').addEventListener('click',()=>{byId('portfolioSearch').value='';byId('portfolioClass').value='';byId('portfolioBank').value='';renderPortfolio()});
@@ -573,13 +834,14 @@ byId('dataBody').addEventListener('change',e=>{
  let value=e.target.type==='checkbox'?e.target.checked:e.target.value;
  if(['value','commitment'].includes(key)){value=Number(value);if(!Number.isFinite(value)||value<0){e.target.value=e.target.dataset.original;byId('dataStatus').textContent='יש להזין מספר חיובי או אפס';return}}
  if(key==='country'){value=String(value).toUpperCase();if(!/^[A-Z]{2}$/.test(value)){e.target.value=e.target.dataset.original;byId('dataStatus').textContent='יש להזין קוד מדינה בן שתי אותיות';return}}
- saveHistory();h[key]=value;byId('dataStatus').textContent='השינוי נשמר ומדדי הניתוח עודכנו';renderAll();
+ saveHistory();h[key]=value;h.updated=todayStamp();byId('dataStatus').textContent='השינוי נשמר ומדדי הניתוח עודכנו';renderAll();
  clearTimeout(editTimer);editTimer=setTimeout(()=>byId('dataStatus').textContent='',2500);
 });
 byId('dataBody').addEventListener('click',e=>{const id=e.target.dataset.delete;if(!id)return;saveHistory();const index=holdings.findIndex(h=>h.id===Number(id));if(index>=0)holdings.splice(index,1);renderAll()});
-byId('addHolding').addEventListener('click',()=>{saveHistory();holdings.unshift({id:Date.now(),g:'cash',asset:'החזקה חדשה',owner:'משפחת כהן',bank:'',country:'IL',currency:'ILS',value:0,commitment:0,checked:false});renderAll();showPage('data')});
+byId('addHolding').addEventListener('click',()=>{saveHistory();holdings.unshift({id:Date.now(),g:'cash',asset:'החזקה חדשה',owner:'משפחת כהן',bank:'',country:'IL',currency:'ILS',value:0,commitment:0,checked:false,updated:todayStamp()});renderAll();showPage('data')});
 byId('undoData').addEventListener('click',()=>restoreState(history,future));byId('redoData').addEventListener('click',()=>restoreState(future,history));
 byId('downloadCsv').addEventListener('click',downloadCsv);
+byId('dashboardExport').addEventListener('click',downloadCsv);
 byId('importCsv').addEventListener('click',()=>parseImport(byId('csvPaste').value));
 byId('csvFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(file){parseImport(await file.text());e.target.value=''}});
 for(const code of ['USD','EUR','GBP','CHF','CAD']){
@@ -590,10 +852,24 @@ for(const code of ['USD','EUR','GBP','CHF','CAD']){
   fxRates[code]=rate;localStorage.setItem(`alphatech-fx-${code}`,String(rate));renderAll();
  });
 }
-byId('defaultPolicy').addEventListener('change',e=>{byId('policy').value=e.target.value;renderRisk()});
+byId('defaultPolicy').addEventListener('change',e=>{byId('policy').value=e.target.value;renderRisk();updateSummary()});
+byId('modelAssumptionRows').addEventListener('change',e=>{
+ const id=e.target.dataset.modelGroup,key=e.target.dataset.modelKey;if(!id||!key)return;
+ const g=group(id),value=Number(e.target.value);if(!g||!Number.isFinite(value))return;
+ if(key==='ret'&&(value< -50||value>50)||key==='risk'&&(value<0||value>100)||key==='liq'&&(!Number.isInteger(value)||value<0||value>4)){renderModelAssumptions();return}
+ g[key]=value;renderAll();
+});
+byId('crisisAssumptionRows').addEventListener('change',e=>{
+ const id=e.target.dataset.modelGroup,index=Number(e.target.dataset.modelIndex),value=Number(e.target.value),g=group(id);
+ if(!g||!Number.isInteger(index)||index<0||index>=g.stress.length||!Number.isFinite(value)||value< -100||value>100){renderModelAssumptions();return}
+ g.stress[index]=value;renderAll();
+});
 window.addEventListener('resize',()=>{if(byId('scenarios').classList.contains('active'))scenarioRender()});
 try{const saved=JSON.parse(localStorage.getItem('alphatech-family-office-demo')||'null');if(Array.isArray(saved)){holdings.splice(0,holdings.length,...saved.filter(h=>group(h.g)&&Number.isFinite(h.value)&&h.value>=0))}}catch{}
+try{const saved=JSON.parse(localStorage.getItem('alphatech-model-assumptions')||'null');if(Array.isArray(saved))for(const value of saved){const target=group(value.id);if(!target)continue;if(Number.isFinite(value.risk)&&value.risk>=0&&value.risk<=100)target.risk=value.risk;if(Number.isFinite(value.ret)&&value.ret>=-50&&value.ret<=50)target.ret=value.ret;if(Number.isInteger(value.liq)&&value.liq>=0&&value.liq<=4)target.liq=value.liq;if(Array.isArray(value.stress)&&value.stress.length===5)target.stress=value.stress.map((n,i)=>Number.isFinite(n)&&n>=-100&&n<=100?n:target.stress[i])}}catch{}
 byId('scenarioCompare').closest('.card').querySelector('.footnote').insertAdjacentHTML('beforebegin','<div class="mini" id="scenarioScoreHint" style="margin-top:8px"></div>');
+const languageObserver=new MutationObserver(records=>{if(language==='en')for(const record of records)for(const node of record.addedNodes)localizeNode(node)});
+languageObserver.observe(document.body,{childList:true,subtree:true});
 renderAll();
 </script>
 </body>
