@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תרשים בסיס נתונים – פלטפורמת Family Office</title>
+<style>
+:root{color-scheme:light;--bg:#f3f5f7;--card:#fff;--ink:#10243a;--mut:#5c6b7c;--line:#cfd6de;--hi:#a87a12;--edge:#4d6077;--rel:#d0245e;--mvp:#10243a;--mock:#8a5a12;--later:#64748b}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c1826;--card:#14263a;--ink:#e8eef5;--mut:#9fb0c3;--line:#30465f;--hi:#e0b44c;--edge:#93a9c4;--rel:#ff5c93;--mvp:#27496e;--mock:#77541c;--later:#4a5666}}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Arial,sans-serif}
+header,footer{padding:16px 20px}h1{margin:0 0 4px;font-size:22px}h2{font-size:16px;margin:0 0 6px}p{margin:4px 0;color:var(--mut)}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-block:1px solid var(--line);padding:8px 20px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+button{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:3px 10px;cursor:pointer}
+.k{display:inline-block;width:12px;height:12px;margin-inline-end:4px}
+#view{overflow:auto;direction:ltr;height:78vh;border-bottom:1px solid var(--line)}
+#canvas{position:relative;display:flex;gap:64px;padding:24px;width:max-content;align-items:flex-start}
+.col{width:250px;display:flex;flex-direction:column;gap:18px}.col>h2{text-align:center;direction:rtl;border-bottom:3px solid var(--hi);padding-bottom:4px}
+.t{background:var(--card);border:1px solid var(--line);position:relative;z-index:2;cursor:pointer;transition:opacity .2s}
+.th{background:var(--mvp);color:#fff;padding:5px 8px}.mock .th{background:var(--mock)}.later{border-style:dashed}.later .th{background:var(--later)}
+.th b{font-size:13px}.th span{display:block;direction:rtl;text-align:right;font-size:12px;opacity:.85}
+.r{display:flex;justify-content:space-between;gap:6px;padding:1px 8px;font-size:12px;border-top:1px solid var(--line)}.r i{font-style:normal;color:var(--mut);white-space:nowrap}.r.fk i{color:var(--hi)}
+svg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}#base{z-index:1}#over{z-index:3}
+path,circle{fill:none;stroke:var(--edge);stroke-width:1.4}text{font:bold 14px Arial;fill:var(--ink);stroke:var(--card);stroke-width:4px;paint-order:stroke}
+.hit{stroke:transparent;stroke-width:12;pointer-events:stroke;cursor:pointer}.hit:hover+g path{stroke:var(--rel);stroke-width:2.6}
+#over .on path,#over .on circle{stroke:var(--hi);stroke-width:2.4}#over .rel path,#over .rel circle{stroke:var(--rel);stroke-width:3.5}
+.t.end{outline:4px solid var(--rel)}.r.end{background:var(--rel);color:#fff}.r.end i{color:#fff}.r.fk:hover{text-decoration:underline}
+#info{padding:6px 20px;min-height:22px;font-weight:bold;background:var(--card);border-bottom:1px solid var(--line)}
+#legend{display:flex;gap:18px;flex-wrap:wrap;padding:6px 20px;font-size:13px}#legend svg{position:static;vertical-align:middle;margin-inline-end:6px}
+.dim{opacity:.2}.sel{outline:3px solid var(--hi)}.off{display:none}
+footer ul{padding-inline-start:18px;max-width:85ch}
+@media(prefers-reduced-motion:reduce){.t{transition:none}}
+</style></head><body>
+<header><h1>תרשים בסיס נתונים – פלטפורמת Family Office</h1>
+<p>מודל לוגי מוצע (PostgreSQL), על בסיס מסמך הייזום, מסמך האפיון וה-mockup. לחיצה על טבלה מדגישה את קשריה. לחיצה על קו, או על שדה FK, צובעת את הקשר ואת שתי הטבלאות.</p></header>
+<div class="bar">
+<label><input type="checkbox" data-s="mvp" checked><span class="k" style="background:var(--mvp)"></span>תכולת MVP</label>
+<label><input type="checkbox" data-s="mock" checked><span class="k" style="background:var(--mock)"></span>מה-mockup, לא מוגדר ב-MVP</label>
+<label><input type="checkbox" data-s="later" checked><span class="k" style="background:var(--later)"></span>שלב עתידי</label>
+<button id="zo">−</button><button id="zi">+</button><button id="clr">ניקוי בחירה</button></div>
+<div id="legend"><span><svg width="44" height="18" dir="ltr"><path d="M0 9H44 M34 9L44 2M34 9L44 16"/></svg>רבים (N)</span><span><svg width="44" height="18" dir="ltr"><path d="M0 9H44 M36 2V16"/></svg>אחד (1)</span><span><svg width="44" height="18" dir="ltr"><path d="M0 9H44 M30 2V16M36 2V16"/></svg>בדיוק אחד (חובה)</span><span><svg width="44" height="18" dir="ltr"><path d="M0 9H44 M36 2V16"/><circle cx="28" cy="9" r="4"/></svg>אפס או אחד (FK אופציונלי)</span></div><div id="info" aria-live="polite"></div><div id="view"><div id="canvas"></div></div>
+<footer><h2>כללי מודל</h2><ul>
+<li>לכל טבלה יש <bdi>id (uuid)</bdi> כמפתח ראשי, <bdi>created_at</bdi> ו-<bdi>updated_at</bdi>. בכל טבלה (פרט ל-<bdi>tenant, asset_class, fx_rate</bdi>) יש גם <bdi>tenant_id</bdi> עם Row-Level Security. קווי ה-tenant_id אינם משורטטים.</li>
+<li>בעלות משפטית וכלכלית (<bdi>ownership</bdi>) נפרדת מהרשאות גישה (<bdi>access_grant</bdi>), ואין גוזרים אחת מהאחרת.</li>
+<li><bdi>party</bdi> הוא טבלת-על לאדם, לישות ולמשפחה, כך שבעלים של נכס או חשבון הוא תמיד מפתח זר אחד.</li>
+<li>סכומים נשמרים כ-<bdi>numeric</bdi> במטבע המקור. המרה לש״ח, הון נקי, יתרת התחייבות, נזילות וציון סיכון מחושבים במנוע דטרמיניסטי ואינם מוזנים ידנית.</li>
+<li>פלט AI נשמר כטיוטה (<bdi>extraction</bdi>) ונכתב למודל רק לאחר אישור אנליסט. <bdi>audit_log</bdi> מאפשר הוספה בלבד.</li>
+<li>לאישור ב-Discovery: ניתוח סיכונים וסימולציות מופיעים ב-mockup, אך לא בתכולת ה-MVP במסמך הייזום.</li></ul></footer>
+<script>
+// name|status(m,k,l)|תיאור|columns  (>table = FK)
+const D=[
+['ארגון והרשאות',`
+tenant|m|מפעיל Family Office|name,status,settings:jsonb
+app_user|m|משתמש מערכת|person_id>person,email,mfa_enabled:bool,status
+role|m|תפקיד (RBAC)|code,name,permissions:jsonb
+access_grant|m|היקף גישה (ABAC)|user_id>app_user,role_id>role,family_id>family,entity_id>legal_entity,document_id>document,level,valid_to:date
+audit_log|m|תיעוד פעולות|user_id>app_user,action,object_type,object_id:uuid,before:jsonb,after:jsonb,at:timestamptz`],
+['משפחה ובעלות',`
+family|m|משפחה / לקוח|party_id>party,manager_user_id>app_user,client_since:date,status,risk_policy_id>risk_policy
+party|m|בעלים אפשרי|family_id>family,kind:person|entity|family,display_name
+person|m|אדם|party_id>party,family_role,phone,email
+legal_entity|m|חברה, שותפות, נאמנות|party_id>party,entity_type,country,status
+ownership|m|קשרי בעלות ותפקידים|owner_party_id>party,owned_party_id>party,kind:legal|economic|role,percent:numeric,valid_from:date,valid_to:date,source`],
+['חשבונות ונכסים',`
+institution|m|בנק, ברוקר, מנהל|name,type,country
+account|m|חשבון|family_id>family,owner_party_id>party,institution_id>institution,type,currency
+portfolio|m|תיק|family_id>family,owner_party_id>party,name
+asset_class|m|אפיק השקעה|code,name_he,is_alternative:bool
+asset|m|נכס / השקעה|family_id>family,asset_class_id>asset_class,institution_id>institution,name,country,currency,reviewed_at,reviewed_by>app_user
+holding|m|החזקה|asset_id>asset,owner_party_id>party,account_id>account,portfolio_id>portfolio,quantity:numeric,share_pct:numeric
+valuation|m|שווי / NAV לאורך זמן|asset_id>asset,as_of:date,amount:numeric,currency,source,reliability
+liability|m|התחייבות / הלוואה|family_id>family,borrower_party_id>party,asset_id>asset,balance:numeric,currency,due_date:date
+fx_rate|m|שערי חליפין|currency,rate_to_ils:numeric,rate_date:date,source`],
+['השקעות אלטרנטיביות',`
+fund|m|קרן / מוצר|manager_id>institution,name,strategy,currency
+commitment|m|התחייבות לקרן|fund_id>fund,asset_id>asset,investor_party_id>party,amount:numeric,signed_on:date,status
+capital_call|m|קריאת הון|commitment_id>commitment,amount:numeric,due_date:date,status,document_id>document
+distribution|m|חלוקה|commitment_id>commitment,amount:numeric,paid_on:date,type,document_id>document
+transaction|m|תנועת מזומן|account_id>account,asset_id>asset,capital_call_id>capital_call,distribution_id>distribution,type,amount:numeric,currency,value_date:date
+opportunity|l|הזדמנות השקעה|fund_id>fund,terms:jsonb,audience,status
+onboarding_case|l|KYC / זכאות|party_id>party,opportunity_id>opportunity,status,decided_by>app_user`],
+['מסמכים, קליטה ודיווח',`
+document|m|מסמך|family_id>family,title,category,visibility,uploaded_by>app_user
+document_version|m|גרסת קובץ|document_id>document,version:int,storage_key,sha256
+document_link|m|שיוך לרשומה|document_id>document,object_type,object_id:uuid
+import_batch|m|ייבוא CSV / XLSX / PDF|family_id>family,version_id>document_version,method,status,handling_seconds:int
+extraction|m|טיוטת AI או שורת ייבוא|batch_id>import_batch,target_type,target_id:uuid,draft:jsonb,corrected:jsonb,status,approved_by>app_user
+report|m|דוח תקופתי|family_id>family,document_id>document,period,data_snapshot:jsonb,narrative,approved_by>app_user
+report_delivery|m|הפצה וקישור זמני|report_id>report,user_id>app_user,channel,link_hash,expires_at,opened_at
+task|m|משימה ואישור|family_id>family,assignee_id>app_user,title,type:task|approval,due_date:date,status,priority,object_type,object_id:uuid`],
+['סיכונים וסימולציות',`
+risk_policy|k|שמרנית / מאוזנת / צמיחה|name,score_min:int,score_max:int,concentration_limit:numeric
+policy_target|k|יעד הקצאה|policy_id>risk_policy,asset_class_id>asset_class,target_pct:numeric
+class_assumption|k|הנחות מודל|asset_class_id>asset_class,expected_return,volatility,risk_index:int,liquidity_tier
+stress_test|k|מבחן קיצון|name,shocks:jsonb
+risk_alert|k|התראת סיכון|family_id>family,rule_code,severity,details:jsonb,status
+scenario|k|תרחיש "מה אם"|family_id>family,created_by>app_user,name,result:jsonb
+scenario_transfer|k|העברה בתרחיש|scenario_id>scenario,from_class_id>asset_class,to_class_id>asset_class,percent:numeric`]];
+const S={m:'mvp',k:'mock',l:'later'},C=document.getElementById('canvas'),E=[];
+D.forEach(([title,rows])=>{const c=document.createElement('div');c.className='col';c.innerHTML=`<h2>${title}</h2>`;
+rows.trim().split('\n').forEach(line=>{const p=line.split('|'),name=p[0],s=p[1],he=p[2],cols=p.slice(3).join('|').split(',');
+const t=document.createElement('div');t.className='t '+S[s];t.id=name;t.tabIndex=0;
+t.innerHTML=`<div class="th"><b>${name}</b><span>${he}</span></div>`+cols.map(x=>{const[a,fk]=x.split('>');let[n,ty]=a.split(':');
+if(fk)E.push([name,n,fk]);ty=fk?'FK → '+fk:ty||(/_at$|^at$/.test(n)?'timestamptz':'text');return`<div class="r${fk?' fk':''}" data-c="${n}">${n}<i>${ty}</i></div>`}).join('');
+c.append(t)});C.append(c)});
+const NS='http://www.w3.org/2000/svg',mk=(tag,at,p)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);p.append(e);return e};
+const base=mk('svg',{id:'base'},C),over=mk('svg',{id:'over'},C);
+const ONE=new Set('app_user.person_id person.party_id legal_entity.party_id family.party_id report.document_id commitment.asset_id'.split(' '));
+const OPT=new Set('app_user.person_id access_grant.family_id access_grant.entity_id access_grant.document_id family.manager_user_id family.risk_policy_id party.family_id asset.institution_id asset.reviewed_by holding.account_id holding.portfolio_id liability.asset_id capital_call.document_id distribution.document_id transaction.asset_id transaction.capital_call_id transaction.distribution_id onboarding_case.opportunity_id onboarding_case.decided_by extraction.approved_by report.document_id report.approved_by task.family_id task.assignee_id'.split(' '));
+let sel=null,rel=null,z=1;const $=id=>document.getElementById(id),row=(t,c)=>$(t).querySelector(`[data-c="${c}"]`);
+function draw(){base.innerHTML='';over.innerHTML='';
+const O=C.getBoundingClientRect(),box=e=>{const r=e.getBoundingClientRect();return{l:(r.left-O.left)/z,r:(r.right-O.left)/z,y:(r.top+r.height/2-O.top)/z}};
+for(const v of[base,over]){v.setAttribute('width',O.width/z);v.setAttribute('height',O.height/z)}
+const near=new Set([sel]),fan={};
+C.querySelectorAll('.end').forEach(e=>e.classList.remove('end'));
+E.forEach(([a,col,b],i)=>{const on=sel&&(a===sel||b===sel),isRel=rel===i;if(on){near.add(a);near.add(b)}if(isRel){near.add(a);near.add(b)}
+if($(a).classList.contains('off')||$(b).classList.contains('off'))return;
+const p=box(row(a,col)),q=box($(b).firstChild),k=(fan[b]=(fan[b]||0)+1);
+let x1,x2,d1=1,d2=-1,bend=55;
+if(q.l>p.r){x1=p.r;x2=q.l}else if(q.r<p.l){x1=p.l;x2=q.r;d1=-1;d2=1}else{x1=p.r;x2=q.r;d2=1;bend=24+(k%6)*6}
+const y1=p.y,y2=q.y,one=ONE.has(a+'.'+col),opt=OPT.has(a+'.'+col);
+const d=`M${x1} ${y1}C${x1+d1*bend} ${y1} ${x2+d2*bend} ${y2} ${x2} ${y2}`;
+const paint=(layer,cls)=>{const g=mk('g',{class:cls},layer);mk('path',{d},g);
+const X=n=>x1+d1*n,Y=n=>x2+d2*n;
+mk('path',{d:one?`M${X(9)} ${y1-6}v12`:`M${X(11)} ${y1}L${x1} ${y1-6}M${X(11)} ${y1}L${x1} ${y1+6}`},g);
+mk('path',{d:`M${Y(8)} ${y2-7}v14`+(opt?'':`M${Y(13)} ${y2-7}v14`)},g);
+if(opt)mk('circle',{cx:Y(16),cy:y2,r:4},g);
+if(cls){[[X(20),y1,one?'1':'N'],[Y(28),y2,opt?'0..1':'1']].forEach(([x,y,t])=>mk('text',{x,y:y-6,'text-anchor':'middle'},g).textContent=t)}};
+mk('path',{d,class:'hit','data-i':i},base);paint(base,'');
+if(isRel){paint(over,'rel');[$(a),$(b),row(a,col)].forEach(e=>e.classList.add('end'))}else if(on&&rel===null)paint(over,'on')});
+base.style.opacity=sel||rel!==null?.3:1;
+C.querySelectorAll('.t').forEach(t=>{t.classList.toggle('dim',(!!sel||rel!==null)&&!near.has(t.id));t.classList.toggle('sel',t.id===sel)});
+let msg='';if(rel!==null){const[a,col,b]=E[rel],k=a+'.'+col;msg=`${a}.${col} → ${b}.id · ${ONE.has(k)?'אחד לאחד (1:1)':'רבים לאחד (N:1)'} · ${OPT.has(k)?'קשר אופציונלי':'קשר חובה'}`}
+$('info').innerHTML=msg?`<bdi>${msg}</bdi>`:''}
+C.onclick=e=>{const h=e.target.closest('.hit'),f=e.target.closest('.r.fk'),t=e.target.closest('.t');
+let i=h?+h.dataset.i:f?E.findIndex(x=>x[0]===t.id&&x[1]===f.dataset.c):-1;
+if(i>=0){rel=rel===i?null:i;sel=null}else{rel=null;sel=t&&t.id!==sel?t.id:null}draw()};
+C.onkeydown=e=>{if(e.key==='Enter')e.target.click()};
+$('clr').onclick=()=>{sel=rel=null;draw()};
+const zoom=d=>{z=Math.min(1.4,Math.max(.4,z+d));C.style.zoom=z;draw()};$('zi').onclick=()=>zoom(.1);$('zo').onclick=()=>zoom(-.1);
+document.querySelectorAll('[data-s]').forEach(i=>i.onchange=()=>{C.querySelectorAll('.t.'+i.dataset.s).forEach(t=>t.classList.toggle('off',!i.checked));sel=rel=null;draw()});
+draw();
+</script></body></html>
