@@ -169,6 +169,12 @@ input[type=range]{width:100%;accent-color:var(--gold);direction:ltr}
 .theme-option,.settings-option{width:100%;display:flex;align-items:center;gap:9px;border:0;border-radius:6px;padding:9px;background:#fff;color:#405366;text-align:start;font:inherit;font-size:12px;cursor:pointer}
 .theme-option:hover,.settings-option:hover{background:#f4f7fa}
 .theme-option[aria-pressed=true]{background:var(--blue2);color:var(--navy)}
+.theme-trigger{width:36px;height:36px;padding:0;justify-content:center}
+.settings-trigger{width:36px;height:36px;padding:0;justify-content:center}
+.theme-icon{display:block;width:20px;height:20px}
+.theme-menu{min-width:0;display:flex;gap:4px}
+.theme-menu[hidden]{display:none}
+.theme-option{width:36px;height:36px;padding:7px;justify-content:center}
 .admin-only{border-inline-start:3px solid var(--gold);padding-inline-start:12px}
 .admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 html[data-theme="dark"]{color-scheme:dark;--bg:#0b1724;--white:#14283b;--ink:#e4edf5;--muted:#a9b8c6;--line:#2b4156;--blue2:#20394f;--gold2:#3d3524;--shadow:0 8px 28px rgba(0,0,0,.22)}
@@ -219,8 +225,6 @@ html[data-theme="dark"] details{color:#e4edf5}
   <button data-page="analytics"><span class="ico">◫</span>ניתוח סיכונים</button>
   <button data-page="scenarios"><span class="ico">⌁</span>סימולציות</button>
   <button data-page="data"><span class="ico">⇧</span>נתונים ובקרה</button>
-  <button data-page="capabilities"><span class="ico">☷</span>קטלוג יכולות</button>
-  <button data-page="software"><span class="ico">◇</span>סקירת תוכנות</button>
   <button data-page="documents"><span class="ico">▧</span>מסמכים ודוחות</button>
  </nav>
  <div class="asidefoot">AlphaTech Family Office<br><span class="small">סביבת הדגמה · הנתונים נשמרים בדפדפן</span></div>
@@ -232,15 +236,18 @@ html[data-theme="dark"] details{color:#e4edf5}
   <div class="lang-menu" id="languageMenu" role="group" aria-label="שפה" hidden><button class="lang-option" type="button" data-language="he" aria-pressed="true"><span class="flag"><svg aria-hidden="true" focusable="false"><use href="#flagIsrael"></use></svg></span><span>עברית</span></button><button class="lang-option" type="button" data-language="en" lang="en" aria-pressed="false"><span class="flag"><svg aria-hidden="true" focusable="false"><use href="#flagUK"></use></svg></span><span>English</span></button></div>
  </div>
  <div class="theme-switch" id="themePicker">
-  <button class="theme-trigger" id="themeButton" type="button" aria-label="עיצוב: בהיר" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu"><span id="themeIcon" aria-hidden="true">☀</span><span class="mini" id="themeLabel">בהיר</span><span class="lang-caret" aria-hidden="true">▾</span></button>
-  <div class="theme-menu" id="themeMenu" role="group" aria-label="בחירת עיצוב" hidden><button class="theme-option" type="button" data-theme-choice="light" aria-pressed="true"><span aria-hidden="true">☀</span><span>בהיר</span></button><button class="theme-option" type="button" data-theme-choice="dark" aria-pressed="false"><span aria-hidden="true">☾</span><span>כהה</span></button></div>
+  <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="themeSun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></symbol><symbol id="themeMoon" viewBox="0 0 24 24"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.7 8.7 0 1 0 20.2 15.3Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol></svg>
+  <button class="theme-trigger" id="themeButton" type="button" aria-label="עיצוב: בהיר" title="עיצוב: בהיר" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu"><svg class="theme-icon" id="themeIcon" aria-hidden="true" focusable="false"><use href="#themeSun"></use></svg></button>
+  <div class="theme-menu" id="themeMenu" role="group" aria-label="בחירת עיצוב" hidden><button class="theme-option" type="button" data-theme-choice="light" aria-label="עיצוב: בהיר" title="עיצוב: בהיר" aria-pressed="true"><svg class="theme-icon" aria-hidden="true" focusable="false"><use href="#themeSun"></use></svg></button><button class="theme-option" type="button" data-theme-choice="dark" aria-label="עיצוב: כהה" title="עיצוב: כהה" aria-pressed="false"><svg class="theme-icon" aria-hidden="true" focusable="false"><use href="#themeMoon"></use></svg></button></div>
  </div>
  <div class="settings-switch" id="settingsPicker">
-  <button class="settings-trigger" id="settingsButton" type="button" aria-label="הגדרות מערכת" title="הגדרות מערכת" aria-haspopup="true" aria-expanded="false" aria-controls="settingsMenu"><span aria-hidden="true">⚙</span></button>
+  <button class="settings-trigger" id="settingsButton" type="button" aria-label="הגדרות מערכת" title="הגדרות מערכת" aria-haspopup="true" aria-expanded="false" aria-controls="settingsMenu"><svg class="theme-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1.08 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/><circle cx="12" cy="12" r="3"/></svg></button>
   <div class="settings-menu" id="settingsMenu" role="menu" aria-label="הגדרות מערכת" hidden>
    <button class="settings-option" type="button" role="menuitem" data-admin-page="adminUsers">♙ <span>משתמשים והרשאות</span></button>
    <button class="settings-option" type="button" role="menuitem" data-admin-page="adminIntegrations">⇄ <span>אינטגרציות וחיבורים</span></button>
    <button class="settings-option" type="button" role="menuitem" data-admin-page="adminAudit">▤ <span>אבטחה ויומן ביקורת</span></button>
+   <button class="settings-option" type="button" role="menuitem" data-page="capabilities">☷ <span>קטלוג יכולות</span></button>
+   <button class="settings-option" type="button" role="menuitem" data-page="software">◇ <span>סקירת תוכנות</span></button>
   </div>
  </div>
  <span class="mini" id="dateLabel">24 בדצמבר 2026</span><div class="avatar" aria-label="משתמש">דכ</div></div></header>
@@ -507,7 +514,21 @@ const group=id=>groups.find(g=>g.id===id);
 let language=localStorage.getItem('alphatech-language')==='en'?'en':'he';
 // Theme is intentionally independent of prefers-color-scheme; default is always light.
 let theme=localStorage.getItem('alphatech-theme')==='dark'?'dark':'light';
-function applyTheme(){document.documentElement.dataset.theme=theme;const dark=theme==='dark';byId('themeIcon').textContent=dark?'☾':'☀';byId('themeLabel').textContent=dark?(language==='en'?'Dark':'כהה'):(language==='en'?'Light':'בהיר');byId('themeButton').setAttribute('aria-label',language==='en'?(dark?'Theme: dark':'Theme: light'):(dark?'עיצוב: כהה':'עיצוב: בהיר'));document.querySelectorAll('.theme-option').forEach(option=>option.setAttribute('aria-pressed',String(option.dataset.themeChoice===theme)));}
+function applyTheme(){
+ document.documentElement.dataset.theme=theme;
+ const dark=theme==='dark';
+ const label=language==='en'?(dark?'Theme: dark':'Theme: light'):(dark?'עיצוב: כהה':'עיצוב: בהיר');
+ byId('themeIcon').querySelector('use').setAttribute('href',dark?'#themeMoon':'#themeSun');
+ byId('themeButton').setAttribute('aria-label',label);
+ byId('themeButton').setAttribute('title',label);
+ document.querySelectorAll('.theme-option').forEach(option=>{
+  const optionDark=option.dataset.themeChoice==='dark';
+  const optionLabel=language==='en'?(optionDark?'Dark theme':'Light theme'):(optionDark?'עיצוב כהה':'עיצוב בהיר');
+  option.setAttribute('aria-label',optionLabel);
+  option.setAttribute('title',optionLabel);
+  option.setAttribute('aria-pressed',String(option.dataset.themeChoice===theme));
+ });
+}
 function setTheme(value){theme=value==='dark'?'dark':'light';localStorage.setItem('alphatech-theme',theme);applyTheme();}
 const EN_TEXT=new Map([
  ['בהיר','Light'],['כהה','Dark'],['הגדרות מערכת','System settings'],['משתמשים והרשאות','Users & permissions'],['אינטגרציות וחיבורים','Integrations & connections'],['אבטחה ויומן ביקורת','Security & audit log'],['Sysadmin בלבד','Sysadmin only'],['מנהל Family Office','Family Office manager'],['יועץ / אנליסט','Advisor / analyst'],['בן משפחה','Family member'],['משתמשים במערכת','System users'],['תפקידי מערכת','System roles'],['חיבורים מוגדרים','Configured connections'],['יומן פעולות אחרונות','Recent activity log'],['מרחב משפחתי','Family Office'],['תמונת מצב','Dashboard'],['תמונת מצב משפחתית','Family overview'],['שלום, דניאל','Welcome, Daniel'],['משפחות וישויות','Families & entities'],['תיק והשקעות','Portfolio & investments'],['ניתוח סיכונים','Risk analysis'],['סימולציות ותכנון','Scenarios & planning'],['סימולציות','Scenarios'],['נתונים ובקרה','Data & controls'],['קטלוג יכולות','Capabilities'],['סקירת תוכנות','Software review'],['מסמכים ודוחות','Documents & reports'],['מרחב העבודה','Workspace'],['מרחב משפחתי · נתוני הדגמה','Family workspace · demo data'],['סביבת הדגמה · הנתונים נשמרים בדפדפן','Demo environment · data is stored in this browser'],['ניווט ראשי','Primary navigation'],['משתמש','User'],
@@ -978,7 +999,7 @@ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=
 byId('themeButton').addEventListener('click',()=>{const menu=byId('themeMenu');menu.hidden=!menu.hidden;byId('themeButton').setAttribute('aria-expanded',String(!menu.hidden));});
 byId('themeMenu').addEventListener('click',event=>{const option=event.target.closest('[data-theme-choice]');if(!option)return;byId('themeMenu').hidden=true;byId('themeButton').setAttribute('aria-expanded','false');setTheme(option.dataset.themeChoice);});
 byId('settingsButton').addEventListener('click',()=>{const menu=byId('settingsMenu');menu.hidden=!menu.hidden;byId('settingsButton').setAttribute('aria-expanded',String(!menu.hidden));});
-byId('settingsMenu').addEventListener('click',event=>{const option=event.target.closest('[data-admin-page]');if(!option)return;byId('settingsMenu').hidden=true;byId('settingsButton').setAttribute('aria-expanded','false');showPage(option.dataset.adminPage);});
+byId('settingsMenu').addEventListener('click',event=>{const option=event.target.closest('[data-admin-page],[data-page]');if(!option)return;byId('settingsMenu').hidden=true;byId('settingsButton').setAttribute('aria-expanded','false');showPage(option.dataset.adminPage||option.dataset.page);});
 document.addEventListener('click',event=>{if(!byId('themePicker').contains(event.target)){byId('themeMenu').hidden=true;byId('themeButton').setAttribute('aria-expanded','false');}if(!byId('settingsPicker').contains(event.target)){byId('settingsMenu').hidden=true;byId('settingsButton').setAttribute('aria-expanded','false');}});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'){for(const [menu,button] of [['themeMenu','themeButton'],['settingsMenu','settingsButton']]){byId(menu).hidden=true;byId(button).setAttribute('aria-expanded','false');}}});
 byId('languageButton').addEventListener('click',()=>{
