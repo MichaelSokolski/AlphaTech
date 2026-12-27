@@ -235,6 +235,14 @@ html[data-theme="dark"] .projection .area{fill:#8cc4ee;opacity:.18}
 html[data-theme="dark"] .projection .base{stroke:#2b4156}
 html[data-theme="dark"] .projection text{fill:#c0ccd7}
 html[data-theme="dark"] .legend .dot[style*="#28618b"]{background:#8cc4ee!important}
+
+/* KPI captions: always green */
+.card .value ~ .mini,.card .value ~ .delta,.card .value ~ .delta.neutral{color:#23836b}
+html[data-theme="dark"] .card .value ~ .mini,html[data-theme="dark"] .card .value ~ .delta,html[data-theme="dark"] .card .value ~ .delta.neutral{color:#6fd6b5}
+
+/* KPI captions that are warnings */
+.card .value ~ .mini.warn{color:#c0392b;font-weight:700}
+html[data-theme="dark"] .card .value ~ .mini.warn{color:#ff8a80}
 </style>
 </head>
 <body>
@@ -420,7 +428,7 @@ html[data-theme="dark"] .legend .dot[style*="#28618b"]{background:#8cc4ee!import
 
   <section class="pages" id="documents">
    <div class="pagehead"><div><h1>מסמכים ודוחות</h1><div class="sub">מאגר מסמכים משפחתי, דיווחים ותהליכי עבודה</div></div><div class="actions"><button class="btn">הפקת דוח</button><button class="btn primary">＋ העלאת מסמך</button></div></div>
-   <div class="grid kpis"><div class="card"><div class="kpi-top">מסמכים</div><div class="value">246</div><div class="mini">במאגר המשפחה</div></div><div class="card"><div class="kpi-top">דוחות מוכנים</div><div class="value">12</div><div class="mini">לרבעון הנוכחי</div></div><div class="card"><div class="kpi-top">משימות פתוחות</div><div class="value">7</div><div class="mini">2 באיחור</div></div><div class="card"><div class="kpi-top">ממתינים לאישור</div><div class="value">3</div><div class="mini">מסמכים / פעולות</div></div></div>
+   <div class="grid kpis"><div class="card"><div class="kpi-top">מסמכים</div><div class="value">246</div><div class="mini">במאגר המשפחה</div></div><div class="card"><div class="kpi-top">דוחות מוכנים</div><div class="value">12</div><div class="mini">לרבעון הנוכחי</div></div><div class="card"><div class="kpi-top">משימות פתוחות</div><div class="value">7</div><div class="mini warn">2 באיחור</div></div><div class="card"><div class="kpi-top">ממתינים לאישור</div><div class="value">3</div><div class="mini">מסמכים / פעולות</div></div></div>
    <div class="grid cols2"><div class="card"><div class="cardhead"><h2>מסמכים אחרונים</h2><button class="btn">לכל המסמכים</button></div><div class="scroll"><table><thead><tr><th>שם מסמך</th><th>סוג</th><th>תאריך</th><th>הרשאה</th></tr></thead><tbody><tr><td><b>דוח תיק השקעות Q3</b></td><td>דוח רבעוני</td><td>15.12.26</td><td><span class="tag">משפחה</span></td></tr><tr><td><b>Capital Call – Fund A</b></td><td>קריאת הון</td><td>10.12.26</td><td><span class="tag goldtag">צוות בלבד</span></td></tr><tr><td><b>הסכם השקעה – קרן B</b></td><td>הסכם</td><td>03.12.26</td><td><span class="tag goldtag">צוות בלבד</span></td></tr><tr><td><b>דוח שווי נדל״ן</b></td><td>הערכת שווי</td><td>28.11.26</td><td><span class="tag">משפחה</span></td></tr></tbody></table></div></div>
     <div class="card"><div class="cardhead"><h2>משימות קרובות</h2><span class="mini">7 פתוחות</span></div><div class="alert"><span class="mark">◷</span><div><b>מעקב אחר קריאת הון</b><div class="mini">דניאל לוי · 15.01.2027</div></div><span class="tag goldtag" style="margin-inline-start:auto">דחוף</span></div><div class="alert"><span class="mark">▤</span><div><b>איסוף דוחות בנק שנתיים</b><div class="mini">נועה כהן · 20.01.2027</div></div></div><div class="alert"><span class="mark">✓</span><div><b>אישור דוח רבעוני</b><div class="mini">ממתין לאישור המשפחה</div></div></div></div>
    </div>
@@ -441,7 +449,7 @@ html[data-theme="dark"] .legend .dot[style*="#28618b"]{background:#8cc4ee!import
   <section class="pages" id="adminAudit">
    <div class="pagehead"><div><h1>אבטחה ויומן ביקורת</h1><div class="sub">מעקב אחר פעולות משתמשים, שינויים בנתונים ואירועי אבטחה</div></div><span class="tag goldtag">Sysadmin בלבד</span></div>
    <div class="notice admin-only">יומן ההדגמה סטטי. במערכת אמיתית יש לשמור Audit Trail בלתי־ניתן לשינוי, עם חותמת זמן, משתמש, מקור, ערך קודם וערך חדש.</div>
-   <div class="grid kpis"><div class="card"><div class="kpi-top">אירועים ב־24 שעות</div><div class="value">128</div><div class="mini">נתוני המחשה</div></div><div class="card"><div class="kpi-top">כניסות שנכשלו</div><div class="value">2</div><div class="mini">דורש בדיקה</div></div><div class="card"><div class="kpi-top">משתמשים פעילים</div><div class="value">14</div><div class="mini">בכל סביבת ההדגמה</div></div><div class="card"><div class="kpi-top">התראות אבטחה</div><div class="value">1</div><div class="mini">אירוע להמחשה</div></div></div>
+   <div class="grid kpis"><div class="card"><div class="kpi-top">אירועים ב־24 שעות</div><div class="value">128</div><div class="mini">נתוני המחשה</div></div><div class="card"><div class="kpi-top">כניסות שנכשלו</div><div class="value">2</div><div class="mini warn">דורש בדיקה</div></div><div class="card"><div class="kpi-top">משתמשים פעילים</div><div class="value">14</div><div class="mini">בכל סביבת ההדגמה</div></div><div class="card"><div class="kpi-top">התראות אבטחה</div><div class="value">1</div><div class="mini">אירוע להמחשה</div></div></div>
    <div class="card"><div class="cardhead"><h2>יומן פעולות אחרונות</h2><div class="filterrow"><select aria-label="סוג אירוע"><option>כל האירועים</option><option>כניסות</option><option>שינויי נתונים</option><option>שינוי הרשאות</option></select><button class="btn">ייצוא יומן</button></div></div><div class="scroll"><table><thead><tr><th>תאריך ושעה</th><th>משתמש</th><th>פעולה</th><th>אובייקט</th><th>מקור</th><th>תוצאה</th></tr></thead><tbody><tr><td>27.12.2026 10:42</td><td>דניאל לוי</td><td>עדכון החזקה</td><td>תיק משפחת כהן</td><td>Web</td><td><span class="tag">הצלחה</span></td></tr><tr><td>27.12.2026 10:18</td><td>System Admin</td><td>שינוי הרשאה</td><td>משתמש אנליסט</td><td>Web</td><td><span class="tag">הצלחה</span></td></tr><tr><td>27.12.2026 09:56</td><td>משתמש לא מזוהה</td><td>כניסה שנכשלה</td><td>Authentication</td><td>Web</td><td><span class="tag goldtag">נחסם</span></td></tr></tbody></table></div></div>
   </section>
  </div>
@@ -789,8 +797,8 @@ function renderRiskAlerts(list,s,policy){
 function renderRisk(){
  const list=selectedHoldings(),s=stats(list),policy=currentPolicy();
  const scoreStatus=s.score<policy.range[0]?`מתחת לטווח המדיניות ${policy.range.join('–')}`:s.score>policy.range[1]?`מעל טווח המדיניות ${policy.range.join('–')}`:`בתוך טווח המדיניות ${policy.range.join('–')}`;
- byId('riskScore').textContent=`${s.score} / 100`;byId('riskRangeNote').textContent=scoreStatus;
- byId('volatility').textContent=percent(s.vol*100);byId('badYear').textContent='−'+percent(Math.max(0,s.vol*1.65*100));
+ byId('riskScore').textContent=`${s.score} / 100`;byId('riskRangeNote').textContent=scoreStatus;byId('riskRangeNote').classList.toggle('warn',s.score<policy.range[0]||s.score>policy.range[1]);
+ byId('volatility').textContent=percent(s.vol*100);byId('badYear').textContent=percent(-Math.max(0,s.vol*1.65*100));
  byId('analyticsLiquid').textContent=fmtMoney(s.liquid);
  renderRiskAlerts(list,s,policy);
  const assetTotal=s.assets||1;
