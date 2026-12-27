@@ -214,6 +214,27 @@ html[data-theme="dark"] details{color:#e4edf5}
 /* Sidebar scrolls on short screens (phone landscape) */
 @media(min-width:721px){aside{height:100vh;height:100dvh;align-self:start;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}aside>*{flex-shrink:0}}
 @media(min-width:721px) and (max-height:500px){aside{gap:10px;padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}.navlabel{margin-bottom:0}}
+
+/* Dark theme: light text on navy surfaces */
+html[data-theme="dark"] .value{color:#f2f6fa}
+html[data-theme="dark"] .kpi-icon{color:#9cc7e8}
+html[data-theme="dark"] .ringlegend{color:#c0ccd7}
+html[data-theme="dark"] .delta{color:#6fd6b5}
+html[data-theme="dark"] .compare th,html[data-theme="dark"] .compare td{background:#14283b;color:#e4edf5;border-color:#2b4156}
+html[data-theme="dark"] .compare th{background:#1b344a;color:#b7c6d4}
+html[data-theme="dark"] .rangebox{background:#102235;color:#e4edf5;border-color:#2b4156}
+html[data-theme="dark"] .dual span{background:#263d52}
+html[data-theme="dark"] .initial{background:#20394f;color:#cfe4f5}
+html[data-theme="dark"] .matrix-link:hover{color:#9cc7e8}
+html[data-theme="dark"] td [style*="--green"],html[data-theme="dark"] td[style*="--green"]{color:#6fd6b5!important}
+html[data-theme="dark"] td[style*="--red"]{color:#ff9a92!important}
+
+.projection{direction:ltr}
+html[data-theme="dark"] .projection .path-current{stroke:#8cc4ee}
+html[data-theme="dark"] .projection .area{fill:#8cc4ee;opacity:.18}
+html[data-theme="dark"] .projection .base{stroke:#2b4156}
+html[data-theme="dark"] .projection text{fill:#c0ccd7}
+html[data-theme="dark"] .legend .dot[style*="#28618b"]{background:#8cc4ee!important}
 </style>
 </head>
 <body>
