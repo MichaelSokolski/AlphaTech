@@ -41,16 +41,17 @@ footer ul{padding-inline-start:18px;max-width:85ch}
 <li><bdi>party</bdi> הוא טבלת-על לאדם, לישות ולמשפחה, כך שבעלים של נכס או חשבון הוא תמיד מפתח זר אחד.</li>
 <li>סכומים נשמרים כ-<bdi>numeric</bdi> במטבע המקור. המרה לש״ח, הון נקי, יתרת התחייבות, נזילות וציון סיכון מחושבים במנוע דטרמיניסטי ואינם מוזנים ידנית.</li>
 <li>פלט AI נשמר כטיוטה (<bdi>extraction</bdi>) ונכתב למודל רק לאחר אישור אנליסט. <bdi>audit_log</bdi> מאפשר הוספה בלבד.</li>
-<li>לאישור ב-Discovery: ניתוח סיכונים וסימולציות מופיעים ב-mockup, אך לא בתכולת ה-MVP במסמך הייזום.</li></ul></footer>
+<li>לאישור ב-Discovery: ניתוח סיכונים, סימולציות ותחזית קרנות פרטיות מופיעים ב-mockup, אך לא בתכולת ה-MVP במסמך הייזום.</li><li>"נקרא עד היום", יתרה לא נקראה ו-NAV חזוי מחושבים. מסך התיק ומסך התחזית נשענים על אותן רשומות <bdi>commitment</bdi> ו-<bdi>capital_call</bdi>.</li>
+<li>בייבוא CSV, שורות באפיק "התחייבויות" נקלטות ל-<bdi>liability</bdi>, וסכומים במיליונים מומרים לסכום מלא.</li></ul></footer>
 <script>
 // name|status(m,k,l)|תיאור|columns  (>table = FK)
 const D=[
 ['ארגון והרשאות',`
 tenant|m|מפעיל Family Office|name,status,settings:jsonb
-app_user|m|משתמש מערכת|person_id>person,email,mfa_enabled:bool,status
-role|m|תפקיד (RBAC)|code,name,permissions:jsonb
+app_user|m|משתמש מערכת|person_id>person,email,mfa_enabled:bool,status,locale
+role|m|תפקיד (RBAC)|code,name,permissions:jsonb,scope:system|tenant
 access_grant|m|היקף גישה (ABAC)|user_id>app_user,role_id>role,family_id>family,entity_id>legal_entity,document_id>document,level,valid_to:date
-audit_log|m|תיעוד פעולות|user_id>app_user,action,object_type,object_id:uuid,before:jsonb,after:jsonb,at:timestamptz`],
+audit_log|m|תיעוד פעולות|user_id>app_user,action,object_type,object_id:uuid,before:jsonb,after:jsonb,at:timestamptz,source,result`],
 ['משפחה ובעלות',`
 family|m|משפחה / לקוח|party_id>party,manager_user_id>app_user,client_since:date,status,risk_policy_id>risk_policy
 party|m|בעלים אפשרי|family_id>family,kind:person|entity|family,display_name
@@ -65,10 +66,12 @@ asset_class|m|אפיק השקעה|code,name_he,is_alternative:bool
 asset|m|נכס / השקעה|family_id>family,asset_class_id>asset_class,institution_id>institution,name,country,currency,reviewed_at,reviewed_by>app_user
 holding|m|החזקה|asset_id>asset,owner_party_id>party,account_id>account,portfolio_id>portfolio,quantity:numeric,share_pct:numeric
 valuation|m|שווי / NAV לאורך זמן|asset_id>asset,as_of:date,amount:numeric,currency,source,reliability
-liability|m|התחייבות / הלוואה|family_id>family,borrower_party_id>party,asset_id>asset,balance:numeric,currency,due_date:date
-fx_rate|m|שערי חליפין|currency,rate_to_ils:numeric,rate_date:date,source`],
+liability|m|התחייבות / הלוואה|family_id>family,institution_id>institution,asset_id>asset,balance:numeric,currency,due_date:date,country,reviewed_at
+liability_party|m|לווים (כולל משותפים)|liability_id>liability,party_id>party,share_pct:numeric
+fx_rate|m|שערי חליפין|currency,rate_to_ils:numeric,rate_date:date,source
+integration_connection|l|חיבור למוסד או לספק|institution_id>institution,type,status,last_sync_at,secret_ref`],
 ['השקעות אלטרנטיביות',`
-fund|m|קרן / מוצר|manager_id>institution,name,strategy,currency
+fund|m|קרן / מוצר|manager_id>institution,name,strategy,vintage:int,currency
 commitment|m|התחייבות לקרן|fund_id>fund,asset_id>asset,investor_party_id>party,amount:numeric,signed_on:date,status
 capital_call|m|קריאת הון|commitment_id>commitment,amount:numeric,due_date:date,status,document_id>document
 distribution|m|חלוקה|commitment_id>commitment,amount:numeric,paid_on:date,type,document_id>document
@@ -81,17 +84,19 @@ document_version|m|גרסת קובץ|document_id>document,version:int,storage_ke
 document_link|m|שיוך לרשומה|document_id>document,object_type,object_id:uuid
 import_batch|m|ייבוא CSV / XLSX / PDF|family_id>family,version_id>document_version,method,status,handling_seconds:int
 extraction|m|טיוטת AI או שורת ייבוא|batch_id>import_batch,target_type,target_id:uuid,draft:jsonb,corrected:jsonb,status,approved_by>app_user
-report|m|דוח תקופתי|family_id>family,document_id>document,period,data_snapshot:jsonb,narrative,approved_by>app_user
+report|m|דוח תקופתי|family_id>family,document_id>document,period,data_snapshot:jsonb,narrative,approved_by>app_user,language
 report_delivery|m|הפצה וקישור זמני|report_id>report,user_id>app_user,channel,link_hash,expires_at,opened_at
 task|m|משימה ואישור|family_id>family,assignee_id>app_user,title,type:task|approval,due_date:date,status,priority,object_type,object_id:uuid`],
-['סיכונים וסימולציות',`
+['סיכונים, סימולציות ותחזית',`
 risk_policy|k|שמרנית / מאוזנת / צמיחה|name,score_min:int,score_max:int,concentration_limit:numeric
 policy_target|k|יעד הקצאה|policy_id>risk_policy,asset_class_id>asset_class,target_pct:numeric
 class_assumption|k|הנחות מודל|asset_class_id>asset_class,expected_return,volatility,risk_index:int,liquidity_tier
 stress_test|k|מבחן קיצון|name,shocks:jsonb
 risk_alert|k|התראת סיכון|family_id>family,rule_code,severity,details:jsonb,status
 scenario|k|תרחיש "מה אם"|family_id>family,created_by>app_user,name,result:jsonb
-scenario_transfer|k|העברה בתרחיש|scenario_id>scenario,from_class_id>asset_class,to_class_id>asset_class,percent:numeric`]];
+scenario_transfer|k|העברה בתרחיש|scenario_id>scenario,from_class_id>asset_class,to_class_id>asset_class,percent:numeric
+forecast_case|k|תרחיש שוק לקרנות פרטיות|name,call_factor:numeric,distribution_factor:numeric,nav_factor:numeric,growth_factor:numeric
+cash_flow_forecast|k|תזרים צפוי לפי שנה|commitment_id>commitment,case_id>forecast_case,year:int,expected_call:numeric,expected_distribution:numeric,source`]];
 const S={m:'mvp',k:'mock',l:'later'},C=document.getElementById('canvas'),E=[];
 D.forEach(([title,rows])=>{const c=document.createElement('div');c.className='col';c.innerHTML=`<h2>${title}</h2>`;
 rows.trim().split('\n').forEach(line=>{const p=line.split('|'),name=p[0],s=p[1],he=p[2],cols=p.slice(3).join('|').split(',');
@@ -102,7 +107,7 @@ c.append(t)});C.append(c)});
 const NS='http://www.w3.org/2000/svg',mk=(tag,at,p)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);p.append(e);return e};
 const base=mk('svg',{id:'base'},C),over=mk('svg',{id:'over'},C);
 const ONE=new Set('app_user.person_id person.party_id legal_entity.party_id family.party_id report.document_id commitment.asset_id'.split(' '));
-const OPT=new Set('app_user.person_id access_grant.family_id access_grant.entity_id access_grant.document_id family.manager_user_id family.risk_policy_id party.family_id asset.institution_id asset.reviewed_by holding.account_id holding.portfolio_id liability.asset_id capital_call.document_id distribution.document_id transaction.asset_id transaction.capital_call_id transaction.distribution_id onboarding_case.opportunity_id onboarding_case.decided_by extraction.approved_by report.document_id report.approved_by task.family_id task.assignee_id'.split(' '));
+const OPT=new Set('audit_log.user_id liability.institution_id cash_flow_forecast.case_id app_user.person_id access_grant.family_id access_grant.entity_id access_grant.document_id family.manager_user_id family.risk_policy_id party.family_id asset.institution_id asset.reviewed_by holding.account_id holding.portfolio_id liability.asset_id capital_call.document_id distribution.document_id transaction.asset_id transaction.capital_call_id transaction.distribution_id onboarding_case.opportunity_id onboarding_case.decided_by extraction.approved_by report.document_id report.approved_by task.family_id task.assignee_id'.split(' '));
 let sel=null,rel=null,z=1;const $=id=>document.getElementById(id),row=(t,c)=>$(t).querySelector(`[data-c="${c}"]`);
 function draw(){base.innerHTML='';over.innerHTML='';
 const O=C.getBoundingClientRect(),box=e=>{const r=e.getBoundingClientRect();return{l:(r.left-O.left)/z,r:(r.right-O.left)/z,y:(r.top+r.height/2-O.top)/z}};
