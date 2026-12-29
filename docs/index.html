@@ -255,9 +255,12 @@
       font-size: 11px;
       font-weight: 700;
       direction: ltr;
+      text-decoration: none;
     }
 
     .phase-name { flex: 1; font-size: 13px; font-weight: 500; }
+    .phase-name a { color: inherit; text-decoration: none; }
+    .phase-name a:hover { text-decoration: underline; }
 
     .arrow {
       color: #93a2b1;
@@ -419,7 +422,7 @@
           </div>
           <nav class="phase-list" aria-label="תוצרי TDD">
             <a class="phase-link" href="TDD/phase-07-system-architecture.md"><span class="phase-number">07</span><span class="phase-name">ארכיטקטורת מערכת</span><span class="arrow" aria-hidden="true">←</span></a>
-            <a class="phase-link" href="TDD/phase-08-data-model.md"><span class="phase-number">08</span><span class="phase-name">מודל נתונים</span><span class="arrow" aria-hidden="true">←</span></a>
+            <div class="phase-link"><a class="phase-number" href="TDD/phase-08-data-model.md" aria-label="Phase 8 — מודל נתונים">08</a><span class="phase-name"><a href="TDD/phase-08-data-model.md">מודל נתונים</a> (<a href="https://michaelsokolski.github.io/AlphaTech/datamodel">תרשים</a>)</span><span class="arrow" aria-hidden="true">←</span></div>
             <a class="phase-link" href="TDD/phase-09-integrations-analytics.md"><span class="phase-number">09</span><span class="phase-name">אינטגרציות ואנליטיקה</span><span class="arrow" aria-hidden="true">←</span></a>
             <a class="phase-link" href="TDD/phase-10-security-threat-model.md"><span class="phase-number">10</span><span class="phase-name">אבטחה ומודל איומים</span><span class="arrow" aria-hidden="true">←</span></a>
             <a class="phase-link" href="TDD/phase-11-data-governance.md"><span class="phase-number">11</span><span class="phase-name">ממשל נתונים ופרטיות</span><span class="arrow" aria-hidden="true">←</span></a>
