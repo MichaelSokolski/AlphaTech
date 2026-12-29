@@ -3,54 +3,454 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243a">
+  <meta name="description" content="תיעוד תוצרי תכנון המוצר והארכיטקטורה של AlphaTech Family Office.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2310243a'/%3E%3Ctext x='20' y='27' text-anchor='middle' font-family='Arial' font-size='24' font-weight='700' fill='%23e3c36f'%3EA%3C/text%3E%3C/svg%3E">
   <title>AlphaTech Family Office — תיעוד מוצר וטכנולוגיה</title>
   <style>
-    :root{font-family:Arial,sans-serif;color:#1b2a38;background:#f4f6f8}
-    body{max-width:960px;margin:3rem auto;padding:0 1.25rem;line-height:1.6}
-    header,section{background:#fff;border:1px solid #e3e9ef;border-radius:12px;padding:1.5rem;margin-block:1rem}
-    h1,h2{color:#10243a}a{color:#28618b}li{margin-block:.35rem}
-    .status{color:#64748b;font-size:.95rem}
+    :root {
+      color-scheme: light;
+      font-family: Heebo, Arial, sans-serif;
+      color: #1b2a38;
+      background: #f3f5f7;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --navy: #10243a;
+      --navy-light: #173654;
+      --blue: #28618b;
+      --gold: #c6a24b;
+      --ink: #1b2a38;
+      --muted: #647487;
+      --line: #e2e8ef;
+      --surface: #fff;
+      --shadow: 0 18px 48px rgb(16 36 58 / 8%);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      padding: 0 24px 48px;
+      line-height: 1.65;
+    }
+
+    a { color: inherit; }
+
+    a:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .page { width: min(1120px, 100%); margin: 0 auto; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      margin: 28px 0 26px;
+      padding: 42px 44px 40px;
+      border: 1px solid rgb(255 255 255 / 12%);
+      border-radius: 22px;
+      color: #fff;
+      background:
+        radial-gradient(ellipse at 12% 110%, rgb(198 162 75 / 26%), transparent 42%),
+        linear-gradient(125deg, #10243a 10%, #173c5b 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      position: absolute;
+      top: -116px;
+      left: -64px;
+      width: 310px;
+      height: 310px;
+      border: 1px solid rgb(255 255 255 / 10%);
+      border-radius: 50%;
+      box-shadow: 0 0 0 34px rgb(255 255 255 / 3%), 0 0 0 70px rgb(255 255 255 / 2%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 26px;
+      color: #e3c36f;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      direction: ltr;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border: 1px solid rgb(227 195 111 / 65%);
+      border-radius: 9px;
+      color: #f3d989;
+      font-size: 15px;
+      letter-spacing: 0;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #c8d6e2;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    h1 {
+      max-width: 740px;
+      margin: 0;
+      font-size: clamp(30px, 4vw, 43px);
+      font-weight: 650;
+      letter-spacing: -.025em;
+      line-height: 1.2;
+    }
+
+    .intro {
+      max-width: 700px;
+      margin: 15px 0 0;
+      color: #d3dee7;
+      font-size: 16px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 11px;
+      border: 1px solid rgb(255 255 255 / 18%);
+      border-radius: 999px;
+      color: #e5edf3;
+      background: rgb(255 255 255 / 6%);
+      font-size: 12px;
+    }
+
+    .meta-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #e0bd61;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 32px 2px 14px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 20px;
+      font-weight: 650;
+    }
+
+    .section-heading p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .stage-card {
+      align-self: start;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: 0 8px 24px rgb(16 36 58 / 4%);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 20px 21px 17px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(110deg, #fff, #f8fafc);
+    }
+
+    .stage-icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid #dce8f1;
+      border-radius: 12px;
+      color: var(--blue);
+      background: #edf4f9;
+    }
+
+    .stage-icon svg { width: 21px; height: 21px; }
+
+    .card-head h3 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 17px;
+      font-weight: 650;
+    }
+
+    .card-head p {
+      margin: 1px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .phase-list {
+      display: grid;
+      gap: 2px;
+      padding: 9px 12px 13px;
+    }
+
+    .phase-link {
+      display: flex;
+      min-height: 43px;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 9px;
+      border-radius: 9px;
+      color: #34495c;
+      text-decoration: none;
+      transition: background-color .16s ease, color .16s ease, transform .16s ease;
+    }
+
+    .phase-link:hover {
+      color: var(--navy);
+      background: #f1f5f8;
+      transform: translateX(-2px);
+    }
+
+    .phase-number {
+      display: grid;
+      width: 27px;
+      height: 27px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid #e6ebf0;
+      border-radius: 8px;
+      color: #586d80;
+      background: #f8fafb;
+      font-size: 11px;
+      font-weight: 700;
+      direction: ltr;
+    }
+
+    .phase-name { flex: 1; font-size: 13px; font-weight: 500; }
+
+    .arrow {
+      color: #93a2b1;
+      font-size: 17px;
+      line-height: 1;
+      transition: color .16s ease, transform .16s ease;
+    }
+
+    .phase-link:hover .arrow {
+      color: var(--blue);
+      transform: translateX(-3px);
+    }
+
+    .phase-link.prototype {
+      margin-top: 4px;
+      border: 1px solid #eee4c9;
+      color: #59451a;
+      background: #fbf8ef;
+    }
+
+    .phase-link.prototype .phase-number {
+      border-color: #e7d8ad;
+      color: #765d20;
+      background: #f5edda;
+    }
+
+    .phase-link.prototype .arrow { color: #9c7a2c; }
+
+    .delivery-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 17px;
+      margin-top: 18px;
+      padding: 21px 23px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+    }
+
+    .delivery-card .stage-icon {
+      color: #8a6c27;
+      border-color: #eee4c9;
+      background: #fbf8ef;
+    }
+
+    .delivery-card h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 16px;
+    }
+
+    .delivery-card p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 24px 3px 0;
+      color: #8290a0;
+      font-size: 11px;
+    }
+
+    footer span:last-child { direction: ltr; }
+
+    @media (max-width: 760px) {
+      body { padding-inline: 16px; }
+      .hero { margin-top: 16px; padding: 30px 25px; border-radius: 17px; }
+      .hero::after { left: -170px; }
+      .brand { margin-bottom: 21px; }
+      .stage-grid { grid-template-columns: 1fr; gap: 14px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 2px; margin-top: 26px; }
+    }
+
+    @media (max-width: 420px) {
+      body { padding-inline: 12px; }
+      .hero { padding: 25px 19px; }
+      .intro { font-size: 14px; }
+      .card-head { padding-inline: 16px; }
+      .phase-list { padding-inline: 9px; }
+      .delivery-card { padding: 18px 16px; }
+      footer { flex-direction: column; gap: 2px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>AlphaTech Family Office</h1>
-    <p>תיעוד תוצרי תכנון המוצר והארכיטקטורה. כל החלטה שטרם אושרה מסומנת במפורש כפתוחה או כהצעה.</p>
-  </header>
-  <main>
-    <section>
-      <h2>PRD — דרישות מוצר</h2>
-      <ul>
-        <li><a href="PRD/README.md">מפת תוצרי Stage 1</a></li>
-        <li><a href="PRD/phase-01-product-understanding.md">Phase 1 — הבנת המוצר</a></li>
-        <li><a href="PRD/phase-02-clarifications.md">Phase 2 — שאלות והחלטות פתוחות</a></li>
-        <li><a href="PRD/phase-03-product-strategy.md">Phase 3 — אסטרטגיית מוצר</a></li>
-        <li><a href="PRD/phase-04-feature-specification.md">Phase 4 — מפרט תכונות</a></li>
-        <li><a href="PRD/phase-05-user-journeys.md">Phase 5 — מסעות משתמש</a></li>
-        <li><a href="../mockup.html">Phase 6 — תוצר UI/UX קיים: mockup.html</a></li>
-      </ul>
-    </section>
-    <section>
-      <h2>TDD — תכנון טכני</h2>
-      <ul>
-        <li><a href="TDD/README.md">מפת תוצרי Stage 2</a></li>
-        <li><a href="TDD/phase-07-system-architecture.md">Phase 7 — ארכיטקטורת מערכת</a></li>
-        <li><a href="TDD/phase-08-data-model.md">Phase 8 — מודל נתונים</a></li>
-        <li><a href="TDD/phase-09-integrations-analytics.md">Phase 9 — אינטגרציות ואנליטיקה</a></li>
-        <li><a href="TDD/phase-10-security-threat-model.md">Phase 10 — אבטחה ומודל איומים</a></li>
-        <li><a href="TDD/phase-11-data-governance.md">Phase 11 — ממשל נתונים ופרטיות</a></li>
-        <li><a href="TDD/phase-12-compliance.md">Phase 12 — ציות ותקנים</a></li>
-        <li><a href="TDD/phase-13-risk-register.md">Phase 13 — מרשם סיכונים</a></li>
-        <li><a href="TDD/phase-14-capacity-slos.md">Phase 14 — קיבולת ו-SLO</a></li>
-        <li><a href="TDD/phase-15-ai-lifecycle.md">Phase 15 — מחזור חיי AI</a></li>
-        <li><a href="TDD/phase-16-testing-strategy.md">Phase 16 — אסטרטגיית בדיקות</a></li>
-        <li><a href="TDD/phase-17-devops-blueprint.md">Phase 17 — תכנון DevOps</a></li>
-      </ul>
-    </section>
-    <section>
-      <h2>Delivery Guide — מדריך מסירה ותפעול</h2>
-      <p class="status">יוגדר בשלב 3 לאחר בחירת ספק הענן, סביבת ההרצה ואישור הארכיטקטורה. אין עדיין הוראות פריסה או תפעול מאושרות.</p>
-    </section>
-  </main>
+  <div class="page">
+    <header class="hero">
+      <div class="brand" aria-label="AlphaTech">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>ALPHATECH</span>
+      </div>
+      <p class="eyebrow">FAMILY OFFICE PLATFORM · PRODUCT &amp; ENGINEERING</p>
+      <h1>תיעוד מוצר וטכנולוגיה</h1>
+      <p class="intro">תוצרי התכנון של פלטפורמת AlphaTech Family Office — מחזון המוצר ועד לארכיטקטורה הטכנית.</p>
+      <div class="hero-meta" aria-label="סטטוס התיעוד">
+        <span class="meta-chip"><span class="meta-dot" aria-hidden="true"></span>Stage 1 · Product &amp; UX</span>
+        <span class="meta-chip"><span class="meta-dot" aria-hidden="true"></span>Stage 2 · Architecture</span>
+        <span class="meta-chip">החלטות פתוחות מסומנות במסמכים</span>
+      </div>
+    </header>
+
+    <main>
+      <div class="section-heading">
+        <div>
+          <h2>ספריית התוצרים</h2>
+          <p>בחרו שלב או Phase כדי לפתוח את מסמך התכנון הרלוונטי.</p>
+        </div>
+      </div>
+
+      <div class="stage-grid">
+        <section class="stage-card" aria-labelledby="prd-heading">
+          <div class="card-head">
+            <span class="stage-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 4.75A2.75 2.75 0 0 1 7.75 2H20v17H7.75A2.75 2.75 0 0 0 5 21.75z"/>
+                <path d="M5 4.75v17M9 7h7M9 11h7"/>
+              </svg>
+            </span>
+            <div>
+              <h3 id="prd-heading">PRD <span lang="en">— Product Requirements</span></h3>
+              <p>שלב 1 · מה בונים ולמה</p>
+            </div>
+          </div>
+          <nav class="phase-list" aria-label="תוצרי PRD">
+            <a class="phase-link" href="PRD/phase-01-product-understanding.md"><span class="phase-number">01</span><span class="phase-name">הבנת המוצר</span><span class="arrow" aria-hidden="true">←</span></a>
+            <a class="phase-link" href="PRD/phase-02-clarifications.md"><span class="phase-number">02</span><span class="phase-name">שאלות והחלטות פתוחות</span><span class="arrow" aria-hidden="true">←</span></a>
+            <a class="phase-link" href="PRD/phase-03-product-strategy.md"><span class="phase-number">03</span><span class="phase-name">אסטרטגיית מוצר</span><span class="arrow" aria-hidden="true">←</span></a>
+            <a class="phase-link" href="PRD/phase-04-feature-specification.md"><span class="phase-number">04</span><span class="phase-name">מפרט תכונות</span><span class="arrow" aria-hidden="true">←</span></a>
+            <a class="phase-link" href="PRD/phase-05-user-journeys.md"><span class="phase-number">05</span><span class="phase-name">מסעות משתמש</span><span class="arrow" aria-hidden="true">←</span></a>
+            <a class="phase-link prototype" href="../mockup.html"><span class="phase-number">06</span><span class="phase-name">UI/UX (אבטיפוס: mockup.html)</span><span class="arrow" aria-hidden="true">←</span></a>
+          </nav>
+        </section>
+
+        <section class="stage-card" aria-labelledby="tdd-heading">
+          <div class="card-head">
+            <span class="stage-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/>
+                <path d="m4.5 7.75 7.5 4.5 7.5-4.5M12 12.25V21M8 5.3l8 4.6"/>
+              </svg>
+            </span>
+            <div>
+              <h3 id="tdd-heading">TDD <span lang="en">— Technical Design</span></h3>
+              <p>שלב 2 · איך המערכת מתוכננת</p>
+            </div>
+          </div>
+          <nav class="phase-list" aria-label="תוצרי TDD">
+            <a class="phase-link" href="TDD/phase-07-system-architecture.md"><span class="phase-number">07</span><span class="phase-name">ארכיטקטורת מערכת</span><span class="arrow" aria-hidden="true">←</span></a>
+            <a class="phase-link" href="TDD/phase-08-data-model.md"><span class="phase-number">08</span><span class="phase-name">מודל נתונים</span><span class="arrow" aria-hidden="true">←</span></a>
+            <a class="phase-link" href="TDD/phase-09-integrations-analytics.md"><span class="phase-number">09</span><span class="phase-name">אינטגרציות ואנליטיקה</span><span class="arrow" aria-hidden="true">←</span></a>
+            <a class="phase-link" href="TDD/phase-10-security-threat-model.md"><span class="phase-number">10</span><span class="phase-name">אבטחה ומודל איומים</span><span class="arrow" aria-hidden="true">←</span></a>
+            <a class="phase-link" href="TDD/phase-11-data-governance.md"><span class="phase-number">11</span><span class="phase-name">ממשל נתונים ופרטיות</span><span class="arrow" aria-hidden="true">←</span></a>
+            <a class="phase-link" href="TDD/phase-12-compliance.md"><span class="phase-number">12</span><span class="phase-name">ציות ותקנים</span><span class="arrow" aria-hidden="true">←</span></a>
+            <a class="phase-link" href="TDD/phase-13-risk-register.md"><span class="phase-number">13</span><span class="phase-name">מרשם סיכונים</span><span class="arrow" aria-hidden="true">←</span></a>
+            <a class="phase-link" href="TDD/phase-14-capacity-slos.md"><span class="phase-number">14</span><span class="phase-name">קיבולת ו-SLO</span><span class="arrow" aria-hidden="true">←</span></a>
+            <a class="phase-link" href="TDD/phase-15-ai-lifecycle.md"><span class="phase-number">15</span><span class="phase-name">מחזור חיי AI</span><span class="arrow" aria-hidden="true">←</span></a>
+            <a class="phase-link" href="TDD/phase-16-testing-strategy.md"><span class="phase-number">16</span><span class="phase-name">אסטרטגיית בדיקות</span><span class="arrow" aria-hidden="true">←</span></a>
+            <a class="phase-link" href="TDD/phase-17-devops-blueprint.md"><span class="phase-number">17</span><span class="phase-name">תכנון DevOps</span><span class="arrow" aria-hidden="true">←</span></a>
+          </nav>
+        </section>
+      </div>
+
+      <section class="delivery-card" aria-labelledby="delivery-heading">
+        <span class="stage-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 3.75h9l5 5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4.75a1 1 0 0 1 1-1z"/>
+            <path d="M14 4v5h5M8 13h8M8 17h8"/>
+          </svg>
+        </span>
+        <div>
+          <h2 id="delivery-heading">Delivery Guide <span lang="en">— מסירה ותפעול</span></h2>
+          <p>יתועד בשלב 3 לאחר בחירת ספק הענן, סביבת ההרצה ואישור הארכיטקטורה. בשלב זה אין הוראות פריסה או תפעול מאושרות.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>AlphaTech Family Office · מסמכי תכנון</span>
+      <span>PRD / TDD</span>
+    </footer>
+  </div>
 </body>
 </html>
