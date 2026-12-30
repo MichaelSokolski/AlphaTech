@@ -180,7 +180,11 @@
 
     .cta-row .btn {
       flex: 1 1 200px;
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
+      text-align: center;
+      border-radius: 12px; /* או 999px למראה Pill עגול לחלוטין */
       padding: 12px 16px;
     }
 
@@ -199,23 +203,23 @@
       background: var(--navy-2);
     }
 
-    .btn.gold {
+    .btn.data-model {
       background: var(--gold);
       border-color: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn.gold-soft {
+      background: var(--gold-soft);
+      border-color: var(--gold-soft);
       color: #10243a;
     }
 
     .btn.ghost {
-      background: transparent;
+      background: #c9d2dc;
       border-color: #c9d2dc;
       color: var(--muted);
       font-weight: 500;
-    }
-
-    .btn.data-model {
-      background: var(--gold-soft);
-      border-color: var(--navy-2);
-      color: var(--navy);
     }
 
     .btn.data-model:hover {
@@ -406,7 +410,7 @@
 <header>
   <div class="container nav-wrap">
     <a class="brand" href="./">
-      <img src="./logo.jpg" alt="AlphaTech" style="height:36px;width:auto;display:block;">
+      <img src="./logo.png" alt="AlphaTech" style="height:36px;width:auto;display:block;">
       <span class="brand-text">
         <strong>AlphaTech</strong>
         <small>Family Office Platform</small>
@@ -430,8 +434,8 @@
       <div class="cta-row">
         <a class="btn primary" href="./mockup" data-en="Open Interactive Mockup →" data-he="פתיחת Mockup אינטראקטיבי ←">Open Interactive Mockup →</a>
         <a class="btn data-model" href="./datamodel" data-en="Data Model" data-he="מודל נתונים">Data Model</a>
-        <a class="btn gold" href="./docs/index.html" data-en="Product & Technical Docs" data-he="מרכז תיעוד וארכיטקטורה">Product & Technical Docs</a>
-        <a class="btn ghost" href="./specs/AlphaTech%20Family%20-%20Investor%20One-Pager.pdf" target="_blank" rel="noopener noreferrer" data-en="Investor One-Pager (Confidential)" data-he="One-Pager למשקיעים (חסוי)">Investor One-Pager (Confidential)</a>
+        <a class="btn gold-soft" href="./docs/index.html" data-en="Product & Technical Docs" data-he="מרכז תיעוד וארכיטקטורה">Product & Technical Docs</a>
+        <a class="btn ghost" href="./specs/AlphaTech%20Family%20-%20Investor%20One-Pager.pdf" target="_blank" rel="noopener noreferrer" data-en="Investor One-Pager" data-he="One-Pager למשקיעים">Investor One-Pager (Confidential)</a>
       </div>
     </div>
   </section>
@@ -453,7 +457,7 @@
           <span class="card-link" data-en="Launch prototype →" data-he="כניסה למוקאפ ←">Launch prototype →</span>
         </a>
 
-        <a class="card" href="./docs/PRD/phase-01-product-understanding.html">
+        <a class="card" href="./docs/PRD/README.html">
           <span class="card-num">02</span>
           <h3 data-en="PRD & Product Scope" data-he="אפיון מוצר ו-PRD">PRD & Product Scope</h3>
           <p data-en="Stage 1 deliverables covering product understanding, open decisions, strategy, feature specifications, user journeys, and MVP boundaries."
@@ -463,7 +467,7 @@
           <span class="card-link" data-en="Open Stage 1 docs →" data-he="למסמכי שלב 1 ←">Open Stage 1 docs →</span>
         </a>
 
-        <a class="card" href="./docs/TDD/phase-07-system-architecture.html">
+        <a class="card" href="./docs/TDD/README.html">
           <span class="card-num">03</span>
           <h3 data-en="TDD & Governance" data-he="ארכיטקטורה ואבטחה (TDD)">TDD & Governance</h3>
           <p data-en="Stage 2 technical architecture including unified data model, security and threat modeling, Amendment 13 privacy alignment, AI lifecycle, and SLOs."
