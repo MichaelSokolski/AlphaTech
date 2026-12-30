@@ -226,7 +226,7 @@ def build_page(path: Path) -> None:
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10243a"><title>{html.escape(title)} — AlphaTech Docs</title>
+<meta name="theme-color" content="#10243a"><title>{html.escape(title)} – AlphaTech Docs</title>
 <link rel="icon" type="image/svg+xml" href="{favicon_href}">
 <style>{STYLE}</style>
 </head>

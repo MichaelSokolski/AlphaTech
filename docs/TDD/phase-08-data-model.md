@@ -1,4 +1,4 @@
-# Phase 8 — Data Model and Persistence Design
+# Phase 8 – Data Model and Persistence Design
 
 ## 8.1 Source of truth and database decision
 

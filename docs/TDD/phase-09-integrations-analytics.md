@@ -1,4 +1,4 @@
-# Phase 9 — Integrations and Product Analytics
+# Phase 9 – Integrations and Product Analytics
 
 ## 9.1 Integration principles
 

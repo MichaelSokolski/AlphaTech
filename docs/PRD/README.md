@@ -6,12 +6,12 @@
 
 | Phase | Artifact | Decision status |
 |---|---|---|
-| 1 — Product Understanding | [Product context, users, use cases, and domain vocabulary](phase-01-product-understanding.md) | Draft based on supplied concept and MVP documents |
-| 2 — Clarifying Questions | [Decision register and approval gates](phase-02-clarifications.md) | Open; owner answers required |
-| 3 — Product Strategy | [Positioning, MVP boundaries, goals, and KPI definitions](phase-03-product-strategy.md) | Proposed; numerical pilot gates require approval |
-| 4 — Feature Specification | [Detailed capability and acceptance specifications](phase-04-feature-specification.md) | Proposed backlog baseline |
-| 5 — User Journeys | [End-to-end operational journeys and failure branches](phase-05-user-journeys.md) | Proposed |
-| 6 — UI/UX Design | [Interactive UI/UX prototype](../../mockup.html) | Existing visual reference; mock data is illustrative |
+| 1 – Product Understanding | [Product context, users, use cases, and domain vocabulary](phase-01-product-understanding.md) | Draft based on supplied concept and MVP documents |
+| 2 – Clarifying Questions | [Decision register and approval gates](phase-02-clarifications.md) | Open; owner answers required |
+| 3 – Product Strategy | [Positioning, MVP boundaries, goals, and KPI definitions](phase-03-product-strategy.md) | Proposed; numerical pilot gates require approval |
+| 4 – Feature Specification | [Detailed capability and acceptance specifications](phase-04-feature-specification.md) | Proposed backlog baseline |
+| 5 – User Journeys | [End-to-end operational journeys and failure branches](phase-05-user-journeys.md) | Proposed |
+| 6 – UI/UX Design | [Interactive UI/UX prototype](../../mockup.html) | Existing visual reference; mock data is illustrative |
 
 ## Product decision baseline
 

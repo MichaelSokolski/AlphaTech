@@ -1,4 +1,4 @@
-# Phase 14 — Scalability, Performance, and Capacity Plan
+# Phase 14 – Scalability, Performance, and Capacity Plan
 
 All figures below are preliminary pilot-planning assumptions from the MVP proposal, not measured production capacity, an SLA, or a customer commitment. Re-baseline with actual file samples and approved retention.
 

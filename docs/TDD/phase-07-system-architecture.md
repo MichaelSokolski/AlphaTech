@@ -1,4 +1,4 @@
-# Phase 7 — System Architecture
+# Phase 7 – System Architecture
 
 ## 7.1 Architecture decision record
 
@@ -50,11 +50,11 @@ Trust boundaries exist between user device and edge, edge and application, appli
 
 ## 7.4 Technology choices and alternatives
 
-- **Frontend — Next.js + TypeScript:** route-level web application, responsive layout, strict types, and fit with the HTML prototype. Use server-rendered shells only for non-sensitive assets; authenticated wealth data is fetched after session/policy checks and marked non-cacheable. Alternative: React/Vite SPA if hosting constraints or team skills strongly favor it.
-- **Backend — Python + FastAPI:** typed request/response schemas, generated OpenAPI, mature data/file tooling, and isolated AI adapters. Domain calculations remain ordinary deterministic Python/decimal or equivalent tested code. Alternative: NestJS if the team has materially stronger TypeScript backend expertise; do not run two backend stacks in the pilot.
-- **Relational store — PostgreSQL:** joins, foreign keys, RLS, constraints, and ACID transactions match ownership and authorization data. Alternative document DB is rejected for the transactional core; use object storage for documents.
-- **Identity — managed OIDC provider with MFA:** avoids custom password, recovery, and phishing-resistant-auth implementation. Provider and hosting region remain unselected.
-- **Object storage and queue — managed cloud primitives:** private/versioned evidence and durable asynchronous jobs without storing large binary files or blocking web requests.
+- **Frontend – Next.js + TypeScript:** route-level web application, responsive layout, strict types, and fit with the HTML prototype. Use server-rendered shells only for non-sensitive assets; authenticated wealth data is fetched after session/policy checks and marked non-cacheable. Alternative: React/Vite SPA if hosting constraints or team skills strongly favor it.
+- **Backend – Python + FastAPI:** typed request/response schemas, generated OpenAPI, mature data/file tooling, and isolated AI adapters. Domain calculations remain ordinary deterministic Python/decimal or equivalent tested code. Alternative: NestJS if the team has materially stronger TypeScript backend expertise; do not run two backend stacks in the pilot.
+- **Relational store – PostgreSQL:** joins, foreign keys, RLS, constraints, and ACID transactions match ownership and authorization data. Alternative document DB is rejected for the transactional core; use object storage for documents.
+- **Identity – managed OIDC provider with MFA:** avoids custom password, recovery, and phishing-resistant-auth implementation. Provider and hosting region remain unselected.
+- **Object storage and queue – managed cloud primitives:** private/versioned evidence and durable asynchronous jobs without storing large binary files or blocking web requests.
 - **Runtime:** managed container/app runtime or serverless container for pilot; no Kubernetes until deployment scale/operational autonomy justify it.
 
 ## 7.5 Module/package structure and dependency rules

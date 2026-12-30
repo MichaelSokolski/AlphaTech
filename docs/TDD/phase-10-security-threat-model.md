@@ -1,4 +1,4 @@
-# Phase 10 — Security Architecture and Threat Model
+# Phase 10 – Security Architecture and Threat Model
 
 ## 10.1 Security objectives
 

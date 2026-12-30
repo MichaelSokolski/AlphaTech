@@ -1,4 +1,4 @@
-# Phase 11 — Data Governance and Privacy
+# Phase 11 – Data Governance and Privacy
 
 ## 11.1 Governance roles and record of processing
 

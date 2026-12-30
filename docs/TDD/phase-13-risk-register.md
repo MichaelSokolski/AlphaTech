@@ -1,4 +1,4 @@
-# Phase 13 — Architecture Risk Register
+# Phase 13 – Architecture Risk Register
 
 Ratings are preliminary planning assessments, not measured incident probabilities. Owners and acceptance thresholds must be assigned at Discovery. “Pilot” does not reduce the severity of a confidentiality or financial-integrity failure.
 

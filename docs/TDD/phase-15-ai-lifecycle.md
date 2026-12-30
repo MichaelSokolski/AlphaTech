@@ -1,4 +1,4 @@
-# Phase 15 — AI/ML Lifecycle
+# Phase 15 – AI/ML Lifecycle
 
 ## 15.1 Applicability and permitted capabilities
 

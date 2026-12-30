@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10243a"><title>Technical Design Document (TDD) — AlphaTech Docs</title>
+<meta name="theme-color" content="#10243a"><title>Technical Design Document (TDD) – AlphaTech Docs</title>
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <style>
 :root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#233448;background:#f3f5f8;
@@ -37,41 +37,41 @@ footer{max-width:1280px;margin:0 auto;padding:4px 20px 34px;color:#7a8998;font-s
 <div class="layout"><aside aria-label="Documentation navigation"><a href="../index.html">Documentation home</a>
 <div class="group"><h2>Product Requirements</h2>
 <a href="../PRD/README.html">Product Requirements Document (PRD)</a>
-<a href="../PRD/phase-01-product-understanding.html">Phase 1 — Product Understanding</a>
-<a href="../PRD/phase-02-clarifications.html">Phase 2 — Clarifying Questions and Decision Register</a>
-<a href="../PRD/phase-03-product-strategy.html">Phase 3 — Product Strategy</a>
-<a href="../PRD/phase-04-feature-specification.html">Phase 4 — Feature Specification</a>
-<a href="../PRD/phase-05-user-journeys.html">Phase 5 — User Journeys</a>
+<a href="../PRD/phase-01-product-understanding.html">Phase 1 – Product Understanding</a>
+<a href="../PRD/phase-02-clarifications.html">Phase 2 – Clarifying Questions and Decision Register</a>
+<a href="../PRD/phase-03-product-strategy.html">Phase 3 – Product Strategy</a>
+<a href="../PRD/phase-04-feature-specification.html">Phase 4 – Feature Specification</a>
+<a href="../PRD/phase-05-user-journeys.html">Phase 5 – User Journeys</a>
 </div>
 <div class="group"><h2>Technical Design</h2>
 <a href="README.html" aria-current="page">Technical Design Document (TDD)</a>
-<a href="phase-07-system-architecture.html">Phase 7 — System Architecture</a>
-<a href="phase-08-data-model.html">Phase 8 — Data Model and Persistence Design</a>
-<a href="phase-09-integrations-analytics.html">Phase 9 — Integrations and Product Analytics</a>
-<a href="phase-10-security-threat-model.html">Phase 10 — Security Architecture and Threat Model</a>
-<a href="phase-11-data-governance.html">Phase 11 — Data Governance and Privacy</a>
-<a href="phase-12-compliance.html">Phase 12 — Compliance and Standards Applicability</a>
-<a href="phase-13-risk-register.html">Phase 13 — Architecture Risk Register</a>
-<a href="phase-14-capacity-slos.html">Phase 14 — Scalability, Performance, and Capacity Plan</a>
-<a href="phase-15-ai-lifecycle.html">Phase 15 — AI/ML Lifecycle</a>
-<a href="phase-16-testing-strategy.html">Phase 16 — Testing Strategy</a>
-<a href="phase-17-devops-blueprint.html">Phase 17 — DevOps Architecture and Delivery Blueprint</a>
+<a href="phase-07-system-architecture.html">Phase 7 – System Architecture</a>
+<a href="phase-08-data-model.html">Phase 8 – Data Model and Persistence Design</a>
+<a href="phase-09-integrations-analytics.html">Phase 9 – Integrations and Product Analytics</a>
+<a href="phase-10-security-threat-model.html">Phase 10 – Security Architecture and Threat Model</a>
+<a href="phase-11-data-governance.html">Phase 11 – Data Governance and Privacy</a>
+<a href="phase-12-compliance.html">Phase 12 – Compliance and Standards Applicability</a>
+<a href="phase-13-risk-register.html">Phase 13 – Architecture Risk Register</a>
+<a href="phase-14-capacity-slos.html">Phase 14 – Scalability, Performance, and Capacity Plan</a>
+<a href="phase-15-ai-lifecycle.html">Phase 15 – AI/ML Lifecycle</a>
+<a href="phase-16-testing-strategy.html">Phase 16 – Testing Strategy</a>
+<a href="phase-17-devops-blueprint.html">Phase 17 – DevOps Architecture and Delivery Blueprint</a>
 </div></aside>
 <main><p class="meta">PRODUCT REQUIREMENTS &amp; TECHNICAL DESIGN · DETAILED DESIGN</p><h1>Technical Design Document (TDD)</h1>
 <p><strong>Stage 2 scope:</strong> translate the proposed product scope into architecture, data, integration, security, privacy, compliance, risk, performance, AI, testing, and delivery designs. Provider-specific choices and numerical targets remain proposals until approved by business, legal, privacy, security, and engineering owners.</p>
 <h2>Phase deliverables</h2>
 <table><thead><tr><th>Phase</th><th>Artifact</th></tr></thead><tbody>
-<tr><td>7 — System Architecture</td><td><a href="phase-07-system-architecture.html">Architecture and component design</a></td></tr>
-<tr><td>8 — Data Model</td><td><a href="phase-08-data-model.html">Schema and lifecycle design</a> · <a href="../../datamodel.html">Interactive ERD</a></td></tr>
-<tr><td>9 — Integrations &amp; Analytics</td><td><a href="phase-09-integrations-analytics.html">Adapter contracts, flows, and instrumentation</a></td></tr>
-<tr><td>10 — Security &amp; Threat Modeling</td><td><a href="phase-10-security-threat-model.html">Security controls and STRIDE model</a></td></tr>
-<tr><td>11 — Data Governance &amp; Privacy</td><td><a href="phase-11-data-governance.html">Classification, retention, privacy, and AI data handling</a></td></tr>
-<tr><td>12 — Compliance</td><td><a href="phase-12-compliance.html">Applicability register and approval gates</a></td></tr>
-<tr><td>13 — Risk Analysis</td><td><a href="phase-13-risk-register.html">Risk register and resilience hypotheses</a></td></tr>
-<tr><td>14 — Scalability &amp; Capacity</td><td><a href="phase-14-capacity-slos.html">Planning envelope and proposed SLOs</a></td></tr>
-<tr><td>15 — AI/ML Lifecycle</td><td><a href="phase-15-ai-lifecycle.html">Model, prompt, evaluation, monitoring, and rollback</a></td></tr>
-<tr><td>16 — Testing Strategy</td><td><a href="phase-16-testing-strategy.html">Verification matrix and release gates</a></td></tr>
-<tr><td>17 — DevOps Architecture</td><td><a href="phase-17-devops-blueprint.html">Deployment, CI/CD, observability, and recovery blueprint</a></td></tr>
+<tr><td>7 – System Architecture</td><td><a href="phase-07-system-architecture.html">Architecture and component design</a></td></tr>
+<tr><td>8 – Data Model</td><td><a href="phase-08-data-model.html">Schema and lifecycle design</a> · <a href="../../datamodel.html">Interactive ERD</a></td></tr>
+<tr><td>9 – Integrations &amp; Analytics</td><td><a href="phase-09-integrations-analytics.html">Adapter contracts, flows, and instrumentation</a></td></tr>
+<tr><td>10 – Security &amp; Threat Modeling</td><td><a href="phase-10-security-threat-model.html">Security controls and STRIDE model</a></td></tr>
+<tr><td>11 – Data Governance &amp; Privacy</td><td><a href="phase-11-data-governance.html">Classification, retention, privacy, and AI data handling</a></td></tr>
+<tr><td>12 – Compliance</td><td><a href="phase-12-compliance.html">Applicability register and approval gates</a></td></tr>
+<tr><td>13 – Risk Analysis</td><td><a href="phase-13-risk-register.html">Risk register and resilience hypotheses</a></td></tr>
+<tr><td>14 – Scalability &amp; Capacity</td><td><a href="phase-14-capacity-slos.html">Planning envelope and proposed SLOs</a></td></tr>
+<tr><td>15 – AI/ML Lifecycle</td><td><a href="phase-15-ai-lifecycle.html">Model, prompt, evaluation, monitoring, and rollback</a></td></tr>
+<tr><td>16 – Testing Strategy</td><td><a href="phase-16-testing-strategy.html">Verification matrix and release gates</a></td></tr>
+<tr><td>17 – DevOps Architecture</td><td><a href="phase-17-devops-blueprint.html">Deployment, CI/CD, observability, and recovery blueprint</a></td></tr>
 </tbody></table>
 <h2>Architecture baseline</h2>
 <p>The recommended pilot baseline is a modular monolith, PostgreSQL, private object storage, a durable background queue, managed OIDC/MFA, and a responsive web application. AI and notifications are optional adapters. There is no approved cloud vendor, region, AI provider, retention schedule, cost envelope, RPO/RTO, regulated perimeter, or external connector.</p>

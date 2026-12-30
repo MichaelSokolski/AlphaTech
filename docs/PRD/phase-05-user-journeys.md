@@ -1,8 +1,8 @@
-# Phase 5 — User Journeys
+# Phase 5 – User Journeys
 
 Journeys describe user actions, system decisions, persisted evidence, exit states, and failure recovery. Each journey assumes a current authenticated identity and server-derived scope. The service must not infer authorization from a family relationship or from a client-supplied resource identifier.
 
-## J-01 — Create a family workspace and grant access
+## J-01 – Create a family workspace and grant access
 
 **Actors:** Tenant Administrator; optional second approver; invited staff/family user.
 **Preconditions:** Tenant active; admin MFA completed; role and invite policy configured.
@@ -23,7 +23,7 @@ Journeys describe user actions, system decisions, persisted evidence, exit state
 **Alternative exits:** saved draft; pending second approval; rejected/expired invite.
 **Failure behavior:** invalid relationships remain draft and return field-level errors; transaction failure creates no partially active family; unauthorized user sees no family details.
 
-## J-02 — Import a source statement and approve records
+## J-02 – Import a source statement and approve records
 
 **Actors:** Analyst; optionally a different authorized reviewer.
 **Preconditions:** Analyst has family-scoped import rights; format and file-size limits are published; source file is classified.
@@ -42,7 +42,7 @@ Journeys describe user actions, system decisions, persisted evidence, exit state
 **Exit:** `needs_mapping`, `needs_review`, `approved`, `rejected`, or `failed`, with explicit actor and timestamps.
 **Failure recovery:** retry only transient parser/provider errors; never re-run an approved import as a new write. If AI provider is down, continue manual mapping. If the DB commit fails, draft remains pending and retry uses idempotency key.
 
-## J-03 — Record an alternative-investment commitment and event
+## J-03 – Record an alternative-investment commitment and event
 
 **Actors:** Investment Operations; reviewer for material changes.
 **Preconditions:** Family/Party, fund or product, currency, and source document exist or are created in the same governed workflow.
@@ -58,7 +58,7 @@ Journeys describe user actions, system decisions, persisted evidence, exit state
 **Edge cases:** call exceeds remaining commitment; amendments increase/decrease commitment; event is cancelled; distribution is in a different currency; NAV is missing; same notice is uploaded twice. These are explicit exceptions, not silently coerced values.
 **Exit:** event is approved, rejected with reason, or awaiting review. No funds are transferred or subscribed through this workflow.
 
-## J-04 — Approve and deliver a periodic family report
+## J-04 – Approve and deliver a periodic family report
 
 **Actors:** Relationship Manager; report approver; family viewer.
 **Preconditions:** reporting period/cutoff defined; family grants current; source/valuation freshness policy set.
@@ -74,11 +74,11 @@ Journeys describe user actions, system decisions, persisted evidence, exit state
 
 **Failure branches:** calculation inconsistency stops publication; stale valuation creates a warning/hold based on approved policy; email vendor failure queues a retry and retains portal availability; expired link fails closed; revoked access applies before next retrieval.
 
-## J-05 — Share a document with an external professional
+## J-05 – Share a document with an external professional
 
 Authorized operator selects one document/version, a specific external identity, permitted actions, and expiration. System previews the effective policy, requires additional approval when policy dictates, sends a generic invite, and records open/download/revocation. External user cannot enumerate the Family, access linked neighboring records, or forward an evergreen bearer URL. Expiration and revocation are enforced by the application, not only by hiding the share control.
 
-## J-06 — Create and complete an operational task
+## J-06 – Create and complete an operational task
 
 Operator creates task with Family/resource reference, assignee, due date, sensitivity, and required approval role. Service validates both creator and assignee scope. Assignee updates status; transitions are logged with timestamp and actor. Overdue notification contains no financial detail. Closing a task does not itself approve underlying financial data unless the task is an explicit approval step.
 

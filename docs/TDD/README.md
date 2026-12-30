@@ -6,17 +6,17 @@
 
 | Phase | Artifact |
 |---|---|
-| 7 — System Architecture | [Architecture and component design](phase-07-system-architecture.md) |
-| 8 — Data Model | [Schema and lifecycle design](phase-08-data-model.md) · [Interactive ERD](../../datamodel.html) |
-| 9 — Integrations & Analytics | [Adapter contracts, flows, and instrumentation](phase-09-integrations-analytics.md) |
-| 10 — Security & Threat Modeling | [Security controls and STRIDE model](phase-10-security-threat-model.md) |
-| 11 — Data Governance & Privacy | [Classification, retention, privacy, and AI data handling](phase-11-data-governance.md) |
-| 12 — Compliance | [Applicability register and approval gates](phase-12-compliance.md) |
-| 13 — Risk Analysis | [Risk register and resilience hypotheses](phase-13-risk-register.md) |
-| 14 — Scalability & Capacity | [Planning envelope and proposed SLOs](phase-14-capacity-slos.md) |
-| 15 — AI/ML Lifecycle | [Model, prompt, evaluation, monitoring, and rollback](phase-15-ai-lifecycle.md) |
-| 16 — Testing Strategy | [Verification matrix and release gates](phase-16-testing-strategy.md) |
-| 17 — DevOps Architecture | [Deployment, CI/CD, observability, and recovery blueprint](phase-17-devops-blueprint.md) |
+| 7 – System Architecture | [Architecture and component design](phase-07-system-architecture.md) |
+| 8 – Data Model | [Schema and lifecycle design](phase-08-data-model.md) · [Interactive ERD](../../datamodel.html) |
+| 9 – Integrations & Analytics | [Adapter contracts, flows, and instrumentation](phase-09-integrations-analytics.md) |
+| 10 – Security & Threat Modeling | [Security controls and STRIDE model](phase-10-security-threat-model.md) |
+| 11 – Data Governance & Privacy | [Classification, retention, privacy, and AI data handling](phase-11-data-governance.md) |
+| 12 – Compliance | [Applicability register and approval gates](phase-12-compliance.md) |
+| 13 – Risk Analysis | [Risk register and resilience hypotheses](phase-13-risk-register.md) |
+| 14 – Scalability & Capacity | [Planning envelope and proposed SLOs](phase-14-capacity-slos.md) |
+| 15 – AI/ML Lifecycle | [Model, prompt, evaluation, monitoring, and rollback](phase-15-ai-lifecycle.md) |
+| 16 – Testing Strategy | [Verification matrix and release gates](phase-16-testing-strategy.md) |
+| 17 – DevOps Architecture | [Deployment, CI/CD, observability, and recovery blueprint](phase-17-devops-blueprint.md) |
 
 ## Architecture baseline
 

@@ -1,4 +1,4 @@
-# Phase 17 — DevOps Architecture and Delivery Blueprint
+# Phase 17 – DevOps Architecture and Delivery Blueprint
 
 ## 17.1 Deployment topology
 

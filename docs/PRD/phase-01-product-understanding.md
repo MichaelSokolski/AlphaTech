@@ -1,8 +1,8 @@
-# Phase 1 — Product Understanding
+# Phase 1 – Product Understanding
 
 ## 1. Product statement
 
-AlphaTech Family Office is a secure wealth-operations platform for Family Office operators. It creates a permission-aware, source-linked record of families, people, legal entities, accounts, portfolios, assets, private-market obligations, documents, work items, and approved reports. Its purpose is to reduce manual consolidation and improve traceability—not to replace custodians, fund administrators, accounting systems, investment professionals, or regulated financial services.
+AlphaTech Family Office is a secure wealth-operations platform for Family Office operators. It creates a permission-aware, source-linked record of families, people, legal entities, accounts, portfolios, assets, private-market obligations, documents, work items, and approved reports. Its purpose is to reduce manual consolidation and improve traceability–not to replace custodians, fund administrators, accounting systems, investment professionals, or regulated financial services.
 
 ## 2. Problem and opportunity
 

@@ -1,4 +1,4 @@
-# Phase 2 — Clarifying Questions and Decision Register
+# Phase 2 – Clarifying Questions and Decision Register
 
 This phase is a formal decision gate. Proposed defaults are planning recommendations only. Product, business, legal, privacy, and technology owners must answer or explicitly defer each decision before the affected design is treated as approved.
 

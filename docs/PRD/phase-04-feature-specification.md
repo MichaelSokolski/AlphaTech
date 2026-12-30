@@ -1,8 +1,8 @@
-# Phase 4 — Feature Specification
+# Phase 4 – Feature Specification
 
 This specification is an implementation-oriented baseline. Priority is relative to the pilot; a P0 feature is not release-ready until the acceptance and security conditions below pass.
 
-## F-01 — Identity, Tenant Membership, and Access Policy (P0)
+## F-01 – Identity, Tenant Membership, and Access Policy (P0)
 
 **Purpose:** authenticate staff and family users and enforce explicit tenant/family/entity/resource scope.
 
@@ -14,7 +14,7 @@ This specification is an implementation-oriented baseline. Priority is relative 
 
 **Failure:** if identity or policy cannot be evaluated, fail closed. Return safe non-enumerating responses for inaccessible resources.
 
-## F-02 — Family, Party, Entity, and Relationships (P0)
+## F-02 – Family, Party, Entity, and Relationships (P0)
 
 **Data:** Family, Party, Person, Legal Entity, relationship/ownership rows, effective dates, source evidence, status, jurisdiction where applicable.
 
@@ -22,7 +22,7 @@ This specification is an implementation-oriented baseline. Priority is relative 
 
 **Acceptance:** no overlapping conflicting effective-date rows unless explicitly permitted; ownership percentage is in range and may remain unknown; changes retain source/reviewer; family transfer between Tenants is not a normal edit and requires a controlled migration.
 
-## F-03 — Unified Asset, Account, Portfolio, and Liability Register (P0)
+## F-03 – Unified Asset, Account, Portfolio, and Liability Register (P0)
 
 **Asset coverage:** equities, fixed income, cash, deposits, pensions/study funds, real estate, crypto, venture/private-company holdings, private credit, buyout/venture funds, and SPV-held assets. Capture and reporting support do not imply a live connector or native accounting treatment.
 
@@ -30,7 +30,7 @@ This specification is an implementation-oriented baseline. Priority is relative 
 
 **Acceptance:** money is `NUMERIC`/decimal; currency is explicit; missing data is represented as missing, not zero; value has source/date/basis; local and base currency are not conflated; private asset estimates are labeled; valid/historical revisions remain queryable. Batch totals must reconcile to approved source/control totals within an explicitly configured tolerance.
 
-## F-04 — Deterministic Calculation and FX (P0)
+## F-04 – Deterministic Calculation and FX (P0)
 
 **Responsibilities:** total assets, liabilities, net worth, currency conversion, commitment balance, capital-call/distribution totals, exposure weights, and any approved liquidity/risk calculations.
 
@@ -38,7 +38,7 @@ This specification is an implementation-oriented baseline. Priority is relative 
 
 **Acceptance:** decimal arithmetic; edge tests for zero, negative where valid, missing FX, stale value, rounding, out-of-order events, and duplicates; reports disclose valuation date and missing/stale sources.
 
-## F-05 — Alternative-Investment Operations (P0)
+## F-05 – Alternative-Investment Operations (P0)
 
 **Records:** manager/product/fund; strategy/vintage; commitment and investor; calls with due/paid status; distributions; NAV/valuation; associated documents and tasks.
 
@@ -46,7 +46,7 @@ This specification is an implementation-oriented baseline. Priority is relative 
 
 **Out of scope:** fund accounting, capital call collection, subscription execution, allocation, investor suitability determination, payment initiation, custody, SPV administration.
 
-## F-06 — Import, Extraction, Reconciliation, and Analyst Review (P0)
+## F-06 – Import, Extraction, Reconciliation, and Analyst Review (P0)
 
 **Input:** user-uploaded CSV/XLSX/PDF and later approved file types. Preserve original bytes, SHA-256, uploader, Tenant/Family, received time, file classification, and parser version.
 
@@ -54,23 +54,23 @@ This specification is an implementation-oriented baseline. Priority is relative 
 
 **Acceptance:** error reports identify row/field/reason; no partial silent success; duplicate submission is idempotent; AI extraction is visibly a draft; source excerpt/page/row is inspectable; reviewer action and before/after values are audited; invalid or low-confidence critical values block approval or require documented exception.
 
-## F-07 — Document Vault and Secure Sharing (P0)
+## F-07 – Document Vault and Secure Sharing (P0)
 
 **Capabilities:** private object storage, metadata, classification, document versions, links to domain records, search within authorized scope, malware status, retention/legal hold, controlled upload/download.
 
 **Acceptance:** no public bucket or permanent public URL; download endpoint revalidates access and emits an audit event; expiry/revocation is effective; visibility labels do not replace server authorization; object integrity hash is checked; unsupported or unsafe content stays quarantined.
 
-## F-08 — Tasks and Approvals (P0)
+## F-08 – Tasks and Approvals (P0)
 
 Create, assign, due-date, status, priority, optional approval step, family/resource reference, and comments/history. Approval tasks identify the required role and authorized actor. Task lists and notifications are scoped; workflow state cannot be changed by merely hiding a UI control.
 
-## F-09 — Periodic Reporting and Family Access (P1; portal decision open)
+## F-09 – Periodic Reporting and Family Access (P1; portal decision open)
 
 Build a report snapshot from approved inputs at a specified cutoff; show base currency, FX/as-of, omitted data, and illustrative/estimated markers; generate draft; route to authorized reviewer; approve immutable version; distribute notification only; require authentication/MFA and policy checks to view/download. Never send financial attachments through email or WhatsApp.
 
 **Acceptance:** report totals reproduce from stored input snapshot and formula version; family member cannot access team-only content; link has expiry, revocation and no bearer-only access; generation/approval/view/export are audited.
 
-## F-10 — Risk, Scenario, and Forecast Screens (Conditional / not MVP by default)
+## F-10 – Risk, Scenario, and Forecast Screens (Conditional / not MVP by default)
 
 The prototype and investor one-pager contain risk, stress tests, allocation scenarios, and multi-year private-market forecasts. These are not established as validated MVP functionality by the initiation plan. Default implementation state: disabled or clearly labeled demonstration. Activation requires approved methodology, input provenance, independent calculation verification, model governance, user disclosures, and legal/compliance review.
 

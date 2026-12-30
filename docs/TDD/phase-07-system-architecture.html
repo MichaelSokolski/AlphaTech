@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10243a"><title>Phase 7 — System Architecture — AlphaTech Docs</title>
+<meta name="theme-color" content="#10243a"><title>Phase 7 – System Architecture – AlphaTech Docs</title>
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <style>
 :root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#233448;background:#f3f5f8;
@@ -37,27 +37,27 @@ footer{max-width:1280px;margin:0 auto;padding:4px 20px 34px;color:#7a8998;font-s
 <div class="layout"><aside aria-label="Documentation navigation"><a href="../index.html">Documentation home</a>
 <div class="group"><h2>Product Requirements</h2>
 <a href="../PRD/README.html">Product Requirements Document (PRD)</a>
-<a href="../PRD/phase-01-product-understanding.html">Phase 1 — Product Understanding</a>
-<a href="../PRD/phase-02-clarifications.html">Phase 2 — Clarifying Questions and Decision Register</a>
-<a href="../PRD/phase-03-product-strategy.html">Phase 3 — Product Strategy</a>
-<a href="../PRD/phase-04-feature-specification.html">Phase 4 — Feature Specification</a>
-<a href="../PRD/phase-05-user-journeys.html">Phase 5 — User Journeys</a>
+<a href="../PRD/phase-01-product-understanding.html">Phase 1 – Product Understanding</a>
+<a href="../PRD/phase-02-clarifications.html">Phase 2 – Clarifying Questions and Decision Register</a>
+<a href="../PRD/phase-03-product-strategy.html">Phase 3 – Product Strategy</a>
+<a href="../PRD/phase-04-feature-specification.html">Phase 4 – Feature Specification</a>
+<a href="../PRD/phase-05-user-journeys.html">Phase 5 – User Journeys</a>
 </div>
 <div class="group"><h2>Technical Design</h2>
 <a href="README.html">Technical Design Document (TDD)</a>
-<a href="phase-07-system-architecture.html" aria-current="page">Phase 7 — System Architecture</a>
-<a href="phase-08-data-model.html">Phase 8 — Data Model and Persistence Design</a>
-<a href="phase-09-integrations-analytics.html">Phase 9 — Integrations and Product Analytics</a>
-<a href="phase-10-security-threat-model.html">Phase 10 — Security Architecture and Threat Model</a>
-<a href="phase-11-data-governance.html">Phase 11 — Data Governance and Privacy</a>
-<a href="phase-12-compliance.html">Phase 12 — Compliance and Standards Applicability</a>
-<a href="phase-13-risk-register.html">Phase 13 — Architecture Risk Register</a>
-<a href="phase-14-capacity-slos.html">Phase 14 — Scalability, Performance, and Capacity Plan</a>
-<a href="phase-15-ai-lifecycle.html">Phase 15 — AI/ML Lifecycle</a>
-<a href="phase-16-testing-strategy.html">Phase 16 — Testing Strategy</a>
-<a href="phase-17-devops-blueprint.html">Phase 17 — DevOps Architecture and Delivery Blueprint</a>
+<a href="phase-07-system-architecture.html" aria-current="page">Phase 7 – System Architecture</a>
+<a href="phase-08-data-model.html">Phase 8 – Data Model and Persistence Design</a>
+<a href="phase-09-integrations-analytics.html">Phase 9 – Integrations and Product Analytics</a>
+<a href="phase-10-security-threat-model.html">Phase 10 – Security Architecture and Threat Model</a>
+<a href="phase-11-data-governance.html">Phase 11 – Data Governance and Privacy</a>
+<a href="phase-12-compliance.html">Phase 12 – Compliance and Standards Applicability</a>
+<a href="phase-13-risk-register.html">Phase 13 – Architecture Risk Register</a>
+<a href="phase-14-capacity-slos.html">Phase 14 – Scalability, Performance, and Capacity Plan</a>
+<a href="phase-15-ai-lifecycle.html">Phase 15 – AI/ML Lifecycle</a>
+<a href="phase-16-testing-strategy.html">Phase 16 – Testing Strategy</a>
+<a href="phase-17-devops-blueprint.html">Phase 17 – DevOps Architecture and Delivery Blueprint</a>
 </div></aside>
-<main><p class="meta">PRODUCT REQUIREMENTS &amp; TECHNICAL DESIGN · DETAILED DESIGN</p><h1>Phase 7 — System Architecture</h1>
+<main><p class="meta">PRODUCT REQUIREMENTS &amp; TECHNICAL DESIGN · DETAILED DESIGN</p><h1>Phase 7 – System Architecture</h1>
 <h2>7.1 Architecture decision record</h2>
 <p><strong>Decision proposed:</strong> deploy a modular monolith for the pilot, with a web/API application and a separately scaled asynchronous worker, backed by PostgreSQL, private object storage, and a managed queue. Use clean/hexagonal boundaries around domain logic and vendor adapters.</p>
 <p><strong>Context:</strong> the domain has highly related transactions (family scope, holdings, commitments, approvals, audit, and report snapshots); the planned core team is small; early load estimates are modest; the MVP prioritizes correctness and iteration over independent deployment.</p>
@@ -96,11 +96,11 @@ footer{max-width:1280px;margin:0 auto;padding:4px 20px 34px;color:#7a8998;font-s
 </tbody></table>
 <h2>7.4 Technology choices and alternatives</h2>
 <ul>
-<li><strong>Frontend — Next.js + TypeScript:</strong> route-level web application, responsive layout, strict types, and fit with the HTML prototype. Use server-rendered shells only for non-sensitive assets; authenticated wealth data is fetched after session/policy checks and marked non-cacheable. Alternative: React/Vite SPA if hosting constraints or team skills strongly favor it.</li>
-<li><strong>Backend — Python + FastAPI:</strong> typed request/response schemas, generated OpenAPI, mature data/file tooling, and isolated AI adapters. Domain calculations remain ordinary deterministic Python/decimal or equivalent tested code. Alternative: NestJS if the team has materially stronger TypeScript backend expertise; do not run two backend stacks in the pilot.</li>
-<li><strong>Relational store — PostgreSQL:</strong> joins, foreign keys, RLS, constraints, and ACID transactions match ownership and authorization data. Alternative document DB is rejected for the transactional core; use object storage for documents.</li>
-<li><strong>Identity — managed OIDC provider with MFA:</strong> avoids custom password, recovery, and phishing-resistant-auth implementation. Provider and hosting region remain unselected.</li>
-<li><strong>Object storage and queue — managed cloud primitives:</strong> private/versioned evidence and durable asynchronous jobs without storing large binary files or blocking web requests.</li>
+<li><strong>Frontend – Next.js + TypeScript:</strong> route-level web application, responsive layout, strict types, and fit with the HTML prototype. Use server-rendered shells only for non-sensitive assets; authenticated wealth data is fetched after session/policy checks and marked non-cacheable. Alternative: React/Vite SPA if hosting constraints or team skills strongly favor it.</li>
+<li><strong>Backend – Python + FastAPI:</strong> typed request/response schemas, generated OpenAPI, mature data/file tooling, and isolated AI adapters. Domain calculations remain ordinary deterministic Python/decimal or equivalent tested code. Alternative: NestJS if the team has materially stronger TypeScript backend expertise; do not run two backend stacks in the pilot.</li>
+<li><strong>Relational store – PostgreSQL:</strong> joins, foreign keys, RLS, constraints, and ACID transactions match ownership and authorization data. Alternative document DB is rejected for the transactional core; use object storage for documents.</li>
+<li><strong>Identity – managed OIDC provider with MFA:</strong> avoids custom password, recovery, and phishing-resistant-auth implementation. Provider and hosting region remain unselected.</li>
+<li><strong>Object storage and queue – managed cloud primitives:</strong> private/versioned evidence and durable asynchronous jobs without storing large binary files or blocking web requests.</li>
 <li><strong>Runtime:</strong> managed container/app runtime or serverless container for pilot; no Kubernetes until deployment scale/operational autonomy justify it.</li>
 </ul>
 <h2>7.5 Module/package structure and dependency rules</h2>

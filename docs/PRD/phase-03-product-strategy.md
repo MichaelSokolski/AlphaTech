@@ -1,4 +1,4 @@
-# Phase 3 — Product Strategy
+# Phase 3 – Product Strategy
 
 ## Product vision
 

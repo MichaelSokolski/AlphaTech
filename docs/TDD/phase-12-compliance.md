@@ -1,4 +1,4 @@
-# Phase 12 — Compliance and Standards Applicability
+# Phase 12 – Compliance and Standards Applicability
 
 > This is a technical applicability register, not legal advice, a regulatory opinion, or a claim of certification. The product owner must obtain qualified counsel and compliance review based on actual service, customer, operator, jurisdiction, and contractual facts.
 

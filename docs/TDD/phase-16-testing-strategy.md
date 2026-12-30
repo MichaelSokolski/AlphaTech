@@ -1,4 +1,4 @@
-# Phase 16 — Testing Strategy
+# Phase 16 – Testing Strategy
 
 ## 16.1 Test objectives
 

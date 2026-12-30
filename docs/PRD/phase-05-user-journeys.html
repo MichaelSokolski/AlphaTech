@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10243a"><title>Phase 5 — User Journeys — AlphaTech Docs</title>
+<meta name="theme-color" content="#10243a"><title>Phase 5 – User Journeys – AlphaTech Docs</title>
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <style>
 :root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#233448;background:#f3f5f8;
@@ -37,29 +37,29 @@ footer{max-width:1280px;margin:0 auto;padding:4px 20px 34px;color:#7a8998;font-s
 <div class="layout"><aside aria-label="Documentation navigation"><a href="../index.html">Documentation home</a>
 <div class="group"><h2>Product Requirements</h2>
 <a href="README.html">Product Requirements Document (PRD)</a>
-<a href="phase-01-product-understanding.html">Phase 1 — Product Understanding</a>
-<a href="phase-02-clarifications.html">Phase 2 — Clarifying Questions and Decision Register</a>
-<a href="phase-03-product-strategy.html">Phase 3 — Product Strategy</a>
-<a href="phase-04-feature-specification.html">Phase 4 — Feature Specification</a>
-<a href="phase-05-user-journeys.html" aria-current="page">Phase 5 — User Journeys</a>
+<a href="phase-01-product-understanding.html">Phase 1 – Product Understanding</a>
+<a href="phase-02-clarifications.html">Phase 2 – Clarifying Questions and Decision Register</a>
+<a href="phase-03-product-strategy.html">Phase 3 – Product Strategy</a>
+<a href="phase-04-feature-specification.html">Phase 4 – Feature Specification</a>
+<a href="phase-05-user-journeys.html" aria-current="page">Phase 5 – User Journeys</a>
 </div>
 <div class="group"><h2>Technical Design</h2>
 <a href="../TDD/README.html">Technical Design Document (TDD)</a>
-<a href="../TDD/phase-07-system-architecture.html">Phase 7 — System Architecture</a>
-<a href="../TDD/phase-08-data-model.html">Phase 8 — Data Model and Persistence Design</a>
-<a href="../TDD/phase-09-integrations-analytics.html">Phase 9 — Integrations and Product Analytics</a>
-<a href="../TDD/phase-10-security-threat-model.html">Phase 10 — Security Architecture and Threat Model</a>
-<a href="../TDD/phase-11-data-governance.html">Phase 11 — Data Governance and Privacy</a>
-<a href="../TDD/phase-12-compliance.html">Phase 12 — Compliance and Standards Applicability</a>
-<a href="../TDD/phase-13-risk-register.html">Phase 13 — Architecture Risk Register</a>
-<a href="../TDD/phase-14-capacity-slos.html">Phase 14 — Scalability, Performance, and Capacity Plan</a>
-<a href="../TDD/phase-15-ai-lifecycle.html">Phase 15 — AI/ML Lifecycle</a>
-<a href="../TDD/phase-16-testing-strategy.html">Phase 16 — Testing Strategy</a>
-<a href="../TDD/phase-17-devops-blueprint.html">Phase 17 — DevOps Architecture and Delivery Blueprint</a>
+<a href="../TDD/phase-07-system-architecture.html">Phase 7 – System Architecture</a>
+<a href="../TDD/phase-08-data-model.html">Phase 8 – Data Model and Persistence Design</a>
+<a href="../TDD/phase-09-integrations-analytics.html">Phase 9 – Integrations and Product Analytics</a>
+<a href="../TDD/phase-10-security-threat-model.html">Phase 10 – Security Architecture and Threat Model</a>
+<a href="../TDD/phase-11-data-governance.html">Phase 11 – Data Governance and Privacy</a>
+<a href="../TDD/phase-12-compliance.html">Phase 12 – Compliance and Standards Applicability</a>
+<a href="../TDD/phase-13-risk-register.html">Phase 13 – Architecture Risk Register</a>
+<a href="../TDD/phase-14-capacity-slos.html">Phase 14 – Scalability, Performance, and Capacity Plan</a>
+<a href="../TDD/phase-15-ai-lifecycle.html">Phase 15 – AI/ML Lifecycle</a>
+<a href="../TDD/phase-16-testing-strategy.html">Phase 16 – Testing Strategy</a>
+<a href="../TDD/phase-17-devops-blueprint.html">Phase 17 – DevOps Architecture and Delivery Blueprint</a>
 </div></aside>
-<main><p class="meta">PRODUCT REQUIREMENTS &amp; TECHNICAL DESIGN · DETAILED DESIGN</p><h1>Phase 5 — User Journeys</h1>
+<main><p class="meta">PRODUCT REQUIREMENTS &amp; TECHNICAL DESIGN · DETAILED DESIGN</p><h1>Phase 5 – User Journeys</h1>
 <p>Journeys describe user actions, system decisions, persisted evidence, exit states, and failure recovery. Each journey assumes a current authenticated identity and server-derived scope. The service must not infer authorization from a family relationship or from a client-supplied resource identifier.</p>
-<h2>J-01 — Create a family workspace and grant access</h2>
+<h2>J-01 – Create a family workspace and grant access</h2>
 <p><strong>Actors:</strong> Tenant Administrator; optional second approver; invited staff/family user. <strong>Preconditions:</strong> Tenant active; admin MFA completed; role and invite policy configured. <strong>Trigger:</strong> Admin selects “Create family.”</p>
 <table><thead><tr><th>Step</th><th>User action</th><th>System behavior / evidence</th></tr></thead><tbody>
 <tr><td>1</td><td>Enter family display name, base currency, service owner, and required status</td><td>Validate Tenant authority, required fields, uniqueness policy, and permitted currency; create draft only</td></tr>
@@ -71,7 +71,7 @@ footer{max-width:1280px;margin:0 auto;padding:4px 20px 34px;color:#7a8998;font-s
 <tr><td>7</td><td>Activate workspace</td><td>Commit transaction; emit audit event; show completion and outstanding setup/data-quality tasks</td></tr>
 </tbody></table>
 <p><strong>Decision points:</strong> possible duplicate person/entity; incomplete identifier; conflicting ownership percentages; admin lacks required approval; invite already exists. <strong>Success exit:</strong> active Family workspace with explicit grants and a traceable setup history. <strong>Alternative exits:</strong> saved draft; pending second approval; rejected/expired invite. <strong>Failure behavior:</strong> invalid relationships remain draft and return field-level errors; transaction failure creates no partially active family; unauthorized user sees no family details.</p>
-<h2>J-02 — Import a source statement and approve records</h2>
+<h2>J-02 – Import a source statement and approve records</h2>
 <p><strong>Actors:</strong> Analyst; optionally a different authorized reviewer. <strong>Preconditions:</strong> Analyst has family-scoped import rights; format and file-size limits are published; source file is classified.</p>
 <ol>
 <li>Analyst selects a Family, source type, reporting period, and source institution.</li>
@@ -85,7 +85,7 @@ footer{max-width:1280px;margin:0 auto;padding:4px 20px 34px;color:#7a8998;font-s
 <li>Approved rows are committed in an idempotent transaction, linked to source and reviewer; failed rows retain explicit reasons.</li>
 </ol>
 <p><strong>Decision branches:</strong> supported vs unsupported format; scan pass vs malware; extraction confidence acceptable vs manual review; discrepancy below configured tolerance vs escalation; same file hash already imported vs duplicate job. <strong>Exit:</strong> <code>needs_mapping</code>, <code>needs_review</code>, <code>approved</code>, <code>rejected</code>, or <code>failed</code>, with explicit actor and timestamps. <strong>Failure recovery:</strong> retry only transient parser/provider errors; never re-run an approved import as a new write. If AI provider is down, continue manual mapping. If the DB commit fails, draft remains pending and retry uses idempotency key.</p>
-<h2>J-03 — Record an alternative-investment commitment and event</h2>
+<h2>J-03 – Record an alternative-investment commitment and event</h2>
 <p><strong>Actors:</strong> Investment Operations; reviewer for material changes. <strong>Preconditions:</strong> Family/Party, fund or product, currency, and source document exist or are created in the same governed workflow.</p>
 <ol>
 <li>Select fund/product and investor Party; verify explicit family scope and manager.</li>
@@ -97,7 +97,7 @@ footer{max-width:1280px;margin:0 auto;padding:4px 20px 34px;color:#7a8998;font-s
 <li>Calculation service updates called/uncalled commitment and cash-flow views using deterministic rules; reports show as-of and input provenance.</li>
 </ol>
 <p><strong>Edge cases:</strong> call exceeds remaining commitment; amendments increase/decrease commitment; event is cancelled; distribution is in a different currency; NAV is missing; same notice is uploaded twice. These are explicit exceptions, not silently coerced values. <strong>Exit:</strong> event is approved, rejected with reason, or awaiting review. No funds are transferred or subscribed through this workflow.</p>
-<h2>J-04 — Approve and deliver a periodic family report</h2>
+<h2>J-04 – Approve and deliver a periodic family report</h2>
 <p><strong>Actors:</strong> Relationship Manager; report approver; family viewer. <strong>Preconditions:</strong> reporting period/cutoff defined; family grants current; source/valuation freshness policy set.</p>
 <ol>
 <li>Operator selects family and reporting period; system resolves only approved, in-scope records.</li>
@@ -110,9 +110,9 @@ footer{max-width:1280px;margin:0 auto;padding:4px 20px 34px;color:#7a8998;font-s
 <li>Download/view endpoint checks grant and report scope at access time and logs access; link expires or is revoked.</li>
 </ol>
 <p><strong>Failure branches:</strong> calculation inconsistency stops publication; stale valuation creates a warning/hold based on approved policy; email vendor failure queues a retry and retains portal availability; expired link fails closed; revoked access applies before next retrieval.</p>
-<h2>J-05 — Share a document with an external professional</h2>
+<h2>J-05 – Share a document with an external professional</h2>
 <p>Authorized operator selects one document/version, a specific external identity, permitted actions, and expiration. System previews the effective policy, requires additional approval when policy dictates, sends a generic invite, and records open/download/revocation. External user cannot enumerate the Family, access linked neighboring records, or forward an evergreen bearer URL. Expiration and revocation are enforced by the application, not only by hiding the share control.</p>
-<h2>J-06 — Create and complete an operational task</h2>
+<h2>J-06 – Create and complete an operational task</h2>
 <p>Operator creates task with Family/resource reference, assignee, due date, sensitivity, and required approval role. Service validates both creator and assignee scope. Assignee updates status; transitions are logged with timestamp and actor. Overdue notification contains no financial detail. Closing a task does not itself approve underlying financial data unless the task is an explicit approval step.</p>
 <h2>Journey-level non-functional checks</h2>
 <ul>
