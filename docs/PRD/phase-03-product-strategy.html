@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243a"><title>Phase 3 — Product Strategy — AlphaTech Docs</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<style>
+:root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#233448;background:#f3f5f8;
+--navy:#10243a;--blue:#28618b;--gold:#c6a24b;--muted:#627286;--line:#e1e7ee;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;line-height:1.72}
+a{color:#235f89;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#153b5c}a:focus-visible{outline:3px solid #c6a24b;outline-offset:3px}
+.top{background:linear-gradient(115deg,#10243a,#173c5b);color:white;padding:18px max(24px,calc((100vw - 1200px)/2))}
+.brand{font-size:12px;letter-spacing:.12em;color:#e3c36f;font-weight:700}
+.top a{color:white;text-decoration:none}.layout{max-width:1280px;margin:26px auto;padding:0 20px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px}
+aside{align-self:start;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+aside h2{margin:3px 0 10px;color:var(--navy);font-size:14px}aside a{display:block;color:#46596d;text-decoration:none;padding:5px 8px;border-radius:6px;font-size:12px}
+aside a:hover{background:#f0f4f8}.group{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+main{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(22px,4vw,48px);box-shadow:0 14px 40px rgb(16 36 58 / 6%)}
+h1,h2,h3,h4{color:var(--navy);line-height:1.3}h1{font-size:clamp(28px,4vw,38px);margin:0 0 22px;padding-bottom:18px;border-bottom:2px solid #e8edf2}
+h2{font-size:24px;margin-top:36px;border-bottom:1px solid #e6ebf0;padding-bottom:8px}h3{font-size:18px;margin-top:28px}h4{font-size:15px}
+p,li{max-width:92ch}li{margin:5px 0}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;margin:18px 0;font-size:13px}
+th,td{border:1px solid #dfe6ed;padding:9px 11px;text-align:left;vertical-align:top}th{background:#f0f4f8;color:#173654}
+blockquote{margin:18px 0;padding:12px 18px;border-left:4px solid var(--gold);background:#faf7ed;color:#59491f}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;background:#f1f4f7;padding:2px 5px;border-radius:4px}
+pre{overflow:auto;padding:17px;border-radius:10px;background:#10243a;color:#e8eef5;line-height:1.55;font-size:12px}
+pre code{padding:0;background:transparent;color:inherit}.mermaid{overflow:auto;padding:16px;border:1px solid var(--line);border-radius:10px;background:#fbfcfd;text-align:center}
+.meta{margin:0 0 26px;color:var(--muted);font-size:13px}.navrow{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}
+footer{max-width:1280px;margin:0 auto;padding:4px 20px 34px;color:#7a8998;font-size:12px}
+@media(max-width:850px){.layout{grid-template-columns:1fr;margin-top:14px}aside{position:static;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}aside h2{grid-column:1/-1}.group{margin:0;padding:8px;border:0}}
+@media(max-width:520px){.top{padding:14px 18px}.layout{padding:0 10px;gap:12px}aside{grid-template-columns:1fr 1fr;padding:10px}main{padding:20px 16px}h2{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><a href="../index.html"><span class="brand">ALPHATECH · FAMILY OFFICE</span></a></header>
+<div class="layout"><aside aria-label="Documentation navigation"><a href="../index.html">Documentation home</a>
+<div class="group"><h2>Product Requirements</h2>
+<a href="README.html">Product Requirements Document (PRD)</a>
+<a href="phase-01-product-understanding.html">Phase 1 — Product Understanding</a>
+<a href="phase-02-clarifications.html">Phase 2 — Clarifying Questions and Decision Register</a>
+<a href="phase-03-product-strategy.html" aria-current="page">Phase 3 — Product Strategy</a>
+<a href="phase-04-feature-specification.html">Phase 4 — Feature Specification</a>
+<a href="phase-05-user-journeys.html">Phase 5 — User Journeys</a>
+</div>
+<div class="group"><h2>Technical Design</h2>
+<a href="../TDD/README.html">Technical Design Document (TDD)</a>
+<a href="../TDD/phase-07-system-architecture.html">Phase 7 — System Architecture</a>
+<a href="../TDD/phase-08-data-model.html">Phase 8 — Data Model and Persistence Design</a>
+<a href="../TDD/phase-09-integrations-analytics.html">Phase 9 — Integrations and Product Analytics</a>
+<a href="../TDD/phase-10-security-threat-model.html">Phase 10 — Security Architecture and Threat Model</a>
+<a href="../TDD/phase-11-data-governance.html">Phase 11 — Data Governance and Privacy</a>
+<a href="../TDD/phase-12-compliance.html">Phase 12 — Compliance and Standards Applicability</a>
+<a href="../TDD/phase-13-risk-register.html">Phase 13 — Architecture Risk Register</a>
+<a href="../TDD/phase-14-capacity-slos.html">Phase 14 — Scalability, Performance, and Capacity Plan</a>
+<a href="../TDD/phase-15-ai-lifecycle.html">Phase 15 — AI/ML Lifecycle</a>
+<a href="../TDD/phase-16-testing-strategy.html">Phase 16 — Testing Strategy</a>
+<a href="../TDD/phase-17-devops-blueprint.html">Phase 17 — DevOps Architecture and Delivery Blueprint</a>
+</div></aside>
+<main><p class="meta">PRODUCT REQUIREMENTS &amp; TECHNICAL DESIGN · DETAILED DESIGN</p><h1>Phase 3 — Product Strategy</h1>
+<h2>Product vision</h2>
+<p>Build the trusted operational record and workflow layer for family wealth administration: a small professional team can maintain a source-linked, permission-aware view of complex family assets and service work without creating a separate spreadsheet system for every reporting cycle.</p>
+<h2>Value proposition</h2>
+<p>AlphaTech combines:</p>
+<ol>
+<li><strong>One multi-asset operational register</strong> across public markets, cash, real estate, pensions/study funds, digital assets, private companies, private credit, buyout/venture funds, and SPV-held positions.</li>
+<li><strong>A family-aware access model</strong> that treats legal title, economic interest, and view rights independently.</li>
+<li><strong>Evidence-first operations:</strong> source files, valuation dates, analyst review, corrections, approvals, and report snapshots remain traceable.</li>
+<li><strong>Human-supervised automation:</strong> controlled extraction assists repetitive document work while people remain accountable for accepted financial facts.</li>
+<li><strong>A lean entry path:</strong> start with manual/file intake and a narrow pilot, then add integrations and operator-scale features after real usage is measured.</li>
+</ol>
+<p>The distinction is not “AI replaces the Family Office.” The product aims to make the operational record and repeatable process better controlled; investment judgment, legal interpretation, and regulated decisions remain with appropriately qualified people.</p>
+<h2>Target segments and jobs-to-be-done</h2>
+<table><thead><tr><th>Segment</th><th>Trigger / job</th><th>Initial product fit</th><th>Not promised</th></tr></thead><tbody>
+<tr><td>Single Family Office</td><td>Consolidate multi-entity wealth after a liquidity event or generational transition</td><td>Family structure, holdings, evidence, commitments, reporting</td><td>Replacing the bank, accountant, or investment adviser</td></tr>
+<tr><td>Small Multi-Family Office</td><td>Serve several families using shared operational workflows</td><td>Tenant/family isolation, templates, assigned relationship managers</td><td>Unlimited scale or self-service SaaS in the pilot</td></tr>
+<tr><td>Virtual Family Office</td><td>Offer tiered shared services to smaller households</td><td>Potential later service model if legal and operational perimeter is approved</td><td>Pooling investors or creating eligibility through software</td></tr>
+<tr><td>Investment access operator</td><td>Organize opportunity information and onboarding evidence</td><td>Future workflow capability after distribution/licensing review</td><td>Marketplace, fundraising, custody, subscriptions, or money collection by default</td></tr>
+</tbody></table>
+<h2>Positioning and alternatives</h2>
+<p>The product occupies the operating and evidence layer between households and their existing institutions. Common alternatives include spreadsheets and shared drives, custodian portals, specialist family-office products, fund administrator portals, portfolio accounting systems, and custom consulting tools. The supplied market/product comparison in the prototype is not a verified competitive study. Before making comparative, pricing, or performance claims, conduct current buyer interviews and evidence-based vendor evaluation.</p>
+<h2>Strategic principles</h2>
+<ul>
+<li>Product-first and reusable, not a bespoke one-client spreadsheet replacement.</li>
+<li>Tenant-ready data boundaries from the beginning, even if the pilot uses one Tenant.</li>
+<li>Modular domain design with explicit ownership; avoid premature microservices.</li>
+<li>Integration-first at the boundary, but do not make integration availability a prerequisite for the first useful workflow.</li>
+<li>Deterministic calculations; AI only for bounded, inspectable assistance.</li>
+<li>Human approval for uncertain or material records and all report publication.</li>
+<li>Auditability and source lineage are product capabilities, not optional compliance add-ons.</li>
+<li>“Document all asset classes” means register them with evidence; it does not imply live connectivity or active asset management.</li>
+</ul>
+<h2>Business goals and strategic sequence</h2>
+<h3>Pilot objectives</h3>
+<ol>
+<li>Validate that operators can establish a family record and maintain representative financial records without re-keying data for each report.</li>
+<li>Demonstrate isolation between families and users through adversarial access tests.</li>
+<li>Measure the effort required for file intake, reconciliation, report preparation, and corrections.</li>
+<li>Determine whether AI extraction improves operator throughput after review effort is counted.</li>
+<li>Establish the data model, audit, and operating controls needed for a future multi-family service.</li>
+</ol>
+<h3>Expansion hypotheses</h3>
+<p>After a successful pilot, test in sequence: repeated workflows across more families; selected fund/bank connectors; client portal depth; reporting templates; controlled analytics; then SaaS/white-label or investment-access workflows only after commercial and regulatory validation.</p>
+<h2>KPI specification</h2>
+<table><thead><tr><th>KPI</th><th>Definition</th><th>Instrumentation / source</th><th>Baseline and pilot target</th></tr></thead><tbody>
+<tr><td>Pilot adoption</td><td>Distinct weeks with at least one completed in-scope workflow by an assigned operator</td><td>Workflow events and roster</td><td>Baseline and numeric goal approved before pilot</td></tr>
+<tr><td>Required-field completeness</td><td>Required fields with a validated value or explicit missing-data disposition ÷ required fields</td><td>Data-quality query by family and asset class</td><td>Source initiation document suggests ≥90%; validate field set and denominator at Discovery</td></tr>
+<tr><td>Reconciliation resolution</td><td>Material source-to-ledger discrepancies resolved or explicitly accepted ÷ discrepancies identified</td><td>Reconciliation cases</td><td>Establish from sample files</td></tr>
+<tr><td>Report labor reduction</td><td>Change in median hands-on operator minutes per approved report against baseline</td><td>Time study; exclude machine wait and show both</td><td>Agree a meaningful target before pilot</td></tr>
+<tr><td>Report cycle time</td><td>Time from period close/cutoff to approved report publication</td><td>Report lifecycle timestamps</td><td>Set after workflow sample</td></tr>
+<tr><td>AI correction rate</td><td>Candidate fields edited/rejected ÷ candidate fields reviewed, by criticality and document type</td><td>Review events; no raw document in analytics</td><td>No universal target; critical-field tolerance and pilot threshold require approval</td></tr>
+<tr><td>Provenance coverage</td><td>Approved material values linked to source/effective date/reviewer ÷ approved material values</td><td>Data lineage audit</td><td>Target defined with reporting owner</td></tr>
+<tr><td>Access-control quality</td><td>Unauthorized test cases denied and zero cross-family disclosure defects</td><td>CI security suite and penetration test</td><td>100% of in-scope negative tests pass; zero open critical isolation defects</td></tr>
+<tr><td>User confidence</td><td>Structured satisfaction score and qualitative issue themes</td><td>Post-pilot survey/interviews</td><td>Instrument and threshold approved before pilot</td></tr>
+</tbody></table>
+<p>Do not present activity volume alone as product value. Metrics must be segmented by asset class, import path, user role, and confidence where possible, with privacy-preserving aggregation.</p>
+<h2>Scope and guardrails</h2>
+<p><strong>MVP:</strong> one operator Tenant; deliberately small family cohort; identity/MFA; family/person/entity and separate ownership/access relations; all required asset classes through controlled manual/file capture; private investments and operational events; document vault; tasks; audit; deterministic reports; analyst-reviewed AI only when approved.</p>
+<p><strong>Explicit exclusions:</strong> custody, execution, money transfer, fund/SPV administration, tax calculation, autonomous investment advice, eligibility decisions, unrestricted bank feeds, AI agents, advanced data warehouse, native mobile, billing/self-service onboarding, unvalidated predictive risk/return recommendations.</p>
+<h2>Strategy risks and response</h2>
+<ul>
+<li><strong>Overclaiming versus current maturity:</strong> distinguish one-pager vision, mockup, pilot scope, and deployed capability in all customer materials.</li>
+<li><strong>Scope pressure from broad asset coverage:</strong> support asset registration without claiming specialized servicing, live price coverage, or complete accounting semantics.</li>
+<li><strong>Automation bias:</strong> show source locations, draft state, confidence and reviewer; track correction burden.</li>
+<li><strong>Pilot data is not representative:</strong> sample actual redacted documents and household structures before locking schema and thresholds.</li>
+<li><strong>Regulatory ambiguity:</strong> treat counsel's service-perimeter approval as a launch prerequisite; software does not confer investor status.</li>
+</ul>
+<nav class="navrow" aria-label="Document navigation"><a href="../index.html">← Documentation home</a><a href="phase-03-product-strategy.md">Markdown source</a></nav></main></div>
+<footer>AlphaTech Family Office · Design proposal; unresolved decisions remain subject to approval.</footer>
+</body></html>
