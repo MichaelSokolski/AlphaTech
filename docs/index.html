@@ -75,7 +75,9 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
       margin-bottom: 26px;
       color: #e3c36f;
       font-size: 12px;
@@ -409,12 +411,13 @@
 <body>
   <div class="page">
     <header class="hero">
-      <div class="brand" aria-label="AlphaTech">
-        <a class="brand" href="/AlphaTech/">
-          <img src="/AlphaTech/logo.png" alt="AlphaTech" style="height:36px;width:auto;display:block;">
-        </a>
-        <span>ALPHATECH</span>
-      </div>
+      <a class="brand" href="/AlphaTech/" aria-label="AlphaTech">
+        <img src="/AlphaTech/logo.png" alt="AlphaTech" style="height:36px;width:auto;display:block;flex-shrink:0;">
+        <span class="brand-text">
+          <strong>AlphaTech</strong>
+          <small>Family Office Platform</small>
+        </span>
+      </a>
       <p class="eyebrow">FAMILY OFFICE PLATFORM · PRODUCT &amp; ENGINEERING</p>
       <h1>Product &amp; Technical Design</h1>
       <p class="intro">Detailed planning artifacts for AlphaTech Family Office, from product intent and user workflows to the proposed technical architecture.</p>
