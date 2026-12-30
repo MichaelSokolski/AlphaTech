@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243a"><title>Phase 12 — Compliance and Standards Applicability — AlphaTech Docs</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<style>
+:root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#233448;background:#f3f5f8;
+--navy:#10243a;--blue:#28618b;--gold:#c6a24b;--muted:#627286;--line:#e1e7ee;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;line-height:1.72}
+a{color:#235f89;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#153b5c}a:focus-visible{outline:3px solid #c6a24b;outline-offset:3px}
+.top{background:linear-gradient(115deg,#10243a,#173c5b);color:white;padding:18px max(24px,calc((100vw - 1200px)/2))}
+.brand{font-size:12px;letter-spacing:.12em;color:#e3c36f;font-weight:700}
+.top a{color:white;text-decoration:none}.layout{max-width:1280px;margin:26px auto;padding:0 20px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px}
+aside{align-self:start;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+aside h2{margin:3px 0 10px;color:var(--navy);font-size:14px}aside a{display:block;color:#46596d;text-decoration:none;padding:5px 8px;border-radius:6px;font-size:12px}
+aside a:hover{background:#f0f4f8}.group{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+main{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(22px,4vw,48px);box-shadow:0 14px 40px rgb(16 36 58 / 6%)}
+h1,h2,h3,h4{color:var(--navy);line-height:1.3}h1{font-size:clamp(28px,4vw,38px);margin:0 0 22px;padding-bottom:18px;border-bottom:2px solid #e8edf2}
+h2{font-size:24px;margin-top:36px;border-bottom:1px solid #e6ebf0;padding-bottom:8px}h3{font-size:18px;margin-top:28px}h4{font-size:15px}
+p,li{max-width:92ch}li{margin:5px 0}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;margin:18px 0;font-size:13px}
+th,td{border:1px solid #dfe6ed;padding:9px 11px;text-align:left;vertical-align:top}th{background:#f0f4f8;color:#173654}
+blockquote{margin:18px 0;padding:12px 18px;border-left:4px solid var(--gold);background:#faf7ed;color:#59491f}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;background:#f1f4f7;padding:2px 5px;border-radius:4px}
+pre{overflow:auto;padding:17px;border-radius:10px;background:#10243a;color:#e8eef5;line-height:1.55;font-size:12px}
+pre code{padding:0;background:transparent;color:inherit}.mermaid{overflow:auto;padding:16px;border:1px solid var(--line);border-radius:10px;background:#fbfcfd;text-align:center}
+.meta{margin:0 0 26px;color:var(--muted);font-size:13px}.navrow{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}
+footer{max-width:1280px;margin:0 auto;padding:4px 20px 34px;color:#7a8998;font-size:12px}
+@media(max-width:850px){.layout{grid-template-columns:1fr;margin-top:14px}aside{position:static;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}aside h2{grid-column:1/-1}.group{margin:0;padding:8px;border:0}}
+@media(max-width:520px){.top{padding:14px 18px}.layout{padding:0 10px;gap:12px}aside{grid-template-columns:1fr 1fr;padding:10px}main{padding:20px 16px}h2{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><a href="../index.html"><span class="brand">ALPHATECH · FAMILY OFFICE</span></a></header>
+<div class="layout"><aside aria-label="Documentation navigation"><a href="../index.html">Documentation home</a>
+<div class="group"><h2>Product Requirements</h2>
+<a href="../PRD/README.html">Product Requirements Document (PRD)</a>
+<a href="../PRD/phase-01-product-understanding.html">Phase 1 — Product Understanding</a>
+<a href="../PRD/phase-02-clarifications.html">Phase 2 — Clarifying Questions and Decision Register</a>
+<a href="../PRD/phase-03-product-strategy.html">Phase 3 — Product Strategy</a>
+<a href="../PRD/phase-04-feature-specification.html">Phase 4 — Feature Specification</a>
+<a href="../PRD/phase-05-user-journeys.html">Phase 5 — User Journeys</a>
+</div>
+<div class="group"><h2>Technical Design</h2>
+<a href="README.html">Technical Design Document (TDD)</a>
+<a href="phase-07-system-architecture.html">Phase 7 — System Architecture</a>
+<a href="phase-08-data-model.html">Phase 8 — Data Model and Persistence Design</a>
+<a href="phase-09-integrations-analytics.html">Phase 9 — Integrations and Product Analytics</a>
+<a href="phase-10-security-threat-model.html">Phase 10 — Security Architecture and Threat Model</a>
+<a href="phase-11-data-governance.html">Phase 11 — Data Governance and Privacy</a>
+<a href="phase-12-compliance.html" aria-current="page">Phase 12 — Compliance and Standards Applicability</a>
+<a href="phase-13-risk-register.html">Phase 13 — Architecture Risk Register</a>
+<a href="phase-14-capacity-slos.html">Phase 14 — Scalability, Performance, and Capacity Plan</a>
+<a href="phase-15-ai-lifecycle.html">Phase 15 — AI/ML Lifecycle</a>
+<a href="phase-16-testing-strategy.html">Phase 16 — Testing Strategy</a>
+<a href="phase-17-devops-blueprint.html">Phase 17 — DevOps Architecture and Delivery Blueprint</a>
+</div></aside>
+<main><p class="meta">PRODUCT REQUIREMENTS &amp; TECHNICAL DESIGN · DETAILED DESIGN</p><h1>Phase 12 — Compliance and Standards Applicability</h1>
+<blockquote>This is a technical applicability register, not legal advice, a regulatory opinion, or a claim of certification. The product owner must obtain qualified counsel and compliance review based on actual service, customer, operator, jurisdiction, and contractual facts.</blockquote>
+<h2>12.1 Known context and unresolved applicability</h2>
+<p>The source material is Hebrew-language and discusses an Israeli pilot, but the location of each operator, family, data subject, hosting region, and investment activity has not been confirmed. Software functionality alone does not determine legal status. Confirm whether the operator provides investment advice, marketing, solicitation, portfolio management, suitability, eligibility assessment, fund/feeder/SPV activity, pooled investment, or compensation tied to AUM/fundraising.</p>
+<h2>12.2 Applicability matrix</h2>
+<table><thead><tr><th>Requirement area</th><th>Current assessment</th><th>Product/engineering treatment</th><th>Approval evidence before live data</th></tr></thead><tbody>
+<tr><td>Israel privacy law, including Privacy Protection Law and Amendment 13</td><td>Potentially applicable; scope and roles unconfirmed</td><td>Data map, minimization, access controls, retention, rights and incident workflow, transfer review, vendor contracts</td><td>Written local counsel assessment and signed control/role matrix</td></tr>
+<tr><td>Israeli securities/investment regulation</td><td>Applicability depends on services, marketing, decisions, customer type, and compensation</td><td>Keep product to recordkeeping/workflow by default; maintain human sign-off and audit; no automated eligibility/advice</td><td>Counsel/compliance perimeter memo and approved customer-facing disclosures</td></tr>
+<tr><td>GDPR / UK GDPR</td><td>Conditional on territorial/processing criteria</td><td>Lawful basis, rights, DPA, processor terms, transfer safeguards, retention</td><td>Jurisdiction-specific applicability decision</td></tr>
+<tr><td>CCPA/CPRA and other privacy regimes</td><td>Conditional on entity/customer scope</td><td>Notice, rights, service-provider contract and data-use limits if applicable</td><td>Counsel review per market</td></tr>
+<tr><td>WCAG 2.2 AA</td><td>Product design target; statutory/contractual obligation unconfirmed</td><td>Keyboard, semantic structure, contrast, screen-reader, zoom/reflow and test evidence</td><td>Confirm applicable accessibility laws/contracts; accessibility audit</td></tr>
+<tr><td>PCI DSS</td><td>Not applicable to current scope if no cardholder data/payment flow</td><td>Do not accept or store card data; revisit if billing/payments enter scope</td><td>Product scope confirmation</td></tr>
+<tr><td>HIPAA</td><td>Not applicable on current known scope; no PHI planned</td><td>Exclude health data from collection; revisit if product scope changes</td><td>Data inventory confirmation</td></tr>
+<tr><td>ISO 27001 / SOC 2</td><td>No certification or attestation is claimed</td><td>Use selected control objectives as engineering guidance; do not market certification</td><td>Contractual demand and formal audit scope if pursued</td></tr>
+<tr><td>E-signature and record retention</td><td>Conditional on future workflow and jurisdiction</td><td>Preserve signed artifact, integrity/hash, signer evidence and timestamps if integrated</td><td>Legal review of provider and signature validity</td></tr>
+<tr><td>Data residency/cross-border transfer</td><td>Open</td><td>Select cloud/provider region only after data map, subprocessor, transfer, support-access review</td><td>Written privacy/legal and procurement approval</td></tr>
+</tbody></table>
+<h2>12.3 Engineering control mapping</h2>
+<ul>
+<li><strong>Privacy and records:</strong> Phase 11 data inventory, purpose, access, retention, export/deletion and vendor handling.</li>
+<li><strong>Security:</strong> Phase 10 identity, authorization, encryption, audit, secure development, incident handling, and penetration testing.</li>
+<li><strong>Accessibility:</strong> PRD Phase 6 requirements and Phase 16 automated/manual tests.</li>
+<li><strong>Financial-services boundary:</strong> feature gating, human decision record, scope language, and no money-movement capabilities.</li>
+<li><strong>Customer evidence:</strong> retain policy version, operator approval, reviewer identity, report snapshot, data sources and timestamps.</li>
+</ul>
+<p>These controls provide technical support and evidence; they do not establish compliance by themselves.</p>
+<h2>12.4 Required legal/compliance outputs</h2>
+<p>Before pilot data: (1) service and licensing perimeter; (2) controller/processor and customer contract model; (3) privacy notice and DPA; (4) data retention/deletion and legal hold; (5) region/subprocessor/transfer decision; (6) breach notification and rights-response workflow; (7) vendor/AI review; (8) approved claims/disclosures for risk analytics and forecasts; and (9) accessibility applicability and remediation plan.</p>
+<h2>12.5 Change triggers</h2>
+<p>Re-open compliance review when adding investment distribution, suitability, recommendation, onboarding/KYC, investor pooling, SPVs, fees tied to assets/fundraising, a new jurisdiction, a new data category, external AI, payment, family sharing expansion, or a new identity/document vendor.</p>
+<nav class="navrow" aria-label="Document navigation"><a href="../index.html">← Documentation home</a><a href="phase-12-compliance.md">Markdown source</a></nav></main></div>
+<footer>AlphaTech Family Office · Design proposal; unresolved decisions remain subject to approval.</footer>
+</body></html>

@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="he" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10243a">
-  <meta name="description" content="תיעוד תוצרי תכנון המוצר והארכיטקטורה של AlphaTech Family Office.">
+  <meta name="description" content="Detailed product and technical design documents for AlphaTech Family Office.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2310243a'/%3E%3Ctext x='20' y='27' text-anchor='middle' font-family='Arial' font-size='24' font-weight='700' fill='%23e3c36f'%3EA%3C/text%3E%3C/svg%3E">
-  <title>AlphaTech Family Office — תיעוד מוצר וטכנולוגיה</title>
+  <title>AlphaTech Family Office — Product &amp; Technical Design</title>
   <style>
     :root {
       color-scheme: light;
-      font-family: Heebo, Arial, sans-serif;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
       color: #1b2a38;
       background: #f3f5f7;
       font-synthesis: none;
@@ -173,14 +173,60 @@
       align-items: stretch;
     }
 
+    .prd-column {
+      display: grid;
+      min-height: 0;
+      grid-template-rows: 180px minmax(0, 1fr);
+      gap: 14px;
+    }
+
     .stage-card {
-      align-self: start;
+      height: 100%;
+      align-self: stretch;
       overflow: hidden;
       border: 1px solid var(--line);
       border-radius: 16px;
       background: var(--surface);
       box-shadow: 0 8px 24px rgb(16 36 58 / 4%);
     }
+
+    .onepager-card {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      gap: 19px;
+      padding: 12px 18px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(110deg, #fff, #f8fafc);
+      box-shadow: 0 8px 24px rgb(16 36 58 / 4%);
+    }
+
+    .onepager-preview {
+      display: flex;
+      height: 100%;
+      flex: 0 0 auto;
+      align-items: center;
+    }
+
+    .onepager-preview img {
+      display: block;
+      max-width: 108px;
+      max-height: 154px;
+      border: 1px solid #dfe4e9;
+      border-radius: 3px;
+      background: #fff;
+      box-shadow: 0 5px 14px rgb(16 36 58 / 16%);
+      object-fit: contain;
+    }
+
+    .onepager-copy { min-width: 0; }
+    .onepager-copy .eyebrow { margin: 0 0 3px; color: #8a6c27; font-size: 10px; font-weight: 700; letter-spacing: .1em; }
+    .onepager-copy h2 { margin: 0; color: var(--navy); font-size: 16px; }
+    .onepager-copy p { margin: 3px 0 0; color: var(--muted); font-size: 11px; line-height: 1.45; }
+    .onepager-copy a { color: var(--blue); font-size: 11px; font-weight: 650; text-decoration: none; }
+    .onepager-copy a:hover { text-decoration: underline; }
 
     .card-head {
       display: flex;
@@ -239,7 +285,7 @@
     .phase-link:hover {
       color: var(--navy);
       background: #f1f5f8;
-      transform: translateX(-2px);
+      transform: translateX(2px);
     }
 
     .phase-number {
@@ -271,7 +317,7 @@
 
     .phase-link:hover .arrow {
       color: var(--blue);
-      transform: translateX(-3px);
+      transform: translateX(3px);
     }
 
     .phase-link.prototype {
@@ -335,6 +381,8 @@
       .hero::after { left: -170px; }
       .brand { margin-bottom: 21px; }
       .stage-grid { grid-template-columns: 1fr; gap: 14px; }
+      .prd-column { grid-template-rows: 180px auto; }
+      .prd-column .stage-card { height: auto; }
       .section-heading { align-items: start; flex-direction: column; gap: 2px; margin-top: 26px; }
     }
 
@@ -366,24 +414,36 @@
         <span>ALPHATECH</span>
       </div>
       <p class="eyebrow">FAMILY OFFICE PLATFORM · PRODUCT &amp; ENGINEERING</p>
-      <h1>תיעוד מוצר וטכנולוגיה</h1>
-      <p class="intro">תוצרי התכנון של פלטפורמת AlphaTech Family Office — מחזון המוצר ועד לארכיטקטורה הטכנית.</p>
-      <div class="hero-meta" aria-label="סטטוס התיעוד">
+      <h1>Product &amp; Technical Design</h1>
+      <p class="intro">Detailed planning artifacts for AlphaTech Family Office, from product intent and user workflows to the proposed technical architecture.</p>
+      <div class="hero-meta" aria-label="Documentation status">
         <span class="meta-chip"><span class="meta-dot" aria-hidden="true"></span>Stage 1 · Product &amp; UX</span>
         <span class="meta-chip"><span class="meta-dot" aria-hidden="true"></span>Stage 2 · Architecture</span>
-        <span class="meta-chip">החלטות פתוחות מסומנות במסמכים</span>
+        <span class="meta-chip">Open decisions are marked in each document</span>
       </div>
     </header>
 
     <main>
       <div class="section-heading">
         <div>
-          <h2>ספריית התוצרים</h2>
-          <p>בחרו שלב או Phase כדי לפתוח את מסמך התכנון הרלוונטי.</p>
+          <h2>Design deliverables</h2>
+          <p>Select a phase to open its detailed design document in the browser.</p>
         </div>
       </div>
 
       <div class="stage-grid">
+        <div class="prd-column">
+          <section class="onepager-card" aria-labelledby="onepager-heading">
+            <div class="onepager-preview">
+              <img src="assets/investor-one-pager-thumbnail.png" alt="Thumbnail preview of the confidential AlphaTech Family Office investor one-pager">
+            </div>
+            <div class="onepager-copy">
+              <p class="eyebrow">INVESTOR OVERVIEW</p>
+              <h2 id="onepager-heading">Investor One-Pager</h2>
+              <p>Confidential source document. This thumbnail preview is published with owner authorization; the source PDF is not included.</p>
+            </div>
+          </section>
+
         <section class="stage-card" aria-labelledby="prd-heading">
           <div class="card-head">
             <span class="stage-icon" aria-hidden="true">
@@ -394,18 +454,19 @@
             </span>
             <div>
               <h3 id="prd-heading">PRD <span lang="en">— Product Requirements</span></h3>
-              <p>שלב 1 · מה בונים ולמה</p>
+              <p>Stage 1 · What to build and why</p>
             </div>
           </div>
-          <nav class="phase-list" aria-label="תוצרי PRD">
-            <a class="phase-link" href="PRD/phase-01-product-understanding.md"><span class="phase-number">01</span><span class="phase-name">הבנת המוצר</span><span class="arrow" aria-hidden="true">←</span></a>
-            <a class="phase-link" href="PRD/phase-02-clarifications.md"><span class="phase-number">02</span><span class="phase-name">שאלות והחלטות פתוחות</span><span class="arrow" aria-hidden="true">←</span></a>
-            <a class="phase-link" href="PRD/phase-03-product-strategy.md"><span class="phase-number">03</span><span class="phase-name">אסטרטגיית מוצר</span><span class="arrow" aria-hidden="true">←</span></a>
-            <a class="phase-link" href="PRD/phase-04-feature-specification.md"><span class="phase-number">04</span><span class="phase-name">מפרט תכונות</span><span class="arrow" aria-hidden="true">←</span></a>
-            <a class="phase-link" href="PRD/phase-05-user-journeys.md"><span class="phase-number">05</span><span class="phase-name">מסעות משתמש</span><span class="arrow" aria-hidden="true">←</span></a>
-            <a class="phase-link prototype" href="../mockup.html"><span class="phase-number">06</span><span class="phase-name">UI/UX (אבטיפוס: mockup.html)</span><span class="arrow" aria-hidden="true">←</span></a>
+          <nav class="phase-list" aria-label="PRD deliverables">
+            <a class="phase-link" href="PRD/phase-01-product-understanding.html"><span class="phase-number">01</span><span class="phase-name">Product Understanding</span><span class="arrow" aria-hidden="true">→</span></a>
+            <a class="phase-link" href="PRD/phase-02-clarifications.html"><span class="phase-number">02</span><span class="phase-name">Clarifications &amp; Open Decisions</span><span class="arrow" aria-hidden="true">→</span></a>
+            <a class="phase-link" href="PRD/phase-03-product-strategy.html"><span class="phase-number">03</span><span class="phase-name">Product Strategy</span><span class="arrow" aria-hidden="true">→</span></a>
+            <a class="phase-link" href="PRD/phase-04-feature-specification.html"><span class="phase-number">04</span><span class="phase-name">Feature Specification</span><span class="arrow" aria-hidden="true">→</span></a>
+            <a class="phase-link" href="PRD/phase-05-user-journeys.html"><span class="phase-number">05</span><span class="phase-name">User Journeys</span><span class="arrow" aria-hidden="true">→</span></a>
+            <a class="phase-link prototype" href="../mockup.html"><span class="phase-number">06</span><span class="phase-name">UI/UX (Prototype: mockup.html)</span><span class="arrow" aria-hidden="true">→</span></a>
           </nav>
         </section>
+        </div>
 
         <section class="stage-card" aria-labelledby="tdd-heading">
           <div class="card-head">
@@ -417,21 +478,21 @@
             </span>
             <div>
               <h3 id="tdd-heading">TDD <span lang="en">— Technical Design</span></h3>
-              <p>שלב 2 · איך המערכת מתוכננת</p>
+              <p>Stage 2 · How the system is designed</p>
             </div>
           </div>
-          <nav class="phase-list" aria-label="תוצרי TDD">
-            <a class="phase-link" href="TDD/phase-07-system-architecture.md"><span class="phase-number">07</span><span class="phase-name">ארכיטקטורת מערכת</span><span class="arrow" aria-hidden="true">←</span></a>
-            <div class="phase-link"><a class="phase-number" href="TDD/phase-08-data-model.md" aria-label="Phase 8 — מודל נתונים">08</a><span class="phase-name"><a href="TDD/phase-08-data-model.md">מודל נתונים</a> (<a href="https://michaelsokolski.github.io/AlphaTech/datamodel">תרשים</a>)</span><span class="arrow" aria-hidden="true">←</span></div>
-            <a class="phase-link" href="TDD/phase-09-integrations-analytics.md"><span class="phase-number">09</span><span class="phase-name">אינטגרציות ואנליטיקה</span><span class="arrow" aria-hidden="true">←</span></a>
-            <a class="phase-link" href="TDD/phase-10-security-threat-model.md"><span class="phase-number">10</span><span class="phase-name">אבטחה ומודל איומים</span><span class="arrow" aria-hidden="true">←</span></a>
-            <a class="phase-link" href="TDD/phase-11-data-governance.md"><span class="phase-number">11</span><span class="phase-name">ממשל נתונים ופרטיות</span><span class="arrow" aria-hidden="true">←</span></a>
-            <a class="phase-link" href="TDD/phase-12-compliance.md"><span class="phase-number">12</span><span class="phase-name">ציות ותקנים</span><span class="arrow" aria-hidden="true">←</span></a>
-            <a class="phase-link" href="TDD/phase-13-risk-register.md"><span class="phase-number">13</span><span class="phase-name">מרשם סיכונים</span><span class="arrow" aria-hidden="true">←</span></a>
-            <a class="phase-link" href="TDD/phase-14-capacity-slos.md"><span class="phase-number">14</span><span class="phase-name">קיבולת ו-SLO</span><span class="arrow" aria-hidden="true">←</span></a>
-            <a class="phase-link" href="TDD/phase-15-ai-lifecycle.md"><span class="phase-number">15</span><span class="phase-name">מחזור חיי AI</span><span class="arrow" aria-hidden="true">←</span></a>
-            <a class="phase-link" href="TDD/phase-16-testing-strategy.md"><span class="phase-number">16</span><span class="phase-name">אסטרטגיית בדיקות</span><span class="arrow" aria-hidden="true">←</span></a>
-            <a class="phase-link" href="TDD/phase-17-devops-blueprint.md"><span class="phase-number">17</span><span class="phase-name">תכנון DevOps</span><span class="arrow" aria-hidden="true">←</span></a>
+          <nav class="phase-list" aria-label="TDD deliverables">
+            <a class="phase-link" href="TDD/phase-07-system-architecture.html"><span class="phase-number">07</span><span class="phase-name">System Architecture</span><span class="arrow" aria-hidden="true">→</span></a>
+            <div class="phase-link"><a class="phase-number" href="TDD/phase-08-data-model.html" aria-label="Phase 8 — Data Model">08</a><span class="phase-name"><a href="TDD/phase-08-data-model.html">Data Model</a> (<a href="https://michaelsokolski.github.io/AlphaTech/datamodel" target="_blank" rel="noopener noreferrer"><strong>Interactive Diagram</strong></a>)</span><span class="arrow" aria-hidden="true">→</span></div>
+            <a class="phase-link" href="TDD/phase-09-integrations-analytics.html"><span class="phase-number">09</span><span class="phase-name">Integrations &amp; Analytics</span><span class="arrow" aria-hidden="true">→</span></a>
+            <a class="phase-link" href="TDD/phase-10-security-threat-model.html"><span class="phase-number">10</span><span class="phase-name">Security &amp; Threat Model</span><span class="arrow" aria-hidden="true">→</span></a>
+            <a class="phase-link" href="TDD/phase-11-data-governance.html"><span class="phase-number">11</span><span class="phase-name">Data Governance &amp; Privacy</span><span class="arrow" aria-hidden="true">→</span></a>
+            <a class="phase-link" href="TDD/phase-12-compliance.html"><span class="phase-number">12</span><span class="phase-name">Compliance</span><span class="arrow" aria-hidden="true">→</span></a>
+            <a class="phase-link" href="TDD/phase-13-risk-register.html"><span class="phase-number">13</span><span class="phase-name">Risk Register</span><span class="arrow" aria-hidden="true">→</span></a>
+            <a class="phase-link" href="TDD/phase-14-capacity-slos.html"><span class="phase-number">14</span><span class="phase-name">Capacity &amp; SLOs</span><span class="arrow" aria-hidden="true">→</span></a>
+            <a class="phase-link" href="TDD/phase-15-ai-lifecycle.html"><span class="phase-number">15</span><span class="phase-name">AI/ML Lifecycle</span><span class="arrow" aria-hidden="true">→</span></a>
+            <a class="phase-link" href="TDD/phase-16-testing-strategy.html"><span class="phase-number">16</span><span class="phase-name">Testing Strategy</span><span class="arrow" aria-hidden="true">→</span></a>
+            <a class="phase-link" href="TDD/phase-17-devops-blueprint.html"><span class="phase-number">17</span><span class="phase-name">DevOps Architecture</span><span class="arrow" aria-hidden="true">→</span></a>
           </nav>
         </section>
       </div>
@@ -444,14 +505,14 @@
           </svg>
         </span>
         <div>
-          <h2 id="delivery-heading">Delivery Guide <span lang="en">— מסירה ותפעול</span></h2>
-          <p>יתועד בשלב 3 לאחר בחירת ספק הענן, סביבת ההרצה ואישור הארכיטקטורה. בשלב זה אין הוראות פריסה או תפעול מאושרות.</p>
+          <h2 id="delivery-heading">Delivery Guide</h2>
+          <p>Deployment and operations guidance will be finalized in Stage 3 after cloud, runtime, and architecture decisions are approved. No production deployment procedure is approved yet.</p>
         </div>
       </section>
     </main>
 
     <footer>
-      <span>AlphaTech Family Office · מסמכי תכנון</span>
+      <span>AlphaTech Family Office · Design documents</span>
       <span>PRD / TDD</span>
     </footer>
   </div>

@@ -1,54 +1,128 @@
-# Phase 8 — Data Model
+# Phase 8 — Data Model and Persistence Design
 
-## מקור אמת וארטיפקטים
+## 8.1 Source of truth and database decision
 
-התרשים והמודל הלוגי שכבר נבנו נמצאים ב-[`datamodel.html`](../../datamodel.html). מסמך זה מפרט את ההחלטות והאילוצים שיש לשמר בעת מימוש, ואינו מחליף את התרשים. המודל המוצע הוא PostgreSQL רלציוני; המסמך והקובץ נשמרים ב-Object Storage, עם metadata וקשרים במסד.
+The canonical structured store is proposed to be PostgreSQL. Family structures, ownership, access grants, holdings, alternative-investment events, source provenance, and report snapshots are relational and require cross-entity validation and transactional consistency. Use private object storage for source binaries and generated artifacts; PostgreSQL stores metadata, hash, classification, version, and resource relationships.
 
-## החלטת DB
+The repository's [`datamodel.html`](../../datamodel.html) is the interactive ERD and currently models a Party supertype, ownership, grants, accounts, assets, commitments, imports, and optional prototype analytics. This document resolves intended semantics; the ERD must be updated if approved schema choices diverge.
 
-PostgreSQL יחיד לנתונים טרנזקציוניים: מודל משפחתי/משפטי, אחזקות, התחייבויות, תנועות והרשאות מקושרים וזקוקים ל-ACID, constraints, JOINs והיסטוריה. אין צורך ב-NoSQL או Warehouse ב-MVP. הוספתם בעתיד מותנית בצורך מדיד, לא בהנחה מראש.
+## 8.2 Entity relationship overview
 
-## קבוצות ישויות ושדות לוגיים
+```mermaid
+erDiagram
+  TENANT ||--o{ FAMILY : serves
+  TENANT ||--o{ MEMBERSHIP : contains
+  APP_USER ||--o{ MEMBERSHIP : holds
+  PARTY ||--o| PERSON : specializes
+  PARTY ||--o| LEGAL_ENTITY : specializes
+  PARTY ||--o| FAMILY_PARTY : specializes
+  FAMILY ||--o{ PARTY : groups
+  PARTY ||--o{ OWNERSHIP : owns
+  PARTY ||--o{ OWNERSHIP : is_owned
+  FAMILY ||--o{ ACCOUNT : has
+  FAMILY ||--o{ PORTFOLIO : groups
+  ASSET_CLASS ||--o{ ASSET : classifies
+  ASSET ||--o{ HOLDING : held_in
+  PARTY ||--o{ HOLDING : owns
+  ASSET ||--o{ VALUATION : valued_by
+  COMMITMENT ||--o{ CAPITAL_CALL : called_by
+  COMMITMENT ||--o{ DISTRIBUTION : returns
+  FAMILY ||--o{ DOCUMENT : scopes
+  DOCUMENT ||--o{ DOCUMENT_VERSION : versions
+  DOCUMENT ||--o{ IMPORT_BATCH : sources
+  IMPORT_BATCH ||--o{ EXTRACTION : proposes
+  FAMILY ||--o{ REPORT : snapshots
+  APP_USER ||--o{ ACCESS_GRANT : receives
+```
 
-כל מזהה `uuid`; סכומים `numeric`; תאריכים `date` או `timestamptz` לפי משמעות; ערכים מוגבלים באמצעות `CHECK`/enum; לשדות זמן מערכת `created_at`, `updated_at`.
+## 8.3 Logical schema
 
-| תחום | טבלאות ונתוני ליבה | חובה/אופציונלי ונקודות שלמות |
-|---|---|---|
-| מפעיל וזהות | `tenant(id,name,status,settings)`; `app_user(person_id,email,mfa_enabled,status,locale)`; `role(code,permissions,scope)`; `access_grant(user_id,role_id,family_id?,entity_id?,document_id?,level,valid_to?)` | `tenant`, מזהה משתמש ותפקיד חובה; scope ספציפי אופציונלי לפי סוג grant. תוקף והרשאה נאכפים בשרת. |
-| צדדים ומשפחה | `family(party_id,manager_user_id?,client_since?,status,risk_policy_id?)`; `party(family_id?,kind,display_name)`; `person(party_id,family_role,phone?,email?)`; `legal_entity(party_id,entity_type,country,status)` | `kind` מגביל party ל-person/entity/family; `party_id` ייחודי ב-subtypes. פרטים אישיים מינימליים. |
-| קשרים ובעלות | `ownership(owner_party_id,owned_party_id,kind,percent?,valid_from,valid_to?,source)` | סוג קשר legal/economic/role; אחוז בין 0–100; תקופת תחולה תקינה. אין להסיק access grant מבעלות. |
-| חשבונות ותיקים | `institution(name,type,country)`; `account(family_id,owner_party_id,institution_id?,type,currency)`; `portfolio(family_id,owner_party_id,name)` | account/portfolio משויכים למשפחה ו-party; מזהי חשבון חיצוניים tokenized/ממוזערים. |
-| נכסים ושווי | `asset(family_id,asset_class_id,institution_id?,name,country?,currency,reviewed_at?,reviewed_by?)`; `asset_class(code,name_he,is_alternative)`; `holding(asset_id,owner_party_id,account_id?,portfolio_id?,quantity?,share_pct?)`; `valuation(asset_id,as_of,amount,currency,source,reliability)` | מקור ותאריך חובה לנתונים מאומתים; quantity/ownership מוגבלים לפי סוג נכס. שווי כגרסאות היסטוריות. |
-| התחייבויות | `liability(family_id,institution_id?,asset_id?,balance,currency,due_date?,country?,reviewed_at?)`; `liability_party(liability_id,party_id,share_pct?)` | תומך במספר לווים; סכומים במטבע מקור. |
-| FX | `fx_rate(currency,rate_to_ils,rate_date,source)` | ייחודיות currency/date/source; שער ותאריך מפורשים. אין שערים "חיים" ללא ספק. |
-| אלטרנטיביות | `fund(manager_id,name,strategy,vintage?,currency)`; `commitment(fund_id,asset_id?,investor_party_id,amount,signed_on,status)`; `capital_call(commitment_id,amount,due_date,status,document_id?)`; `distribution(commitment_id,amount,paid_on,type,document_id?)`; `transaction(account_id?,asset_id?,capital_call_id?,distribution_id?,type,amount,currency,value_date)` | idempotency על מזהה מקור; סכומים/תאריך/מטבע חובה. שדות קישור אופציונליים לפי סוג event. |
-| מסמכים וקליטה | `document(family_id,title,category,visibility,uploaded_by)`; `document_version(document_id,version,storage_key,sha256)`; `document_link(document_id,object_type,object_id)`; `import_batch(family_id,version_id,method,status,handling_seconds?)`; `extraction(batch_id,target_type,target_id?,draft,corrected?,status,approved_by?)` | hash ו-version חובה; טיוטות לא נחשבות נתון מאושר. Object key פנימי, לא URL ציבורי. |
-| דוחות ותפעול | `report(family_id,document_id?,period,data_snapshot,narrative?,approved_by?,language)`; `report_delivery(report_id,user_id,channel,link_hash,expires_at,opened_at?)`; `task(family_id,assignee_id?,title,type,due_date?,status,priority,object_type?,object_id?)` | report snapshot נוצר רק מנתונים מאושרים; link נשמר כ-hash ותפוגה; משימה כפופה ל-scope. |
-| סיכון והנחות | `risk_policy`, `policy_target`, `class_assumption`, `stress_test`, `risk_alert`, `scenario`, `scenario_transfer`, `forecast_case`, `cash_flow_forecast` | כולם מסומנים **mockup/non-MVP** עד אישור Discovery, נוסחאות, נתונים וביקורת מקצועית. |
-| ביקורת וחיבורים | `audit_log(user_id?,action,object_type,object_id,before?,after?,at,source,result)`; `integration_connection(institution_id,type,status,last_sync_at?,secret_ref?)` | Audit append-only; `secret_ref` מפנה ל-secret manager ואינו מכיל סוד. Integration entity אינה הוכחה לחיבור פעיל. |
+Conventions: primary keys are UUID; monetary values are `NUMERIC(24,8)` or a business-justified precision; currency is `CHAR(3)` ISO 4217; dates are `DATE` when calendar dates and `TIMESTAMPTZ` for instants; mutable entities have created/updated timestamps and an optimistic-lock `version`; tenant-owned records have non-null `tenant_id`.
 
-## קשרים וקרדינליות
+### Tenancy, identity, authorization
 
-- Tenant 1:N משפחות; משפחה 1:N party/חשבונות/תיקים/נכסים/מסמכים/משימות.
-- Party עשוי להיות אדם, ישות משפטית או משפחה; subtype מתייחס ל-party באמצעות מפתח יחיד.
-- Ownership הוא קשר N:M מתוארך בין parties.
-- Portfolio N:M assets באמצעות holding; asset 1:N valuations.
-- Fund 1:N commitments; commitment 1:N capital calls ו-distributions.
-- Document 1:N versions; Document N:M רשומות באמצעות document_link.
-- Users N:M scopes דרך access_grant; קשרי בעלות אינם מעניקים הרשאה.
+- `tenant(id, name, status, home_region, settings_json, created_at)`
+- `app_user(id, oidc_issuer, oidc_subject, person_id nullable, email_ref, status, locale, last_login_at)`
+- `membership(id, tenant_id, user_id, status, joined_at, unique(tenant_id,user_id))`
+- `role(id, tenant_id nullable, code, display_name, scope_type, policy_version, status)`
+- `role_permission(role_id, action, resource_type)`; use explicit rows rather than unrestricted permission JSON for enforceable permissions.
+- `access_grant(id, tenant_id, user_id, family_id nullable, entity_id nullable, document_id nullable, resource_type, resource_id nullable, action, valid_from, valid_to nullable, granted_by, reason, revoked_at nullable)`
 
-## Tenant isolation והיסטוריה
+Grant uniqueness and overlap policy must be defined. Every authorization decision records the policy/version and resource classification where audit requires it.
 
-כל טבלה tenant-owned כוללת `tenant_id NOT NULL` ואכיפת RLS; חריגים סטטיים מוגבלים: tenant עצמו, asset_class ו-fx_rate לפי החלטת מודל. Composite foreign keys/constraints מונעים קשר חוצה Tenant. השרת גוזר scope מ-identity; jobs, exports, search, report וקישורי אובייקט מאמתים scope מחדש. בודקים הפרדה בין Tenant ובין משפחות בתוך Tenant.
+### Family, Party, and ownership
 
-מקור/תאריך/מטבע נשמרים עם שווי/תנועה. שינוי valuation או בעלות יוצר גרסה/רשומה מתוארכת ולא מוחק היסטוריה. Lifecycle של extraction: draft → review → corrected → approved/rejected. נתון מאושר בלבד נכנס לדוח/סיכום.
+- `family(id, tenant_id, display_name, base_currency, status, service_owner_user_id nullable, opened_at, closed_at nullable)`
+- `party(id, tenant_id, family_id nullable, kind, display_name, status)`
+- `person(party_id, preferred_name nullable, legal_name_ref nullable, contact_ref nullable, locale nullable)`
+- `legal_entity(party_id, legal_name, entity_type, jurisdiction, identifier_ref nullable, status)`
+- `ownership(id, tenant_id, family_id, owner_party_id, owned_party_id, relationship_type, interest_kind, percentage nullable, valid_from, valid_to nullable, source_document_id nullable, review_status)`
 
-## חישובים
+Party specialization must be constrained to exactly one applicable subtype. `interest_kind` distinguishes legal title, economic/beneficial interest, family relationship, control, or another reviewed relationship; it never creates an access grant. Percentages must be between 0 and 100; effective periods must be valid and overlapping interests require domain-specific validation.
 
-כל חישוב כספי (המרת FX, סיכום הון, liabilities, capital calls, distributions, NAV, risk metric אם יאושר) מתבצע במנוע דטרמיניסטי עם נוסחה וגרסת חישוב. הסכום המקורי נשמר בנפרד מהסכום המומר; כל FX כולל מקור, תאריך וגרסה. אין binary floating-point בכסף ואין LLM כחישוב.
+### Accounts, assets, and liabilities
 
-## אינדקסים, migrations וגיבוי
+- `institution(id, tenant_id nullable, name, provider_type, country nullable, status)`
+- `account(id, tenant_id, family_id, owner_party_id, institution_id nullable, account_type, account_ref_token nullable, currency, status)`
+- `portfolio(id, tenant_id, family_id, owner_party_id, name, base_currency, status)`
+- `asset_class(id, code, name, category, is_alternative, status)`; controlled reference data.
+- `asset(id, tenant_id, family_id, asset_class_id, name, identifier nullable, institution_id nullable, country nullable, local_currency, status, source_system nullable)`
+- `holding(id, tenant_id, family_id, asset_id, owner_party_id, account_id nullable, portfolio_id nullable, quantity nullable, ownership_pct nullable, local_value nullable, currency, as_of, source_document_id nullable, review_status, version)`
+- `valuation(id, tenant_id, asset_id, amount, currency, as_of, basis, source_type, source_document_id nullable, reliability, approved_by nullable, approved_at nullable, version)`
+- `liability(id, tenant_id, family_id, institution_id nullable, asset_id nullable, balance, currency, due_date nullable, source_document_id nullable, as_of, review_status)`
+- `liability_party(liability_id, party_id, share_pct nullable)` for multiple liable parties.
 
-אינדקסים התחלתיים: `(tenant_id,family_id,status)`, FK-ים, `(family_id,as_of)` לערכים, unique idempotency/source reference, ו-`(tenant_id,at)` ל-Audit. לעדכן לפי EXPLAIN ומדדי שימוש; אין sharding או partitioning ב-MVP.
+Validate that asset, holding, account, portfolio, family, and owner Party belong to the same Tenant and compatible Family scope. Avoid storing full bank account numbers unless justified; prefer tokenized/last-four references.
 
-Schema migrations בגרסאות SQL, בדיקת upgrade על snapshot סינתטי ותבנית expand/contract. גיבוי מוצפן, PITR אם נתמך, הפרדת הרשאות ושחזור תקופתי כולל hash לקבצים. תדירות, RPO/RTO ו-retention דורשים אישור ספק/בעלים.
+### FX and financial events
+
+- `fx_rate(id, currency, base_currency, rate, effective_at, source, source_ref nullable, approved_by nullable, unique(currency,base_currency,effective_at,source))`
+- `fund(id, tenant_id, family_id nullable, manager_institution_id nullable, name, strategy nullable, vintage_year nullable, currency, status)`
+- `commitment(id, tenant_id, family_id, fund_id, asset_id nullable, investor_party_id, amount, currency, signed_on nullable, status, source_document_id nullable, version)`
+- `capital_call(id, tenant_id, commitment_id, source_ref nullable, amount, currency, issued_at nullable, due_at, paid_at nullable, status, source_document_id nullable, idempotency_key)`
+- `distribution(id, tenant_id, commitment_id, source_ref nullable, amount, currency, declared_at nullable, paid_at, distribution_type, status, source_document_id nullable, idempotency_key)`
+- `transaction(id, tenant_id, account_id nullable, asset_id nullable, capital_call_id nullable, distribution_id nullable, event_type, amount, currency, value_date, source_document_id nullable, source_ref nullable, status)`
+
+A transaction/event may reference no more than one mutually exclusive event origin unless a specific reconciled relationship is modeled. Enforce unique upstream source keys where available; where absent, use a reviewed duplicate-resolution workflow, not a guessed natural key.
+
+### Documents, imports, work, reporting, audit
+
+- `document(id, tenant_id, family_id, title, category, classification, visibility_scope, uploaded_by, created_at, retention_class, legal_hold)`
+- `document_version(id, tenant_id, document_id, version_no, object_key, sha256, media_type, size_bytes, scan_status, created_at, unique(document_id,version_no))`
+- `document_link(id, tenant_id, document_id, resource_type, resource_id, access_scope)`
+- `import_batch(id, tenant_id, family_id, document_version_id, method, parser_version, model_version nullable, idempotency_key, status, submitted_by, started_at, completed_at nullable, handling_seconds nullable)`
+- `extraction(id, tenant_id, import_batch_id, source_locator, target_type, target_id nullable, field_name, proposed_value_json, confidence nullable, corrected_value_json nullable, disposition, reviewer_id nullable, reviewed_at nullable)`
+- `task(id, tenant_id, family_id, assignee_user_id nullable, title, task_type, due_at nullable, status, priority, resource_type nullable, resource_id nullable, created_by)`
+- `report(id, tenant_id, family_id, period_start, period_end, cutoff_at, calculation_version, data_snapshot_ref, artifact_document_id nullable, language, status, approved_by nullable, approved_at nullable)`
+- `report_delivery(id, tenant_id, report_id, user_id, channel, token_hash, expires_at, revoked_at nullable, opened_at nullable)`
+- `audit_log(id, tenant_id nullable, actor_user_id nullable, action, resource_type, resource_id nullable, event_at, request_id, source, result, before_hash nullable, after_hash nullable, metadata_minimized)`
+
+## 8.4 Constraints and tenancy enforcement
+
+Every tenant-owned table includes `tenant_id` and required composite references (for example `(tenant_id,family_id)` and `(tenant_id,asset_id)`) so cross-Tenant references are rejected by the database. Set application context on each transaction and enforce PostgreSQL RLS as defense in depth. App roles cannot bypass RLS; migrations use a separate controlled role. Ensure connection-pool reset prevents tenant context bleed between requests.
+
+Access policy is checked in application code for action/resource semantics and in RLS for tenant/family row scope. RLS does not replace authorization for field-level sensitivity, export, storage, or role checks. Test both layers independently.
+
+## 8.5 Data lifecycle and consistency
+
+Import lifecycle: `created → uploaded → quarantined → scanning → parsing → needs_mapping/needs_review → approved/rejected/failed`. Approved input creates versioned domain facts inside one transaction. Drafts never contribute to official totals.
+
+Valuations and ownership are time-versioned; corrections append/revise with actor, reason, and source. Report snapshots pin record versions, cutoff, calculation version, FX inputs, and explicit exclusions. Audit is append-only. Business rows may be soft-deactivated; deletion follows legal retention, reference integrity, and legal-hold policy.
+
+Authoritative financial data and grants use ACID transactions. Background events and analytics are at-least-once/idempotent. Derived display summaries may be recomputed and can be eventually consistent only when freshness is surfaced. There is no distributed transaction with a provider.
+
+## 8.6 Indexes and query design
+
+Initial indexes: family lists `(tenant_id,family_id,status,updated_at)`; assets `(tenant_id,family_id,asset_class_id)`; valuations `(tenant_id,asset_id,as_of DESC)`; events `(tenant_id,commitment_id,value_date)`; tasks `(tenant_id,family_id,status,due_at)`; imports `(tenant_id,family_id,status,created_at)`; audit `(tenant_id,event_at DESC)` and resource lookup; unique idempotency/source reference. All foreign keys are indexed as needed for joins and deletes.
+
+Use bounded cursor pagination and explicit report date ranges. Do not return an unbounded family graph. Review `EXPLAIN (ANALYZE, BUFFERS)` against representative synthetic volumes; indexes must not leak cross-tenant information through global result counts.
+
+## 8.7 Migrations, partitions, backup
+
+Use versioned SQL migrations, immutable once promoted, executed by a privileged deployment identity. CI runs clean install, upgrade from previous version, constraint checks, and rollback/forward-fix rehearsal. Production changes follow expand → deploy-compatible code → backfill → validate → contract.
+
+No sharding or partitioning at pilot volume. Reassess time partitioning of audit/events based on retention and query measurements. Proposed encrypted managed backups/PITR and object versioning require selected-provider verification. Test complete restore of relational data, documents, KMS access, hashes, grants, and report artifacts. Backup cadence, retention, and RPO/RTO remain owner decisions.
+
+## 8.8 Data-model open issues
+
+Finalize multi-family versus single-family representation; decide party supertype semantics; define historical ownership validation; classify identifying fields; define event source/idempotency keys; establish FX source/approval and rounding; determine retention/legal hold; reconcile this schema with the interactive ERD before implementation.

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243a"><title>Phase 7 — System Architecture — AlphaTech Docs</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<style>
+:root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#233448;background:#f3f5f8;
+--navy:#10243a;--blue:#28618b;--gold:#c6a24b;--muted:#627286;--line:#e1e7ee;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;line-height:1.72}
+a{color:#235f89;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#153b5c}a:focus-visible{outline:3px solid #c6a24b;outline-offset:3px}
+.top{background:linear-gradient(115deg,#10243a,#173c5b);color:white;padding:18px max(24px,calc((100vw - 1200px)/2))}
+.brand{font-size:12px;letter-spacing:.12em;color:#e3c36f;font-weight:700}
+.top a{color:white;text-decoration:none}.layout{max-width:1280px;margin:26px auto;padding:0 20px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px}
+aside{align-self:start;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+aside h2{margin:3px 0 10px;color:var(--navy);font-size:14px}aside a{display:block;color:#46596d;text-decoration:none;padding:5px 8px;border-radius:6px;font-size:12px}
+aside a:hover{background:#f0f4f8}.group{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+main{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(22px,4vw,48px);box-shadow:0 14px 40px rgb(16 36 58 / 6%)}
+h1,h2,h3,h4{color:var(--navy);line-height:1.3}h1{font-size:clamp(28px,4vw,38px);margin:0 0 22px;padding-bottom:18px;border-bottom:2px solid #e8edf2}
+h2{font-size:24px;margin-top:36px;border-bottom:1px solid #e6ebf0;padding-bottom:8px}h3{font-size:18px;margin-top:28px}h4{font-size:15px}
+p,li{max-width:92ch}li{margin:5px 0}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;margin:18px 0;font-size:13px}
+th,td{border:1px solid #dfe6ed;padding:9px 11px;text-align:left;vertical-align:top}th{background:#f0f4f8;color:#173654}
+blockquote{margin:18px 0;padding:12px 18px;border-left:4px solid var(--gold);background:#faf7ed;color:#59491f}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;background:#f1f4f7;padding:2px 5px;border-radius:4px}
+pre{overflow:auto;padding:17px;border-radius:10px;background:#10243a;color:#e8eef5;line-height:1.55;font-size:12px}
+pre code{padding:0;background:transparent;color:inherit}.mermaid{overflow:auto;padding:16px;border:1px solid var(--line);border-radius:10px;background:#fbfcfd;text-align:center}
+.meta{margin:0 0 26px;color:var(--muted);font-size:13px}.navrow{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}
+footer{max-width:1280px;margin:0 auto;padding:4px 20px 34px;color:#7a8998;font-size:12px}
+@media(max-width:850px){.layout{grid-template-columns:1fr;margin-top:14px}aside{position:static;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}aside h2{grid-column:1/-1}.group{margin:0;padding:8px;border:0}}
+@media(max-width:520px){.top{padding:14px 18px}.layout{padding:0 10px;gap:12px}aside{grid-template-columns:1fr 1fr;padding:10px}main{padding:20px 16px}h2{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><a href="../index.html"><span class="brand">ALPHATECH · FAMILY OFFICE</span></a></header>
+<div class="layout"><aside aria-label="Documentation navigation"><a href="../index.html">Documentation home</a>
+<div class="group"><h2>Product Requirements</h2>
+<a href="../PRD/README.html">Product Requirements Document (PRD)</a>
+<a href="../PRD/phase-01-product-understanding.html">Phase 1 — Product Understanding</a>
+<a href="../PRD/phase-02-clarifications.html">Phase 2 — Clarifying Questions and Decision Register</a>
+<a href="../PRD/phase-03-product-strategy.html">Phase 3 — Product Strategy</a>
+<a href="../PRD/phase-04-feature-specification.html">Phase 4 — Feature Specification</a>
+<a href="../PRD/phase-05-user-journeys.html">Phase 5 — User Journeys</a>
+</div>
+<div class="group"><h2>Technical Design</h2>
+<a href="README.html">Technical Design Document (TDD)</a>
+<a href="phase-07-system-architecture.html" aria-current="page">Phase 7 — System Architecture</a>
+<a href="phase-08-data-model.html">Phase 8 — Data Model and Persistence Design</a>
+<a href="phase-09-integrations-analytics.html">Phase 9 — Integrations and Product Analytics</a>
+<a href="phase-10-security-threat-model.html">Phase 10 — Security Architecture and Threat Model</a>
+<a href="phase-11-data-governance.html">Phase 11 — Data Governance and Privacy</a>
+<a href="phase-12-compliance.html">Phase 12 — Compliance and Standards Applicability</a>
+<a href="phase-13-risk-register.html">Phase 13 — Architecture Risk Register</a>
+<a href="phase-14-capacity-slos.html">Phase 14 — Scalability, Performance, and Capacity Plan</a>
+<a href="phase-15-ai-lifecycle.html">Phase 15 — AI/ML Lifecycle</a>
+<a href="phase-16-testing-strategy.html">Phase 16 — Testing Strategy</a>
+<a href="phase-17-devops-blueprint.html">Phase 17 — DevOps Architecture and Delivery Blueprint</a>
+</div></aside>
+<main><p class="meta">PRODUCT REQUIREMENTS &amp; TECHNICAL DESIGN · DETAILED DESIGN</p><h1>Phase 7 — System Architecture</h1>
+<h2>7.1 Architecture decision record</h2>
+<p><strong>Decision proposed:</strong> deploy a modular monolith for the pilot, with a web/API application and a separately scaled asynchronous worker, backed by PostgreSQL, private object storage, and a managed queue. Use clean/hexagonal boundaries around domain logic and vendor adapters.</p>
+<p><strong>Context:</strong> the domain has highly related transactions (family scope, holdings, commitments, approvals, audit, and report snapshots); the planned core team is small; early load estimates are modest; the MVP prioritizes correctness and iteration over independent deployment.</p>
+<p><strong>Why not microservices:</strong> distributed transactions and eventual consistency would complicate approvals, tenant isolation, report cutoffs, and audit evidence before independent scaling or team ownership exists. Microservices increase deployment, tracing, identity, network, and on-call costs. Extract a module only after measured load or independent availability/ownership requirements justify the operational boundary.</p>
+<p><strong>Why not an unstructured monolith:</strong> explicit modules, private interfaces, dependency direction, and ownership tests reduce cross-domain coupling and make later extraction feasible.</p>
+<h2>7.2 Logical topology and trust boundaries</h2>
+<pre><code class="language-mermaid">flowchart LR
+  USER[FO staff / family users] --&gt;|OIDC + MFA, HTTPS| EDGE[DNS / WAF / TLS edge]
+  EDGE --&gt; WEB[Responsive Next.js web app]
+  WEB --&gt;|REST JSON /api/v1| APP[FastAPI modular application]
+  APP --&gt; POLICY[Central authorization policy]
+  APP --&gt; DB[(PostgreSQL OLTP)]
+  APP --&gt; OBJECT[(Private versioned object storage)]
+  APP --&gt; OUTBOX[Transactional outbox]
+  OUTBOX --&gt; QUEUE[Managed queue]
+  QUEUE --&gt; WORKER[Isolated worker pool]
+  WORKER --&gt; AI[Approved AI endpoint, optional]
+  WORKER --&gt; NOTIFY[Email / notification provider]
+  APP --&gt; AUDIT[Append-only audit sink]
+  DB --&gt; BACKUP[Encrypted backup / PITR]</code></pre>
+<p>Trust boundaries exist between user device and edge, edge and application, application and data services, worker and external providers, and production service and backup/operations identities. Every boundary carrying restricted data requires authenticated identity, minimized payload, TLS, explicit authorization, and auditable configuration.</p>
+<h2>7.3 Component responsibilities</h2>
+<table><thead><tr><th>Component</th><th>Responsibility</th><th>Must not do</th></tr></thead><tbody>
+<tr><td>Web client</td><td>Render approved UX, collect user intent, present validation/status/source data</td><td>Enforce security only by hiding controls; store client financial data persistently in browser</td></tr>
+<tr><td>Identity adapter</td><td>OIDC callback/session lifecycle, claim normalization, MFA assurance</td><td>Treat provider group claims as complete resource authorization</td></tr>
+<tr><td>API/use cases</td><td>Validate identity/scope; orchestrate domain transaction and policy checks</td><td>Accept client-supplied tenant as authority</td></tr>
+<tr><td>Family/party module</td><td>Family, person, legal entity, ownership/relationship history</td><td>Derive access rights from kinship or ownership</td></tr>
+<tr><td>Portfolio module</td><td>Accounts, assets, holdings, liabilities, valuations, FX</td><td>Treat estimates as live prices or hide stale data</td></tr>
+<tr><td>Alternatives module</td><td>Funds/products, commitments, calls, distributions, NAV events</td><td>Execute subscriptions, custody, payments, or fund accounting</td></tr>
+<tr><td>Import module</td><td>Source artifact, parsing, extraction draft, reconciliation and approval state</td><td>Write AI/parser suggestions directly to authoritative records</td></tr>
+<tr><td>Document module</td><td>Metadata, classification, versions, links, access mediation</td><td>Expose public object paths</td></tr>
+<tr><td>Calculation/report module</td><td>Versioned deterministic formulas and reproducible snapshots</td><td>Let LLM output determine numeric facts</td></tr>
+<tr><td>Workflow module</td><td>Task state, assignee, due date, approval steps</td><td>Make UI status equivalent to financial approval</td></tr>
+<tr><td>Audit module</td><td>Append-only business/security evidence</td><td>Permit application code to rewrite historical events</td></tr>
+<tr><td>Worker</td><td>Idempotent import, scan, report, and notification jobs</td><td>Bypass current authorization or use stale unscoped messages</td></tr>
+</tbody></table>
+<h2>7.4 Technology choices and alternatives</h2>
+<ul>
+<li><strong>Frontend — Next.js + TypeScript:</strong> route-level web application, responsive layout, strict types, and fit with the HTML prototype. Use server-rendered shells only for non-sensitive assets; authenticated wealth data is fetched after session/policy checks and marked non-cacheable. Alternative: React/Vite SPA if hosting constraints or team skills strongly favor it.</li>
+<li><strong>Backend — Python + FastAPI:</strong> typed request/response schemas, generated OpenAPI, mature data/file tooling, and isolated AI adapters. Domain calculations remain ordinary deterministic Python/decimal or equivalent tested code. Alternative: NestJS if the team has materially stronger TypeScript backend expertise; do not run two backend stacks in the pilot.</li>
+<li><strong>Relational store — PostgreSQL:</strong> joins, foreign keys, RLS, constraints, and ACID transactions match ownership and authorization data. Alternative document DB is rejected for the transactional core; use object storage for documents.</li>
+<li><strong>Identity — managed OIDC provider with MFA:</strong> avoids custom password, recovery, and phishing-resistant-auth implementation. Provider and hosting region remain unselected.</li>
+<li><strong>Object storage and queue — managed cloud primitives:</strong> private/versioned evidence and durable asynchronous jobs without storing large binary files or blocking web requests.</li>
+<li><strong>Runtime:</strong> managed container/app runtime or serverless container for pilot; no Kubernetes until deployment scale/operational autonomy justify it.</li>
+</ul>
+<h2>7.5 Module/package structure and dependency rules</h2>
+<pre><code class="language-text">apps/
+  web/                 # Next.js routes, feature views, design-system components
+  api/                 # FastAPI composition root, middleware, versioned routers
+  worker/              # queue consumers and scheduled jobs
+packages/
+  domain/              # entities, value objects, policies, calculation contracts
+  application/         # use cases, transaction boundaries, ports
+  adapters/            # PostgreSQL, object storage, OIDC, AI, notifications
+  contracts/           # OpenAPI schemas, event schemas, shared constants
+  migrations/          # versioned SQL migrations
+tests/
+  unit/ integration/ contract/ e2e/ security/ performance/ ai-eval/
+docs/
+  PRD/ TDD/ Delivery-Guide/</code></pre>
+<p>The domain package cannot import cloud SDKs, web framework objects, or provider-specific AI types. Adapters implement declared ports and are injected at the composition root. Keep repositories only where they isolate a domain query/write boundary. Avoid event sourcing and generic workflow frameworks in the pilot.</p>
+<h2>7.6 API and session design</h2>
+<p>Use REST JSON under <code>/api/v1</code>. OIDC Authorization Code + PKCE creates an application session using secure, HttpOnly, SameSite cookies or an approved BFF pattern; do not persist bearer credentials in localStorage. CSRF protections are required for cookie-authenticated mutations. Validate issuer, audience, signature, nonce, state, expiry, and MFA assurance; support session revocation and logout.</p>
+<p>Conventions: UUID identifiers; UTC RFC 3339 timestamps; ISO 4217 currency; decimal money serialized as a string; explicit <code>as_of</code>, <code>effective_at</code>, <code>source_id</code>, <code>review_status</code>; cursor pagination; strict sort/filter allowlists; correlation ID; idempotency key on retryable create/approve operations. Errors use stable machine code, safe text, field details, and request ID, never stack trace or restricted values. Use 401 for unauthenticated, policy-safe 403/404 for inaccessible resources, 409 for conflicting state, 422 for invalid input, 429 with Retry-After, and 5xx for server faults.</p>
+<p>Key use-case endpoints:</p>
+<table><thead><tr><th>Endpoint</th><th>Action</th><th>Side effect / rule</th></tr></thead><tbody>
+<tr><td><code>POST /api/v1/families</code></td><td>Create family draft</td><td>Tenant scope derived from session; audit creation</td></tr>
+<tr><td><code>POST /api/v1/families/{id}/grants</code></td><td>Create scoped access grant</td><td>Admin policy and separation-of-duty checks</td></tr>
+<tr><td><code>POST /api/v1/imports</code></td><td>Begin import and receive upload/job reference</td><td>Idempotency; quarantine; no authoritative writes</td></tr>
+<tr><td><code>GET /api/v1/imports/{id}/review</code></td><td>Fetch review candidates</td><td>Family-scoped; each source coordinate is permission checked</td></tr>
+<tr><td><code>POST /api/v1/imports/{id}/approve</code></td><td>Approve reviewed candidates</td><td>Revalidate source/version and current policy; atomic write plus outbox</td></tr>
+<tr><td><code>POST /api/v1/reports</code></td><td>Create report draft</td><td>Snapshot cutoff and calculation version recorded</td></tr>
+<tr><td><code>POST /api/v1/reports/{id}/approve</code></td><td>Publish an approved report version</td><td>Authorized reviewer; immutable artifact; recipients revalidated</td></tr>
+<tr><td><code>GET /api/v1/documents/{id}/download</code></td><td>Obtain/download protected content</td><td>Re-check scope; short-lived URL; audit view/download</td></tr>
+</tbody></table>
+<p>Breaking API changes require <code>/v2</code> or a compatibility migration with deprecation period. OpenAPI is versioned and checked in CI.</p>
+<h2>7.7 Data flow, transactions, and eventing</h2>
+<p>Interactive mutation: authenticate → derive principal/Tenant → authorize action and resource scope → validate body and state transition → open transaction → write domain record and audit/outbox → commit → return resource version.</p>
+<p>Asynchronous flow: outbox dispatcher publishes a versioned event with event ID, tenant/family scope, aggregate ID/version, and correlation ID. Worker verifies schema, idempotency, and current authorization context before work. Processing state is durable; retries are bounded, exponential with jitter, and only for transient failures; poison messages go to a dead-letter queue with an operator runbook.</p>
+<p>The outbox table is written atomically with the business record. Do not promise exactly-once delivery; implement at-least-once delivery with deduplication. Use synchronous DB transactions for financial state, grants, approvals, and report snapshot metadata. External provider calls never participate in a database transaction.</p>
+<h2>7.8 Failure and consistency design</h2>
+<ul>
+<li>DB or authorization store unavailable: fail closed; do not fall back to stale authorization cache.</li>
+<li>AI unavailable/quota exceeded: preserve source and allow manual review.</li>
+<li>Notification vendor unavailable: keep report available to authenticated portal users; queue a generic notification retry.</li>
+<li>Object store unavailable: make document/report access unavailable, never substitute a public location.</li>
+<li>Queue lag: expose job age and backpressure; interactive CRUD remains available if safe.</li>
+<li>Retries: only idempotent transient calls; no retry for validation, authorization, conflicts, or permanent vendor errors.</li>
+<li>Caches: CDN only for static public assets; no shared restricted-record cache in MVP. If later added, scope key and authorization version are mandatory.</li>
+<li>Strong consistency: access control, financial records, and approvals. Eventual consistency: non-authoritative analytics and background job status only, with freshness shown.</li>
+</ul>
+<h2>7.9 Mobile, offline, and distribution</h2>
+<p>No native mobile app or app-store release pipeline is in MVP. Responsive Web covers desktop, tablet, and phone. No offline writes or local financial-data persistence; a future mobile client must reuse the same versioned API and server policy.</p>
+<h2>7.10 Recovery objectives (provisional)</h2>
+<p>Planning target only: RPO ≤ 24 hours and RTO ≤ 8 hours for the MVP. These are not approved SLOs or vendor commitments. Validate backup/PITR, object version recovery, encryption keys, regional outage procedures, and staffing through a restore exercise before customer data is accepted.</p>
+<nav class="navrow" aria-label="Document navigation"><a href="../index.html">← Documentation home</a><a href="phase-07-system-architecture.md">Markdown source</a></nav></main></div>
+<footer>AlphaTech Family Office · Design proposal; unresolved decisions remain subject to approval.</footer>
+</body></html>
