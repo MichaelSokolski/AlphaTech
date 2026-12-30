@@ -142,9 +142,10 @@
     }
 
     .hero .container {
-      width: 100%;
-      max-width: none;
-      padding-inline: clamp(24px, 4vw, 64px);
+      width: min(1160px, 92%);
+      max-width: 1160px;
+      margin: 0 auto;
+      padding-inline: 0;
     }
 
     .hero h1 {
@@ -172,22 +173,15 @@
     .cta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--navy);
-      transition: transform 0.12s, box-shadow 0.15s, background 0.15s;
+    .cta-row .btn {
+      flex: 1 1 200px;
+      justify-content: center;
+      padding: 12px 16px;
     }
 
     .btn:hover {
@@ -216,6 +210,18 @@
       border-color: #c9d2dc;
       color: var(--muted);
       font-weight: 500;
+    }
+
+    .btn.data-model {
+      background: var(--gold-soft);
+      border-color: var(--navy-2);
+      color: var(--navy);
+    }
+
+    .btn.data-model:hover {
+      background: var(--navy-2);
+      border-color: var(--navy-2);
+      color: #ffffff;
     }
 
     /* Gateway Cards */
@@ -382,10 +388,16 @@
       margin-top: 44px;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 600px) {
       .cards-3 { grid-template-columns: 1fr; }
       .principles { grid-template-columns: 1fr; }
       .status-banner { flex-direction: column; align-items: flex-start; }
+      .hero { padding: 40px 0 32px; }
+      .hero p { font-size: 15.5px; }
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
     }
   </style>
 </head>
@@ -417,8 +429,9 @@
       </p>
       <div class="cta-row">
         <a class="btn primary" href="./mockup" data-en="Open Interactive Mockup →" data-he="פתיחת Mockup אינטראקטיבי ←">Open Interactive Mockup →</a>
+        <a class="btn data-model" href="./datamodel" data-en="Data Model" data-he="מודל נתונים">Data Model</a>
         <a class="btn gold" href="./docs/index.html" data-en="Product & Technical Docs" data-he="מרכז תיעוד וארכיטקטורה">Product & Technical Docs</a>
-        <a class="btn ghost" href="./docs/index.html" data-en="Investor One-Pager (Confidential)" data-he="One-Pager למשקיעים (חסוי)">Investor One-Pager (Confidential)</a>
+        <a class="btn ghost" href="./specs/AlphaTech%20Family%20-%20Investor%20One-Pager.pdf" target="_blank" rel="noopener noreferrer" data-en="Investor One-Pager (Confidential)" data-he="One-Pager למשקיעים (חסוי)">Investor One-Pager (Confidential)</a>
       </div>
     </div>
   </section>
@@ -440,7 +453,7 @@
           <span class="card-link" data-en="Launch prototype →" data-he="כניסה למוקאפ ←">Launch prototype →</span>
         </a>
 
-        <a class="card" href="./docs/index.html">
+        <a class="card" href="./docs/PRD/phase-01-product-understanding.html">
           <span class="card-num">02</span>
           <h3 data-en="PRD & Product Scope" data-he="אפיון מוצר ו-PRD">PRD & Product Scope</h3>
           <p data-en="Stage 1 deliverables covering product understanding, open decisions, strategy, feature specifications, user journeys, and MVP boundaries."
@@ -450,7 +463,7 @@
           <span class="card-link" data-en="Open Stage 1 docs →" data-he="למסמכי שלב 1 ←">Open Stage 1 docs →</span>
         </a>
 
-        <a class="card" href="./docs/index.html">
+        <a class="card" href="./docs/TDD/phase-07-system-architecture.html">
           <span class="card-num">03</span>
           <h3 data-en="TDD & Governance" data-he="ארכיטקטורה ואבטחה (TDD)">TDD & Governance</h3>
           <p data-en="Stage 2 technical architecture including unified data model, security and threat modeling, Amendment 13 privacy alignment, AI lifecycle, and SLOs."
