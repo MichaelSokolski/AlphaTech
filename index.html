@@ -141,13 +141,19 @@
       margin-bottom: 18px;
     }
 
+    .hero .container {
+      width: 100%;
+      max-width: none;
+      padding-inline: clamp(24px, 4vw, 64px);
+    }
+
     .hero h1 {
       font-family: 'Playfair Display', 'Heebo', Georgia, serif;
       font-size: clamp(32px, 4.4vw, 50px);
       line-height: 1.12;
       color: var(--navy);
       margin: 0 0 18px;
-      max-width: 780px;
+      max-width: none;
     }
 
     html[dir="rtl"] .hero h1 {
@@ -159,7 +165,7 @@
     .hero p {
       font-size: 17px;
       color: var(--muted);
-      max-width: 680px;
+      max-width: none;
       margin: 0 0 28px;
     }
 
@@ -388,7 +394,7 @@
 <header>
   <div class="container nav-wrap">
     <a class="brand" href="./">
-      <span class="brand-mark" aria-hidden="true">A</span>
+      <img src="./logo.jpg" alt="AlphaTech" style="height:36px;width:auto;display:block;">
       <span class="brand-text">
         <strong>AlphaTech</strong>
         <small>Family Office Platform</small>
@@ -404,7 +410,7 @@
   <section class="hero">
     <div class="container">
       <span class="kicker" data-en="Wealth Operating System · Hub" data-he="מערכת הפעלה להון משפחתי · שער ראשי">Wealth Operating System · Hub</span>
-      <h1 data-en="One unified ledger for complex family wealth." data-he="מרשם מאוחד אחד להון משפחתי מורכב.">One unified ledger for complex family wealth.</h1>
+      <h1 data-en="One unified ledger for complex family wealth." data-he="מערכת מאוחדת לניהול הון משפחתי מורכב.">One unified ledger for complex family wealth.</h1>
       <p data-en="Explore the interactive product prototype, review our complete product and technical architecture specifications, and examine the governance model powering AlphaTech Family Office."
          data-he="התנסו באב-הטיפוס האינטראקטיבי של המערכת, עיינו במפרטי המוצר והארכיטקטורה המלאים, והכירו את מודל הבקרה והאבטחה של פלטפורמת AlphaTech Family Office.">
         Explore the interactive product prototype, review our complete product and technical architecture specifications, and examine the governance model powering AlphaTech Family Office.
