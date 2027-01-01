@@ -240,11 +240,17 @@
       background: linear-gradient(110deg, #fff, #f8fafc);
     }
 
+      .card-head:hover {
+        font-weight: 650;
+        background:azure;
+        transform: translate(1px, 1px);
+      }
+
     .stage-icon {
       display: grid;
       width: 42px;
       height: 42px;
-      flex: 0 0 auto;
+      flex: 0 0 auto; /* מונע מהאייקון להימעך */
       place-items: center;
       border: 1px solid #dce8f1;
       border-radius: 12px;
@@ -265,6 +271,30 @@
       margin: 1px 0 0;
       color: var(--muted);
       font-size: 12px;
+    }
+
+    .card-head-link {
+      display: flex;
+      align-items:center; /* או center אם תרצה יישור אנכי לאמצע */
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+      .card-head-link:hover h3 {
+        -webkit-text-stroke: 0.35px currentColor;
+      }
+
+      .card-head-link:hover .stage-icon svg,
+      .card-head-link:focus-visible .stage-icon svg {
+        stroke-width: 2.1;
+        color: var(--navy);
+        filter: drop-shadow(0 2px 6px rgba(198, 162, 75, 0.25));
+      }
+
+    .card-head-text {
+      flex: 1 1 auto;
+      min-width: 0; /* מונע גלישה/שבירת שורה ב-flex */
     }
 
     .phase-list {
@@ -454,16 +484,18 @@
 
         <section class="stage-card" aria-labelledby="prd-heading">
           <div class="card-head">
-            <span class="stage-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 4.75A2.75 2.75 0 0 1 7.75 2H20v17H7.75A2.75 2.75 0 0 0 5 21.75z"/>
-                <path d="M5 4.75v17M9 7h7M9 11h7"/>
-              </svg>
-            </span>
-            <div>
-              <h3 id="prd-heading">PRD <span lang="en">– Product Requirements</span></h3>
-              <p>Stage 1 · What to build and why</p>
-            </div>
+            <a class="card-head-link" href="PRD/README.html">
+              <span class="stage-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 4.75A2.75 2.75 0 0 1 7.75 2H20v17H7.75A2.75 2.75 0 0 0 5 21.75z"/>
+                  <path d="M5 4.75v17M9 7h7M9 11h7"/>
+                </svg>
+              </span>
+              <span class="card-head-text">
+                <h3 id="prd-heading">PRD <span lang="en">– Product Requirements</span></h3>
+                <p>Stage 1 · What to build and why</p>
+              </span>
+            </a>
           </div>
           <nav class="phase-list" aria-label="PRD deliverables">
             <a class="phase-link" href="PRD/phase-01-product-understanding.html"><span class="phase-number">01</span><span class="phase-name">Product Understanding</span><span class="arrow" aria-hidden="true">→</span></a>
@@ -478,16 +510,18 @@
 
         <section class="stage-card" aria-labelledby="tdd-heading">
           <div class="card-head">
-            <span class="stage-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/>
-                <path d="m4.5 7.75 7.5 4.5 7.5-4.5M12 12.25V21M8 5.3l8 4.6"/>
-              </svg>
-            </span>
-            <div>
-              <h3 id="tdd-heading">TDD <span lang="en">– Technical Design</span></h3>
-              <p>Stage 2 · How the system is designed</p>
-            </div>
+            <a class="card-head-link" href="TDD/README.html">
+              <span class="stage-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/>
+                  <path d="m4.5 7.75 7.5 4.5 7.5-4.5M12 12.25V21M8 5.3l8 4.6"/>
+                </svg>
+              </span>
+              <span class="card-head-text">
+                <h3 id="tdd-heading">TDD <span lang="en">– Technical Design</span></h3>
+                <p>Stage 2 · How the system is designed</p>
+              </span>
+            </a>
           </div>
           <nav class="phase-list" aria-label="TDD deliverables">
             <a class="phase-link" href="TDD/phase-07-system-architecture.html"><span class="phase-number">07</span><span class="phase-name">System Architecture</span><span class="arrow" aria-hidden="true">→</span></a>
